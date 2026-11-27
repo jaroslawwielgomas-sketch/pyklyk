@@ -492,7 +492,7 @@
       alcoholic: [
         { name: "Aperol Spritz", ingredients: ["aperol", "prosecco", "woda gazowana"] },
         { name: "Porn star martini", ingredients: ["wódka", "syrop waniliowy", "przecier z marakui", "limonka", "shot prosecco"] },
-        { name: "Whisky Sour", ingredients: ["whisky", "białko", "angostura", "sok z cytryny"] },
+        { name: "Whisky Sour", ingredients: ["whisky", "białko", "angostura", "sok z cytryny", "syrop cukrowy"] },
         { name: "Mojito", ingredients: ["rum", "woda gazowana", "mięta", "limonka", "cukier brązowy"] },
         { name: "Sex on the beach", ingredients: ["wódka", "likier brzoskwiniowy", "sok pomarańczowy", "sok żurawinowy"] },
         { name: "Hugo", ingredients: ["limonka", "mięta", "prosecco", "syrop z czarnego bzu", "woda gazowana"] },

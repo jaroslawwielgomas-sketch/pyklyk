@@ -224,7 +224,7 @@ window.PYKLYK = {
       drinks: [
         { name: "Old Fashioned", ingredients: ["whisky", "cukier trzcinowy", "angostura", "woda gazowana", "skórka pomarańczy"] },
         { name: "Whisky & Cola", ingredients: ["whisky", "cola"] },
-        { name: "Whisky Sour",   ingredients: ["whisky", "białko", "angostura", "sok z cytryny"] },
+        { name: "Whisky Sour",   ingredients: ["whisky", "białko", "angostura", "sok z cytryny", "syrop cukrowy"] },
         { name: "Lynchburg Lemonade", ingredients: ["whisky", "triple sec", "sok z cytryny", "sprite"] }
       ]
     },
