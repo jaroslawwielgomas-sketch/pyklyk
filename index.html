@@ -45,7 +45,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="shared/base.css">
-  <link rel="stylesheet" href="styles.css?v=20261120-hero-picture-fill">
+  <link rel="stylesheet" href="styles.css?v=20261204-performance">
 
   <!-- Dane strukturalne: lokalna firma (SEO / Google) -->
   <script type="application/ld+json">
@@ -59,7 +59,7 @@
     "slogan": "Barman na wesele i mobilny drink bar",
     "url": "https://pyklyk.pl/",
     "image": "https://pyklyk.pl/assets/img/og-image.jpg",
-    "logo": "https://pyklyk.pl/assets/logo/logo-light.png",
+    "logo": "https://pyklyk.pl/assets/logo/logo-light-420.webp",
     "telephone": "+48513595540",
     "email": "kontakt@pyklyk.pl",
     "founder": { "@type": "Person", "name": "Jarosław Wielgomas" },
@@ -214,8 +214,8 @@
 <header class="hdr" data-header>
   <div class="pl-container hdr__inner">
     <a class="hdr__logo" href="#home" aria-label="Pyk Łyk - strona główna">
-      <img class="hdr__logo-img hdr__logo-img--dark" src="assets/logo/logo-dark.png" alt="Pyk Łyk" width="120">
-      <img class="hdr__logo-img hdr__logo-img--light" src="assets/logo/logo-light.png" alt="Pyk Łyk" width="120">
+      <img class="hdr__logo-img hdr__logo-img--dark" src="assets/logo/logo-dark-420.webp" alt="Pyk Łyk" width="120" height="79">
+      <img class="hdr__logo-img hdr__logo-img--light" src="assets/logo/logo-light-420.webp" alt="Pyk Łyk" width="120" height="80">
     </a>
 
     <nav class="nav" data-nav aria-label="Menu główne">
@@ -230,7 +230,7 @@
     </nav>
 
     <div class="hdr__actions">
-      <a class="phone" href="tel:+48513595540">
+      <a class="phone" href="tel:+48513595540" aria-label="Zadzwoń pod numer 513 595 540">
         <span class="phone__ico" aria-hidden="true"></span>
         <span class="phone__txt"><span class="phone__label">Zadzwoń</span><span class="phone__num">513 595 540</span></span>
       </a>
@@ -247,8 +247,8 @@
 <section class="hero" id="home">
   <div class="hero__media">
     <picture>
-      <source srcset="assets/img/bar-wood-01.webp" type="image/webp">
-      <img src="assets/img/bar-wood-01.jpg" alt="Barman na wesele i mobilny drink bar Pyk Łyk - drewniany bar na przyjęciu" fetchpriority="high">
+
+      <img src="assets/img/bar-wood-01-1350.webp" srcset="assets/img/bar-wood-01-640.webp 640w, assets/img/bar-wood-01-960.webp 960w, assets/img/bar-wood-01-1350.webp 1350w" sizes="100vw" width="1350" height="1800" alt="Barman na wesele i mobilny drink bar Pyk Łyk - drewniany bar na przyjęciu" fetchpriority="high">
     </picture>
     <div class="hero__scrim"></div>
     <div class="garland garland--hero" aria-hidden="true">
@@ -264,7 +264,11 @@
       <a class="btn btn--accent" href="/kalkulator/">Oblicz wycenę</a>
       <a class="btn btn--ghost" href="#oferta">Zobacz ofertę</a>
     </div>
-    <div class="hero__stats" data-render="stats"></div>
+    <div class="hero__stats" aria-label="Pyk Łyk w liczbach">
+      <div class="pl-stat"><span class="pl-stat__num">1000<span class="pl-stat__suffix">+</span></span><span class="pl-stat__label">zrealizowanych imprez</span></div>
+      <div class="pl-stat"><span class="pl-stat__num">12</span><span class="pl-stat__label">lat doświadczenia</span></div>
+      <div class="pl-stat"><span class="pl-stat__num">150<span class="pl-stat__suffix">+</span></span><span class="pl-stat__label">opinii na Facebooku i Wesele z Klasą</span></div>
+    </div>
   </div>
   <a class="hero__scroll" href="#o-nas" aria-label="Przewiń niżej"><span></span></a>
 </section>
@@ -289,8 +293,8 @@
     <div class="about__media" data-reveal data-reveal-delay="2">
       <div class="frame">
         <picture>
-          <source srcset="assets/img/couple-01.webp" type="image/webp">
-          <img src="assets/img/couple-01.jpg" alt="Para młoda przy mobilnym drink barze Pyk Łyk - barman na wesele">
+
+          <img src="assets/img/couple-01-800.webp" srcset="assets/img/couple-01-480.webp 480w, assets/img/couple-01-800.webp 800w" sizes="(max-width: 700px) calc(100vw - 2.4rem), 560px" width="800" height="1067" alt="Para młoda przy mobilnym drink barze Pyk Łyk - barman na wesele" loading="lazy" decoding="async">
         </picture>
         <span class="frame__sprig" aria-hidden="true"></span>
       </div>
@@ -307,7 +311,7 @@
     <div class="bars__grid">
       <article class="barcard" data-reveal>
         <div class="barcard__media"><picture style="height: 100%;">
-          <img style="object-fit: cover; object-position: center 20%;" src="assets/img/bar-bialy-2026.jpg" alt="Elegancki biały drink bar na wesele Pyk Łyk z ekoskóry">
+          <img style="object-fit: cover; object-position: center 20%;" src="assets/img/bar-bialy-2026-1200.webp" srcset="assets/img/bar-bialy-2026-480.webp 480w, assets/img/bar-bialy-2026-800.webp 800w, assets/img/bar-bialy-2026-1200.webp 1200w" sizes="(max-width: 700px) calc(100vw - 2.4rem), 580px" width="1200" height="1509" alt="Elegancki biały drink bar na wesele Pyk Łyk z ekoskóry" loading="lazy" decoding="async">
         </picture></div>
         <div class="barcard__body">
           <h3 class="barcard__name">Elegancki biały</h3>
@@ -317,7 +321,7 @@
       </article>
       <article class="barcard" data-reveal data-reveal-delay="2">
         <div class="barcard__media"><picture style="height: 100%;">
-          <img style="object-fit: cover; object-position: center 35%;" src="assets/img/bar-drewniany.jpg" alt="Stylowy drewniany mobilny bar na wesele Pyk Łyk">
+          <img style="object-fit: cover; object-position: center 35%;" src="assets/img/bar-drewniany-1200.webp" srcset="assets/img/bar-drewniany-480.webp 480w, assets/img/bar-drewniany-800.webp 800w, assets/img/bar-drewniany-1200.webp 1200w" sizes="(max-width: 700px) calc(100vw - 2.4rem), 580px" width="1200" height="1462" alt="Stylowy drewniany mobilny bar na wesele Pyk Łyk" loading="lazy" decoding="async">
         </picture></div>
         <div class="barcard__body">
           <h3 class="barcard__name">Stylowy drewniany</h3>
@@ -494,7 +498,7 @@
 <footer class="footer">
   <div class="pl-container footer__inner">
     <div class="footer__brand">
-      <img src="assets/logo/logo-dark.png" alt="Pyk Łyk - barman na wesele i mobilny drink bar" width="130">
+      <img src="assets/logo/logo-dark-420.webp" alt="Pyk Łyk - barman na wesele i mobilny drink bar" width="130" height="86">
       <p class="muted">Mobilny bar na wesela i eventy. Autorskie koktajle i barmani z pasją.</p>
       <p class="footer__person">Jarosław Wielgomas</p>
     </div>
@@ -524,9 +528,19 @@
 </div>
 
 <script src="shared/content.js?v=20261127-whisky-sour"></script>
-<script src="shared/app.js?v=20261127-whisky-sour"></script>
+<script src="shared/app.js?v=20261204-performance"></script>
 <script src="https://widgets.4wzk.pl/dist/js/widget.js" defer></script>
 <script>
+  var widget = document.querySelector('.wzk-widget');
+  if (widget) {
+    var labelWidget = function () {
+      var frame = widget.querySelector('iframe');
+      if (frame) { frame.title = 'Opinie klientów Pyk Łyk w serwisie Wesele z Klasą'; observer.disconnect(); }
+    };
+    var observer = new MutationObserver(labelWidget);
+    observer.observe(widget, { childList: true, subtree: true });
+    labelWidget();
+  }
   // uzupełnij ikony społecznościowe i telefonu (spójne z zestawem SVG)
   document.querySelectorAll('.social[data-ico]').forEach(function(a){ a.innerHTML = PL.icon(a.getAttribute('data-ico'), {size:20}); });
   document.querySelectorAll('.phone__ico, .mobilebar__call .phone__ico').forEach(function(s){ s.innerHTML = PL.icon('phone', {size:18}); });

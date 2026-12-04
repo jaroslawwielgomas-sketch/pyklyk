@@ -563,6 +563,50 @@
         });
       });
     });
+    // Give each tab set a name, linked panels and standard keyboard navigation.
+    function accessibleTabs(list, tabSelector, panelAttribute, prefix, label) {
+      list.setAttribute("aria-label", label);
+      var tabs = Array.prototype.slice.call(list.querySelectorAll(tabSelector));
+      function sync() {
+        tabs.forEach(function (tab) {
+          var key = tab.getAttribute(panelAttribute + "-tab");
+          // Category tabs use data-menu-tab rather than data-menu-panel-tab.
+          if (key === null) key = tab.getAttribute("data-menu-tab");
+          var panel = t.querySelector("[" + panelAttribute + '="' + key + '"]');
+          var active = tab.classList.contains("is-active");
+          tab.id = prefix + "-tab-" + key;
+          tab.setAttribute("role", "tab");
+          tab.setAttribute("aria-selected", String(active));
+          tab.tabIndex = active ? 0 : -1;
+          if (panel) {
+            panel.id = prefix + "-panel-" + key;
+            panel.setAttribute("role", "tabpanel");
+            panel.setAttribute("aria-labelledby", tab.id);
+            panel.hidden = !active;
+            tab.setAttribute("aria-controls", panel.id);
+          }
+        });
+      }
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener("click", sync);
+        tab.addEventListener("keydown", function (event) {
+          var next;
+          if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+          else if (event.key === "ArrowLeft") next = (index + tabs.length - 1) % tabs.length;
+          else if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          tabs[next].click();
+          tabs[next].focus();
+        });
+      });
+      sync();
+    }
+    accessibleTabs(t.querySelector(".pl-menu__card-tabs"), "[data-menu-card-tab]", "data-menu-card", "menu-card", "Wybierz kartę drinków");
+    t.querySelectorAll("[data-menu-card]").forEach(function (cardNode) {
+      accessibleTabs(cardNode.querySelector(".pl-menu__tabs"), "[data-menu-tab]", "data-menu-panel", "menu-category", "Rodzaj drinków");
+    });
   };
 
   PL.renderPackages = function (target) {

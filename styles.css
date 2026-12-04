@@ -489,3 +489,10 @@ body { background: var(--cream); color: var(--ink); }
 .pkg-custom-note{margin:2rem auto 0;max-width:760px;padding:1.8rem 2rem;text-align:center;background:var(--surface);border:1px solid var(--line-warm);border-radius:24px}
 .pkg-custom-note h3{margin:0 0 .6rem;color:var(--wood);font-family:var(--pl-font-head);font-size:1.6rem}
 .pkg-custom-note p{margin:0 auto 1.2rem;max-width:600px;color:var(--muted-warm);line-height:1.6}
+
+/* First-screen content is visible immediately, without entrance delays. */
+.hero__kicker, .hero__title-main, .hero__accent, .hero__sub, .hero__cta { animation: none; }
+.gallery__toggle, .gallery__count { color: #665942; }
+.pl-menu__card-tab.is-active { background: #806037; border-color: #806037; color: #fff; }
+
+.barcard__media img { width: 100%; height: auto; }
