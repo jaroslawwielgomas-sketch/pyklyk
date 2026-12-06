@@ -10,9 +10,9 @@ let answers=[],stage=0,busy=false,sending=false,sent=false,engaged=false,timer,t
 root.addEventListener('click',()=>{engaged=true},{capture:true});root.addEventListener('submit',()=>{engaged=true},{capture:true});
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const questions=['Cześć! 🍸 Na jaką imprezę szukasz drink baru?','Na ile osób planujecie imprezę?','Kiedy i gdzie będziecie świętować?','Zostaw numer telefonu — pomożemy dobrać ofertę podczas rozmowy.'];
-const choices=[[['💍','Wesele'],['🥂','Impreza firmowa'],['🎉','Urodziny / 18-stka'],['✨','Inna impreza']],[['','Do 50 osób'],['','51–75'],['','76–100'],['','101–125'],['','126–150'],['','151–175'],['','176–200'],['','Ponad 200'],['','Jeszcze nie wiem']]];
+const choices=[[['💍','Wesele'],['🥂','Impreza firmowa'],['🎉','Urodziny / 18-stka'],['✨','Inna impreza']],[['','Do 50'],['','51–75'],['','76–100'],['','101–125'],['','126–150'],['','151–175'],['','176–200'],['','Ponad 200'],['','Jeszcze nie wiem']]];
 function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
-function focusLatest(element){if(!engaged)return;if(element)element.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'nearest'})}
+function focusLatest(element){if(!engaged)return;if(element)element.scrollIntoView({behavior:reduced()?'auto':'smooth',block:element.classList.contains('typing')?'center':'nearest'})}
 function question(i){return i===1&&answers[0]?.display==='Wesele'?'Piękna okazja! 💍 Na ile osób planujecie wesele?':questions[i]}
 function clearTimers(){clearTimeout(timer);clearTimeout(typingTimer)}
 function editAnswer(i){if(sending||sent)return;clearTimers();busy=false;answers.length=i;stage=i;turns.splice(i).forEach(t=>t.remove());chat.querySelector('.success')?.remove();appendQuestion(i,false)}
@@ -52,14 +52,14 @@ function appendQuestion(i,withDots){
 }
 function addControls(active,i){
  if(i<2){const opts=node('div',i===1?'options guests':'options');choices[i].forEach(([icon,text])=>{const b=node('button','option');if(icon)b.append(node('b','',icon));b.append(node('span','',text));b.dataset.value=text;b.setAttribute('aria-pressed','false');b.onclick=()=>choose(i,{display:text});opts.append(b)});active.append(opts);return}
- const f=node('form','fields');
+ const f=node('form','fields');f.autocomplete='on';
  if(i===2){
  f.innerHTML='<label>Data imprezy<input type="date" name="date" required></label><label class="check"><input type="checkbox" name="unknown">Nie znam jeszcze terminu</label><label>Miejscowość<input name="city" placeholder="np. Warszawa" maxlength="100" required autocomplete="address-level2"></label><button class="primary">Dalej</button>';
  const d=f.elements.date,today=new Date();d.min=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
  f.elements.unknown.onchange=()=>{d.disabled=f.elements.unknown.checked;d.required=!d.disabled};
  f.onsubmit=e=>{e.preventDefault();const city=f.elements.city.value.trim();if(!city){f.elements.city.setCustomValidity('Podaj miejscowość.');f.elements.city.reportValidity();return}const date=f.elements.unknown.checked?'Termin do ustalenia':d.value.split('-').reverse().join('.');next({display:date+' · '+city,date:f.elements.unknown.checked?'':d.value,city})};f.elements.city.oninput=()=>f.elements.city.setCustomValidity('');
  }else{
- f.innerHTML='<label>Twój numer telefonu<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="np. 500 600 700" required></label><input class="honeypot" name="website" type="text" autocomplete="off" tabindex="-1" aria-hidden="true"><p class="note">Oddzwonimy w ciągu 24 godzin. Klikając „Poproś o kontakt”, prosisz Pyk Łyk o telefon w sprawie oferty. <a href="/polityka-prywatnosci.html" target="_blank" rel="noopener">Polityka prywatności</a>.</p><p class="error" role="alert" hidden></p><button class="primary">Poproś o kontakt</button>';
+ f.innerHTML='<label for="pyk-contact-phone">Twój numer telefonu<input id="pyk-contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="np. 500 600 700" required></label><input class="honeypot" name="website" type="text" autocomplete="off" tabindex="-1" aria-hidden="true"><p class="note">Oddzwonimy w ciągu 24 godzin. Klikając „Poproś o kontakt”, prosisz Pyk Łyk o telefon w sprawie oferty. <a href="/polityka-prywatnosci.html" target="_blank" rel="noopener">Polityka prywatności</a>.</p><p class="error" role="alert" hidden></p><button class="primary">Poproś o kontakt</button>';
  f.onsubmit=e=>{e.preventDefault();const raw=f.elements.phone.value.trim(),digits=raw.replace(/\D/g,'');if(!/^[+\d\s()-]+$/.test(raw)||digits.length<9||digits.length>15){const err=f.querySelector('.error');err.hidden=false;err.textContent='Wpisz numer zawierający od 9 do 15 cyfr.';return}sendContact(f,raw)};
  }
  active.append(f);
