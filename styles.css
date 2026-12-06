@@ -248,8 +248,8 @@ body { background: var(--cream); color: var(--ink); }
 .offer__extras { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 1.4rem; }
 .gift { display: flex; gap: 1.2rem; align-items: center; background: linear-gradient(120deg, rgba(110,127,94,.14), rgba(192,152,91,.14));
   border: 1px solid rgba(192,152,91,.32); border-radius: 22px; padding: 1.8rem; }
-.gift__mark { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 50%; background: var(--brass); position: relative; box-shadow: 0 0 0 6px rgba(192,152,91,.18); }
-.gift__mark::before { content: "❦"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 1.5rem; }
+.gift__mark { display: grid; place-items: center; flex: 0 0 auto; width: 56px; height: 56px; border-radius: 50%; background: var(--brass); position: relative; box-shadow: 0 0 0 6px rgba(192,152,91,.18); }
+.gift__mark svg { display: block; width: 30px; height: 30px; color: #fff; }
 .gift__title { font-family: var(--pl-font-head); font-size: 1.55rem; font-weight: 400; margin-bottom: .2rem; color: var(--ink); }
 .gift p { margin: 0; color: #5A5142; }
 .offer__note { background: var(--surface); border: 1px solid var(--line-warm); border-radius: 22px; padding: 1.8rem; display: flex; flex-direction: column; gap: .3rem; align-items: flex-start; box-shadow: 0 10px 26px rgba(107,78,55,.07); }
@@ -471,6 +471,7 @@ body { background: var(--cream); color: var(--ink); }
 
 /* Preview: karta Standard / All The Best */
 .pl-menu__card-tabs{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.25rem}
+@media (max-width:760px){.pl-menu__card-tabs{justify-content:center}}
 .pl-menu__card-tab{border:1px solid var(--pyk-gold,#b08b57);background:transparent;color:inherit;border-radius:999px;padding:.65rem 1rem;font:inherit;font-weight:700;cursor:pointer}
 .pl-menu__card-tab.is-active{background:var(--pyk-gold,#b08b57);color:#fff}
 .pl-menu__card{display:none}
