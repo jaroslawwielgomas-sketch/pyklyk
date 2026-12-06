@@ -1003,6 +1003,25 @@
     .pyk-guest-slider{width:100%;height:34px;margin:0;padding:0;accent-color:var(--pyk-gold-dark);cursor:pointer;touch-action:pan-y}
     .pyk-guest-slider:focus-visible{outline:2px solid var(--pyk-gold-dark);outline-offset:3px;border-radius:8px}
     .pyk-guest-scale{display:flex;justify-content:space-between;font-size:.8rem;color:var(--pyk-muted);margin-top:-9px}
+
+    .pyk-config-ready{padding:16px;border:1px solid var(--pyk-gold);border-radius:16px;background:var(--pyk-soft);font-weight:700;line-height:1.55}
+    .pyk-request-note{margin:-7px 0 0;font-size:.82rem;line-height:1.6;color:var(--pyk-muted)}
+    .pyk-request-note a{text-decoration:underline;text-underline-offset:2px}
+    .pyk-progress{margin:18px 0 22px;padding:16px;border:1px solid var(--pyk-line);border-radius:18px;background:var(--pyk-surface)}
+    .pyk-progress-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:.88rem}
+    #quoteProgressCount{color:var(--pyk-gold-dark);font-weight:750}
+    .pyk-progress-track{height:7px;overflow:hidden;border-radius:20px;background:var(--pyk-line);margin:13px 0}
+    #quoteProgressFill{width:0;height:100%;border-radius:inherit;background:var(--pyk-gold-dark);transition:width .25s ease}
+    .pyk-progress-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}
+    .pyk-progress-steps li{display:flex;align-items:center;gap:7px;font-size:.82rem;color:var(--pyk-muted);line-height:1.4}
+    .pyk-progress-steps li>span{display:grid;place-items:center;flex:0 0 23px;height:23px;border:1px solid var(--pyk-line);border-radius:50%;font-weight:700;background:var(--pyk-surface)}
+    .pyk-progress-steps li.is-complete{color:var(--pyk-ink)}
+    .pyk-progress-steps li.is-complete>span{background:var(--pyk-gold-dark);border-color:var(--pyk-gold-dark);color:#fff}
+    .pyk-progress-steps b{font-weight:inherit}
+    .pyk-progress-steps li[aria-current=step]{font-weight:800;color:var(--pyk-gold-dark)}
+    .pyk-progress-next{margin:14px 0 0;font-size:.85rem;line-height:1.5;color:var(--pyk-gold-dark)}
+    .pyk-contact-next{margin:20px 0 14px}.pyk-contact-next h3{margin:0 0 6px;font-size:1.2rem}.pyk-contact-next p{margin:0;color:var(--pyk-muted);font-size:.92rem}
+    @media(prefers-reduced-motion:reduce){#quoteProgressFill{transition:none}}
   </style>
   <style id="homepage-visual-style">
     :root{
@@ -1108,16 +1127,16 @@
          <p class="pyk-lead">Planujecie wesele w Warszawie lub okolicach? Zastanawiacie się, ile kosztuje drink bar na wesele? W kilka chwil sprawdzicie orientacyjną cenę mobilnego baru Pyk Łyk z profesjonalną obsługą barmańską.</p>
          <p class="pyk-lead">Kalkulator został przygotowany z myślą o parach młodych planujących wesele. Eventy firmowe i inne imprezy wyceniane są indywidualnie - w celu przygotowania dopasowanej oferty prosimy o kontakt.</p>
 
-        <form class="pyk-form" id="quoteForm" novalidate>
+        <form class="pyk-form" id="quoteForm" autocomplete="on" novalidate>
           <fieldset class="pyk-fieldset">
             <legend class="pyk-legend">Dane wydarzenia</legend>
             <div class="pyk-grid pyk-event-grid">
 
               <div class="pyk-field">
                 <label for="guestCount">Ilość gości</label>
-                <div class="pyk-guest-value"><input class="pyk-input" id="guestCount" name="guests" type="number" inputmode="numeric" min="1" max="230" step="1" value="120" aria-describedby="guestCountHelp" required><span aria-hidden="true">gości</span></div>
-                <input class="pyk-guest-slider" id="guestCountSlider" type="range" min="10" max="230" step="10" value="120" aria-label="Liczba gości — suwak co 10" aria-describedby="guestCountHelp">
-                <div class="pyk-guest-scale" aria-hidden="true"><span>10</span><span>230</span></div>
+                <div class="pyk-guest-value"><input class="pyk-input" id="guestCount" name="guests" type="number" inputmode="numeric" min="1" max="300" step="1" value="120" aria-describedby="guestCountHelp" required><span aria-hidden="true">gości</span></div>
+                <input class="pyk-guest-slider" id="guestCountSlider" type="range" min="10" max="300" step="10" value="120" aria-label="Liczba gości — suwak co 10" aria-describedby="guestCountHelp">
+                <div class="pyk-guest-scale" aria-hidden="true"><span>10</span><span>300</span></div>
                 <small id="guestCountHelp">Powyżej 230 gości przygotujemy wycenę indywidualną.</small>
               </div>
 
@@ -1130,7 +1149,7 @@
 
             <div class="pyk-field">
               <label for="eventLocation">Lokalizacja</label>
-              <input class="pyk-input" id="eventLocation" name="location" type="text" autocomplete="street-address" placeholder="Dokładny adres sali lub miejscowość" required>
+              <input class="pyk-input" id="eventLocation" name="location" type="text" autocomplete="off" placeholder="Dokładny adres sali lub miejscowość" required>
               <div class="pyk-location-tools">
                 <button class="pyk-button pyk-button-quiet pyk-distance-button" type="button" id="calculateDistanceBtn">Oblicz dystans od Warszawy</button>
                 <small class="pyk-distance-status" id="distanceStatus" aria-live="polite">Po wpisaniu adresu kliknij przycisk, a dystans uzupełni się automatycznie.</small>
@@ -1221,24 +1240,34 @@
             </ul>
           </section>
         </div>
+          <div class="pyk-config-ready" id="configurationReady" role="status" aria-live="polite" hidden></div>
           <div class="pyk-field">
             <label for="clientEmail">Adres e-mail</label>
-            <input class="pyk-input" id="clientEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="np. anna@email.pl" required>
+            <input class="pyk-input" id="clientEmail" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" inputmode="email" placeholder="np. anna@email.pl" required>
             <small>Na ten adres wyślemy podsumowanie oferty.</small>
           </div>
 
-          <label class="pyk-consent">
-            <input type="checkbox" id="privacyConsent" name="privacy" required>
-            <span>Wyrażam zgodę na kontakt w sprawie oferty i akceptuję <a href="/polityka-prywatnosci.html" target="_blank" rel="noopener">politykę prywatności</a>.</span>
-          </label>
-
           <button class="pyk-button pyk-button-primary" style="width:100%" type="submit" id="showQuoteBtn" aria-controls="quoteSummary">Pokaż cenę i wyślij podsumowanie</button>
+          <p class="pyk-request-note" id="quoteRequestNote">Klikając „Pokaż cenę i wyślij podsumowanie”, prosisz o przesłanie wyceny i kontakt w sprawie tej oferty. <a href="/polityka-prywatnosci.html" target="_blank" rel="noopener">Polityka prywatności</a>.</p>
           <div class="pyk-alert" id="formAlert" role="alert"></div>
         </form>
       </section>
 
       <aside class="pyk-summary" id="quoteSummary" aria-live="polite">
         <h2>Podsumowanie</h2>
+        <section class="pyk-progress" aria-label="Postęp przygotowania wyceny">
+          <div class="pyk-progress-top"><strong>Twoja wycena krok po kroku</strong><span id="quoteProgressCount" role="status" aria-live="polite">0 z 6 kroków</span></div>
+          <div class="pyk-progress-track" id="quoteProgressBar" role="progressbar" aria-label="Postęp kalkulatora" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div id="quoteProgressFill"></div></div>
+          <ol class="pyk-progress-steps" id="quoteProgressSteps">
+            <li data-progress-step><span aria-hidden="true">1</span>Dane wesela</li>
+            <li data-progress-step><span aria-hidden="true">2</span>Lokalizacja</li>
+            <li data-progress-step><span aria-hidden="true">3</span>Bar i pakiety</li>
+            <li data-progress-step><span aria-hidden="true">4</span>E-mail</li>
+            <li data-progress-step><span aria-hidden="true">5</span><b id="quoteProgressResultLabel">Twoja wycena</b></li>
+            <li data-progress-step><span aria-hidden="true">6</span>Kontakt z nami</li>
+          </ol>
+          <p class="pyk-progress-next" id="quoteProgressNext">Zacznij od szczegółów Waszego wesela.</p>
+        </section>
         <div class="pyk-lock" id="lockedState">
           <strong>Uzupełnij dane do wyceny</strong>
           <span class="pyk-muted">Wypełnij wymagane pola, aby zobaczyć cenę swojej oferty.</span>
@@ -1253,6 +1282,7 @@
 
           <div class="pyk-breakdown" id="priceBreakdown"></div>
 
+          <div class="pyk-contact-next"><h3>Sprawdź dostępność terminu</h3><p>Zapytaj o swój termin lub zadzwoń — omówimy szczegóły oferty.</p></div>
           <div class="pyk-field pyk-lead-description">
             <label for="leadEventDescription">Opisz krótko swoje wydarzenie <span class="pyk-muted">(opcjonalnie)</span></label>
             <textarea class="pyk-input" id="leadEventDescription" rows="4" placeholder="Np. wesele w plenerze, przyjazd gości około 18:00, zależy nam na bezalkoholowych drinkach dla dzieci..."></textarea>
@@ -1333,7 +1363,8 @@
   </div>
 
   <script src="/czarna-lista-konkurencji.js"></script>
-  <script src="/kalkulator/kontakt-telefoniczny.js?v=20261120"></script>
+  <script src="/kalkulator/kontakt-telefoniczny.js?v=20261206-progress"></script>
+  <script src="/kalkulator/przebieg-wyceny.js?v=20261206"></script>
   <script>
     (() => {
       "use strict";
@@ -1461,6 +1492,7 @@
       const calculateDistanceBtn = document.querySelector("#calculateDistanceBtn");
       const distanceStatus = document.querySelector("#distanceStatus");
       let lastQuote = null;
+      let offerRequestAt = "";
       const showQuoteBtn = document.querySelector("#showQuoteBtn");
       const quoteCaptures = new Map();
       let individualModalPreviousFocus = null;
@@ -1640,6 +1672,7 @@
       }
 
       function handleInput(event) {
+        offerRequestAt = "";
         if (event.target.name === "packages") {
           const inputs = form.querySelectorAll("input[name=\"packages\"]");
           if (event.target.value === "allbest" && event.target.checked) inputs.forEach((input) => { if (input !== event.target) input.checked = false; });
@@ -1778,14 +1811,14 @@
           location: form.location.value.trim(),
           distance: Number(form.distance.value),
           bar: selectedBar ? selectedBar.value : "",
-          packages: selectedPackageIds,
-          privacy: form.privacy.checked
+          packages: selectedPackageIds
         };
       }
 
       async function handleShowQuote(event) {
         event.preventDefault();
         if (showQuoteBtn.disabled) return;
+        registerOfferRequest();
         const quote = updateQuote(true);
         if (!quote) {
           const missingFields = getMissingContactFields(getFormData());
@@ -1867,7 +1900,6 @@
           return { ok: false, message: "Podaj dystans od Warszawy w kilometrach." };
         }
         if (!data.bar) return { ok: false, message: "Wybierz bar, którym jesteś zainteresowany/a." };
-        if (!data.privacy) return { ok: false, message: "Zaznacz zgodę na kontakt i politykę prywatności." };
         return { ok: true };
       }
 
@@ -1892,9 +1924,6 @@
         }
         if (!data.bar) {
           missing.push("Wybór baru");
-        }
-        if (!data.privacy) {
-          missing.push("Zgoda na kontakt i politykę prywatności");
         }
 
         return missing;
@@ -1947,6 +1976,7 @@
       }
 
       function showLocked(message, isCritical = false, showContactButton = false, missingFields = []) {
+        window.PykQuoteFlow?.hideQuote();
         window.PykCallback.suspend();
         const missingFieldsMarkup = missingFields.length ? `
           <div class="pyk-missing-fields">
@@ -1975,6 +2005,7 @@
       }
 
       function showReady(quote) {
+        window.PykQuoteFlow?.showQuote();
         lockedState.hidden = true;
         readyState.hidden = false;
         quoteSummary.classList.remove("is-ready");
@@ -2014,6 +2045,7 @@
       }
 
       function showOfferSuccess() {
+        window.PykQuoteFlow?.contactConfirmed();
         offerSuccessMessage.hidden = false;
         offerSuccessMessage.classList.remove("is-visible");
         void offerSuccessMessage.offsetWidth;
@@ -2182,11 +2214,11 @@
             priority: getLeadPriority(payload.quote, payload.event),
             nextContact: getNextContactDate(payload.event),
             lastContact: "",
-            note: buildLeadNote(payload.quote, payload.event),
+            note: [buildLeadNote(payload.quote, payload.event), offerRequestAt ? `Prośba o przesłanie wyceny i kontakt w sprawie oferty: ${offerRequestAt}` : ""].filter(Boolean).join("\n"),
             feedback: payload.feedback || "",
             source: "kalkulator-pyklyk",
             pageUrl: window.location.href,
-            consent: "tak",
+            consent: offerRequestAt ? "tak" : "nie",
             userAgent: navigator.userAgent
           };
           const response = await fetch(CONFIG.leadEndpointUrl, {
@@ -2251,7 +2283,7 @@
 
       async function handleLikeOffer() {
         if (!lastQuote) return;
-        if (!ensurePrivacyConsent()) return;
+        if (!registerOfferRequest()) return;
         likeOfferBtn.disabled = true;
         likeOfferBtn.textContent = "Wysyłamy zapytanie...";
         const eventDescription = leadEventDescription.value.trim();
@@ -2285,7 +2317,7 @@
 
       async function handleIndividualOffer() {
         if (!lastQuote) return;
-        if (!ensurePrivacyConsent()) return;
+        if (!registerOfferRequest()) return;
         const reasonType = individualReasonType.value.trim();
         const details = individualReasonDetails.value.trim();
         if (!reasonType && !details) {
@@ -2302,6 +2334,7 @@
           window.alert(leadUnconfirmedMessage);
           return;
         }
+        window.PykQuoteFlow?.contactConfirmed();
         individualSuccessMessage.hidden = false;
         individualSuccessMessage.classList.add("is-visible");
         sendIndividualBtn.textContent = "Prośba wysłana";
@@ -2346,14 +2379,13 @@
       }
 
       async function handleLockedContactRequest(button) {
+        registerOfferRequest();
         const data = getFormData();
         const validationMessage = validateContactRequest(data);
         if (validationMessage) {
           setAlert(validationMessage, true);
           return;
         }
-
-        if (!ensurePrivacyConsent()) return;
 
         const reason = getLockedContactReason(data);
         const quote = buildContactRequestQuote(data, reason);
@@ -2362,6 +2394,7 @@
         button.textContent = "Wysyłamy zapytanie...";
         const saved = await postLead({ event: "custom_quote_requested", quote, feedback: reason });
         if (saved) {
+          window.PykQuoteFlow?.contactConfirmed(true);
           button.textContent = "Zapytanie zapisane";
           setAlert("Zapytanie indywidualne zostało zapisane. Skontaktujemy się z Tobą z indywidualną propozycją.", true);
         } else {
@@ -2387,8 +2420,7 @@
           "Przyszła data wydarzenia": form.date,
           "Lokalizacja wydarzenia": form.location,
           "Dystans od Warszawy": form.distance,
-          "Wybór baru": form.querySelector("input[name='bar']"),
-          "Zgoda na kontakt i politykę prywatności": form.privacy
+          "Wybór baru": form.querySelector("input[name='bar']")
         };
         const field = focusMap[fieldName];
         if (field) field.focus();
@@ -2410,19 +2442,15 @@
         };
       }
 
-      function ensurePrivacyConsent() {
-        if (form.privacy.checked) {
-          formAlert.classList.remove("is-visible");
-          return true;
-        }
-        setAlert("Zaznacz zgodę na kontakt i politykę prywatności, aby wysłać zapytanie.", true);
-        form.privacy.focus();
-        return false;
+      function registerOfferRequest() {
+        offerRequestAt = new Date().toISOString();
+        formAlert.classList.remove("is-visible");
+        return true;
       }
 
       function handlePdfOffer() {
         if (!lastQuote) return;
-        if (!ensurePrivacyConsent()) return;
+        if (!registerOfferRequest()) return;
         const offerWindow = window.open("", "_blank", "width=900,height=1100");
         if (!offerWindow) {
           alert("Przeglądarka zablokowała okno PDF. Zezwól na wyskakujące okna i spróbuj ponownie.");
@@ -2557,108 +2585,7 @@
       init();
     })();
   </script>
-  <script>
-    (function () {
-      var input = document.querySelector("#eventLocation");
-      if (!input) return;
-      var field = input.closest(".pyk-field");
-      if (!field) return;
-      field.classList.add("pyk-location-field");
-      var inputWrap = document.createElement("div");
-      inputWrap.className = "pyk-location-input-wrap";
-      input.parentNode.insertBefore(inputWrap, input);
-      inputWrap.appendChild(input);
-      var list = document.createElement("ul");
-      list.className = "pyk-location-suggestions";
-      list.setAttribute("role", "listbox");
-      inputWrap.appendChild(list);
-      var timer = null, controller = null;
-      function closeList(){ list.innerHTML = ""; list.classList.remove("is-visible"); }
-      function normalize(value){ return String(value || "").toLowerCase().replace(/[^a-z0-9ąćęłńóśźż]/gi,""); }
-      function format(result, source){
-        var a = source === "photon" ? (result.properties || {}) : (result.address || {});
-        var postcode = a.postcode || a.postalcode;
-        var city = a.city || a.town || a.village || a.municipality || a.county;
-        var state = a.state || a.state_district;
-        var place = [city, postcode, state].filter(Boolean).join(", ");
-        var road = a.road || a.street, number = a.house_number || a.housenumber;
-        var street = road && number ? road + " " + number + ", " : "";
-        var venue = a.name || result.name || result.properties?.name || "";
-        var label = (venue ? venue + ", " : "") + street + place;
-        return { label: label, key: [venue,city,postcode,state].map(normalize).join("|"), hasPlace: Boolean(city), hasPostcode: Boolean(postcode), lat: result.lat || result.geometry?.coordinates?.[1], lon: result.lon || result.geometry?.coordinates?.[0] };
-      }
-      function resultsFromPhoton(data){ return (data.features || []).filter(function(result){var p=result.properties||{};return !p.countrycode||String(p.countrycode).toLowerCase()==="pl"}).map(function(result){return format(result,"photon");}); }
-      function resultsFromNominatim(data){ return data.map(function(result){return format(result,"nominatim");}); }
-      function uniqueSorted(results){
-        var seen={};
-        return results.filter(function(result){
-          if(!result.hasPlace) return false;
-          var key=result.key || normalize(result.label);
-          if(seen[key]) return false; seen[key]=true; return true;
-        }).sort(function(a,b){
-          return Number(b.hasPostcode)-Number(a.hasPostcode) ||
-            Number(String(b.label).toLowerCase().includes("mazowieck"))-
-            Number(String(a.label).toLowerCase().includes("mazowieck"));
-        }).slice(0,6);
-      }
-      function showResults(results){
-        var queryText = input.value.trim().toLowerCase();
-        if (queryText === "piaseczno" || queryText === "piaseczno mazowieckie") {
-          results.unshift({label:"Piaseczno, 05-500, województwo mazowieckie", key:"piaseczno|05-500|mazowieckie", hasPlace:true, hasPostcode:true, lat:52.0814, lon:21.0236});
-        }
-        list.innerHTML="";
-        var usable=uniqueSorted(results);
-        if(!usable.length){
-          list.innerHTML='<li class="pyk-location-empty">Nie znaleziono miejscowości. Spróbuj wpisać nazwę lub kod pocztowy.</li>';
-          list.classList.add("is-visible"); return;
-        }
-        usable.forEach(function(result){
-          var item=document.createElement("li"), button=document.createElement("button");
-          button.type="button"; button.className="pyk-location-suggestion"; button.setAttribute("role","option");
-          button.textContent=result.label + (result.hasPostcode ? "" : " - kod pocztowy niedostępny");
-          button.addEventListener("mousedown",function(event){event.preventDefault()});
-          button.addEventListener("click",function(){
-            input.value=result.label; input.dataset.latitude=result.lat; input.dataset.longitude=result.lon; input.dataset.locationSelected="true"; closeList();
-          });
-          item.appendChild(button); list.appendChild(item);
-        });
-        list.classList.add("is-visible");
-      }
-      async function photon(query,signal){
-        var url=new URL("https://photon.komoot.io/api/");
-        url.searchParams.set("q",query); url.searchParams.set("limit","10"); url.searchParams.set("lang","pl");
-        url.searchParams.set("lat","52.2297"); url.searchParams.set("lon","21.0122");
-        var response=await fetch(url,{headers:{"Accept":"application/json"},signal:signal});
-        if(!response.ok) throw new Error("photon");
-        return resultsFromPhoton(await response.json());
-      }
-      async function nominatim(query,signal){
-        var url=new URL("https://nominatim.openstreetmap.org/search");
-        url.searchParams.set("format","jsonv2"); url.searchParams.set("addressdetails","1");
-        url.searchParams.set("countrycodes","pl"); url.searchParams.set("limit","10"); url.searchParams.set("accept-language","pl"); url.searchParams.set("q",query+", Polska");
-        var response=await fetch(url,{headers:{"Accept":"application/json","Accept-Language":"pl"},signal:signal});
-        if(!response.ok) throw new Error("nominatim");
-        return resultsFromNominatim(await response.json());
-      }
-      input.addEventListener("input",function(){
-        input.dataset.locationSelected="false"; delete input.dataset.latitude; delete input.dataset.longitude;
-        var query=input.value.trim(); clearTimeout(timer); if(controller) controller.abort();
-        if(query.length<2){closeList();return}
-        timer=setTimeout(async function(){
-          controller=new AbortController();
-          try{
-            var results=[];
-            try{results=await photon(query,controller.signal)}catch(error){if(error.name==="AbortError")throw error}
-            try{results=results.concat(await nominatim(query,controller.signal))}catch(error){if(error.name==="AbortError")throw error}
-            showResults(results);
-          }catch(error){
-            if(error.name!=="AbortError"){list.innerHTML='<li class="pyk-location-empty">Nie udało się pobrać podpowiedzi. Wpisz miejscowość ręcznie.</li>';list.classList.add("is-visible")}
-          }
-        },160);
-      });
-      document.addEventListener("click",function(event){if(!field.contains(event.target))closeList()});
-    })();
-  </script>
+
   <script src="/kalkulator/liczba-gosci.js?v=20261206"></script>
 </body>
 </html>
