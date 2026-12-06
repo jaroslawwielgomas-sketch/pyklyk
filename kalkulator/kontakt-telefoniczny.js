@@ -137,6 +137,7 @@
     pending=false;submit.disabled=false;decline.disabled=false;
     message.hidden=false;message.classList.toggle("is-error",!saved);
     if (saved) {
+      window.dispatchEvent(new CustomEvent("pyk:offer-contact",{detail:{method:"callback"}}));
       successful=true;form.hidden=true;decline.textContent="Zamknij";
       message.textContent="Dziękujemy! Otrzymaliśmy prośbę o telefon. Oddzwonimy, aby omówić Twoje przyjęcie.";
       trigger.textContent="Prośba o telefon wysłana";decline.focus();
