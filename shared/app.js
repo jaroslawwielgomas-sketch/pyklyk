@@ -99,159 +99,105 @@
      Użycie w wersji:  <div data-form></div>  → PL.renderForm() wypełni go.
      --------------------------------------------------------------------------- */
   PL.renderForm = function (selector) {
-    var mount = document.querySelector(selector || "[data-form]");
+    var mount = document.querySelector(selector || '[data-form]');
     if (!mount) return;
-
-    var today = new Date();
-    var min = today.getFullYear() + "-" +
-      String(today.getMonth() + 1).padStart(2, "0") + "-" +
-      String(today.getDate()).padStart(2, "0");
-
-    var evOpts = C.eventTypes.map(function (t) { return '<option value="' + t + '">' + t + "</option>"; }).join("");
-    var wojOpts = C.voivodeships.map(function (t) { return '<option value="' + t + '">' + t + "</option>"; }).join("");
-
-    mount.innerHTML =
-      '<form class="pl-form" novalidate>' +
-        '<div class="pl-form__grid">' +
-
-          field("Termin imprezy *", '<input class="pl-input" type="date" name="termin" min="' + min + '" required>', "full-sm") +
-          field("Typ imprezy *",
-            '<select class="pl-input" name="typ" required><option value="" disabled selected>Wybierz…</option>' + evOpts + "</select>") +
-          field("Liczba gości *", '<input class="pl-input" type="number" name="goscie" min="1" max="2000" placeholder="np. 120" required>') +          field("Miejscowość *", '<input class="pl-input" type="text" name="miejscowosc" placeholder="np. Otwock" required>') +
-          field("Województwo *",
-            '<select class="pl-input" name="wojewodztwo" required><option value="" disabled selected>Wybierz…</option>' + wojOpts + "</select>") +
-
-          field("Imię i nazwisko *", '<input class="pl-input" type="text" name="imie" placeholder="Jan Kowalski" autocomplete="name" required>') +
-          field("E-mail *", '<input class="pl-input" type="email" name="email" placeholder="jan@przyklad.pl" autocomplete="email" required>') +
-          field("Telefon (opcjonalnie)", '<input class="pl-input" type="tel" name="telefon" placeholder="np. 500 600 700" autocomplete="tel">') +
-
-          field("Twoja wiadomość *",
-            '<textarea class="pl-input" name="wiadomosc" rows="4" placeholder="Napisz kilka słów o swojej imprezie…" required></textarea>', "full") +
-
-        "</div>" +
-
-        // Honeypot (anti-spam, ukryty)
-        '<input type="checkbox" name="botcheck" tabindex="-1" style="position:absolute;left:-9999px" aria-hidden="true">' +
-
-        '<label class="pl-check">' +
-          '<input type="checkbox" name="rodo" required>' +
-          '<span>Wyrażam zgodę na przetwarzanie moich danych osobowych w celu obsługi zapytania ofertowego, zgodnie z <a href="' + (C.config.privacyUrl || "#") + '" target="_blank" rel="noopener">polityką prywatności (RODO)</a>. *</span>' +
-        "</label>" +
-
-        '<button class="pl-form__submit" type="submit">' + (C.copy.contact.formCta || "Wyślij zapytanie") + " " + PL.icon("arrow", { size: 18 }) + "</button>" +
-        '<p class="pl-form__status" data-form-status role="status" aria-live="polite"></p>' +
-      "</form>";
-
-    wireForm(mount.querySelector("form"));
-
-    function field(label, control, extra) {
-      return '<label class="pl-field ' + (extra ? "pl-field--" + extra : "") + '">' +
-        '<span class="pl-field__label">' + label + "</span>" + control + "</label>";
-    }
-  };
-
-  function wireForm(form) {
-    if (!form) return;
-    var status = form.querySelector("[data-form-status]");
     var cfg = C.config;
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      status.className = "pl-form__status";
-      status.textContent = "";
-
-      // walidacja natywna
-      if (!form.checkValidity()) {
-        var firstInvalid = form.querySelector(":invalid");
-        if (firstInvalid) firstInvalid.reportValidity();
-        setStatus("Uzupełnij wymagane pola.", "error");
-        return;
-      }
-      if (form.botcheck && form.botcheck.checked) return; // bot
-
-      var d = collect(form);
-      var mode = (cfg.form && cfg.form.mode) || "mailto";
-
-      if (mode === "web3forms" && cfg.form.accessKey) {
-        sendWeb3Forms(d);
-      } else if (mode === "formspree" && cfg.form.accessKey) {
-        sendFormspree(d);
-      } else {
-        sendMailto(d);
-      }
+    var steps = [
+      {question: 'Na jaką imprezę szukasz drink baru?', options: ['Wesele', 'Impreza firmowa', 'Urodziny / inna impreza']},
+      {question: 'Ilu gości planujesz zaprosić?', options: ['Do 50 osób', '51–100 osób', '101–150 osób', 'Powyżej 150 osób']},
+      {question: 'Kiedy planujesz imprezę?', options: ['W ciągu 3 miesięcy', 'Za 3–12 miesięcy', 'Później / jeszcze nie wiem']}
+    ];
+    var answers = [], busy = false, sent = false, timer;
+    var style = document.createElement('style');
+    style.textContent = '.contact__grid{grid-template-columns:1fr}.contact__intro{max-width:none}.pl-conversation{display:grid;gap:16px}.pl-conversation__row{display:grid;gap:12px;padding:18px;border:1px solid var(--line-warm,#ddd);border-radius:18px}.pl-conversation__choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}.pl-conversation button{font:inherit;cursor:pointer}.pl-conversation__choice{padding:18px 12px;border:1px solid var(--line-warm,#ddd);border-radius:12px;background:var(--cream-2,#faf8f3);color:inherit}.pl-conversation__choice[aria-pressed=true]{background:var(--sage,#52634d);color:white}.pl-conversation__change{justify-self:start;background:none;border:0;text-decoration:underline;padding:4px;color:inherit}.pl-conversation__typing{letter-spacing:5px;animation:pl-dots .8s ease-in-out infinite alternate}.pl-conversation__details{display:grid;gap:14px}.pl-conversation__details label{display:grid;gap:8px}.pl-conversation__details .pl-check{display:flex;align-items:flex-start}.pl-conversation__details .pl-check input{flex-shrink:0;margin-top:5px}.pl-conversation [hidden]{display:none!important}@keyframes pl-dots{to{opacity:.35}}@media(prefers-reduced-motion:reduce){.pl-conversation__typing{animation:none}}';
+    document.head.appendChild(style);
+    mount.innerHTML = '<div class="pl-conversation"><p>Odpowiedz na 3 krótkie pytania. Zostaw numer, a oddzwonimy w ciągu 24 godzin.</p><div data-conversation-log aria-live="polite" aria-relevant="additions"></div><form class="pl-conversation__details" hidden><p data-summary></p><label>Twój numer telefonu<input class="pl-input" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="np. 500 600 700" maxlength="25" required></label><label>Data i miejscowość (opcjonalnie)<input class="pl-input" name="szczegoly" type="text" maxlength="300" placeholder="np. 12 czerwca 2027, Otwock"></label><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><label class="pl-check"><input name="rodo" type="checkbox" required><span>Proszę o kontakt telefoniczny w sprawie oferty. Zapoznałem/am się z <a href="/polityka-prywatnosci.html" target="_blank" rel="noopener">polityką prywatności</a>.</span></label><button class="pl-form__submit" type="submit">Poproś o telefon</button><p class="pl-form__status" role="status" aria-live="polite"></p></form></div>';
+    var log = mount.querySelector('[data-conversation-log]');
+    var form = mount.querySelector('form');
+    var submit = form.querySelector('[type=submit]');
+    var status = form.querySelector('[role=status]');
+    function addStep(index, focus) {
+      var row = document.createElement('div');
+      row.className = 'pl-conversation__row';
+      row.dataset.step = index;
+      var question = document.createElement('p');
+      question.textContent = steps[index].question;
+      row.appendChild(question);
+      var choices = document.createElement('div');
+      choices.className = 'pl-conversation__choices';
+      choices.setAttribute('role', 'group');
+      choices.setAttribute('aria-label', steps[index].question);
+      steps[index].options.forEach(function (answer) {
+        var button = document.createElement('button');
+        button.type = 'button'; button.className = 'pl-conversation__choice';
+        button.textContent = answer; button.setAttribute('aria-pressed', 'false');
+        button.addEventListener('click', function () {
+          if (busy || sent || answers[index]) return;
+          answers[index] = answer;
+          choices.querySelectorAll('button').forEach(function (el) { el.hidden = el !== button; });
+          button.setAttribute('aria-pressed', 'true');
+          var change = document.createElement('button');
+          change.type = 'button'; change.className = 'pl-conversation__change'; change.textContent = 'Zmień odpowiedź';
+          change.addEventListener('click', function () {
+            if (busy || sent) return;
+            clearTimeout(timer); answers.length = index; form.hidden = true;
+            Array.from(log.children).forEach(function (el) { if (Number(el.dataset.step) >= index) el.remove(); });
+            addStep(index, true);
+          });
+          row.appendChild(change);
+          var dots = document.createElement('p'); dots.className = 'pl-conversation__typing';
+          dots.textContent = '•••'; dots.setAttribute('aria-label', 'Przygotowujemy kolejne pytanie'); row.appendChild(dots);
+          busy = true;
+          timer = setTimeout(function () {
+            dots.remove(); busy = false;
+            if (index + 1 < steps.length) addStep(index + 1, true);
+            else {
+              form.querySelector('[data-summary]').textContent = 'Twoja impreza: ' + answers.join(' · ') + '. Podaj numer, żebyśmy mogli omówić ofertę.';
+              form.hidden = false; form.elements.telefon.focus({preventScroll:true});
+            }
+          }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 550);
+        });
+        choices.appendChild(button);
+      });
+      row.appendChild(choices); log.appendChild(row);
+      if (focus) choices.querySelector('button').focus({preventScroll:true});
+    }
+    addStep(0, false);
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (busy || sent || form.elements.website.value || answers.length !== steps.length) return;
+      var phone = form.elements.telefon;
+      var digits = phone.value.replace(/\D/g, '');
+      phone.setCustomValidity(digits.length < 9 || digits.length > 15 || /[^\d\s+().-]/.test(phone.value) ? 'Podaj poprawny numer telefonu, np. 500 600 700.' : '');
+      if (!form.reportValidity()) return;
+      busy = true; submit.disabled = true;
+      status.textContent = 'Wysyłamy prośbę o kontakt…';
+      var controls = mount.querySelectorAll('button, input');
+      controls.forEach(function (el) { el.disabled = true; });
+      var controller = new AbortController();
+      var timeout = setTimeout(function () { controller.abort(); }, 20000);
+      try {
+        if (!cfg.form || cfg.form.mode !== 'web3forms' || !cfg.form.accessKey) throw new Error('Brak konfiguracji wysyłki');
+        var response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST', headers: {'Content-Type':'application/json', Accept:'application/json'},
+          signal: controller.signal,
+          body: JSON.stringify({access_key:cfg.form.accessKey, subject:'Pyk Łyk – prośba o telefon ze strony', from_name:'Formularz Pyk Łyk',
+            telefon:phone.value.trim(), typ:answers[0], goscie:answers[1], termin:answers[2],
+            szczegoly:form.elements.szczegoly.value.trim(), zgoda:'Prośba o kontakt w sprawie oferty; polityka prywatności zaakceptowana',
+            message:'Telefon: ' + phone.value.trim() + '\n' + answers.join('\n') + '\n' + form.elements.szczegoly.value.trim(),
+            source:'rozmowa-pyklyk', pageUrl:window.location.href.split(/[?#]/)[0]})
+        });
+        var result = await response.json();
+        if (!response.ok || result.success !== true) throw new Error('Niepotwierdzona wysyłka');
+        sent = true; status.textContent = 'Dziękujemy! Prośba została wysłana. Oddzwonimy w ciągu 24 godzin.';
+        submit.textContent = 'Prośba wysłana';
+      } catch (error) {
+        status.textContent = 'Nie udało się potwierdzić wysyłki. Spróbuj ponownie albo zadzwoń: ' + cfg.phone + '.';
+        controls.forEach(function (el) { el.disabled = false; });
+      } finally { clearTimeout(timeout); busy = false; }
     });
-
-    function collect(f) {
-      var g = function (n) { return (f.elements[n] && f.elements[n].value || "").trim(); };
-      return {
-        termin: g("termin"), typ: g("typ"), goscie: g("goscie"), miejscowosc: g("miejscowosc"), wojewodztwo: g("wojewodztwo"),
-        imie: g("imie"), email: g("email"), telefon: g("telefon"), wiadomosc: g("wiadomosc")
-      };
-    }
-
-    function bodyText(d) {
-      return [
-        "ZAPYTANIE OFERTOWE - PYK ŁYK",
-        "----------------------------------------",
-        "Termin imprezy:  " + d.termin,
-        "Typ imprezy:     " + d.typ,
-        "Liczba gości:    " + d.goscie,        "Miejscowość:     " + d.miejscowosc,
-        "Województwo:     " + d.wojewodztwo,
-        "----------------------------------------",
-        "Imię i nazwisko: " + d.imie,
-        "E-mail:          " + d.email,
-        "Telefon:         " + (d.telefon || "-"),
-        "----------------------------------------",
-        "Wiadomość:",
-        d.wiadomosc,
-        "",
-        "Zgoda RODO: TAK"
-      ].join("\n");
-    }
-
-    function sendMailto(d) {
-      var url = "mailto:" + cfg.email +
-        "?subject=" + encodeURIComponent(cfg.formSubject) +
-        "&body=" + encodeURIComponent(bodyText(d));
-      setStatus("Otwieram Twój program pocztowy… Jeśli się nie otworzył, zadzwoń: " + cfg.phone, "info");
-      window.location.href = url;
-    }
-
-    function sendWeb3Forms(d) {
-      setStatus("Wysyłam…", "info");
-      var payload = Object.assign({
-        access_key: cfg.form.accessKey,
-        subject: cfg.formSubject,
-        from_name: "Formularz PYK ŁYK - " + d.imie
-      }, d);
-      fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload)
-      }).then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (j.success) { form.reset(); setStatus("Dziękujemy! Zapytanie zostało wysłane - odezwiemy się wkrótce.", "success"); }
-          else setStatus("Nie udało się wysłać. Zadzwoń: " + cfg.phone, "error");
-        })
-        .catch(function () { setStatus("Błąd połączenia. Zadzwoń: " + cfg.phone, "error"); });
-    }
-
-    function sendFormspree(d) {
-      setStatus("Wysyłam…", "info");
-      var fd = new FormData();
-      Object.keys(d).forEach(function (k) { fd.append(k, d[k]); });
-      fd.append("_subject", cfg.formSubject);
-      fetch(cfg.form.accessKey, { method: "POST", headers: { Accept: "application/json" }, body: fd })
-        .then(function (r) { return r.json(); })
-        .then(function () { form.reset(); setStatus("Dziękujemy! Zapytanie zostało wysłane.", "success"); })
-        .catch(function () { setStatus("Błąd połączenia. Zadzwoń: " + cfg.phone, "error"); });
-    }
-
-    function setStatus(msg, type) {
-      status.textContent = msg;
-      status.className = "pl-form__status is-" + type;
-    }
-  }
+    form.elements.telefon.addEventListener('input', function () { this.setCustomValidity(''); });
+  };
 
   /* ---------------------------------------------------------------------------
      LICZNIKI - animacja liczb, gdy wejdą w widok  ([data-counter="1000"])
