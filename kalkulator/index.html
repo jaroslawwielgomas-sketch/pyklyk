@@ -1105,11 +1105,6 @@
           <fieldset class="pyk-fieldset">
             <legend class="pyk-legend">Dane wydarzenia</legend>
             <div class="pyk-grid">
-              <div class="pyk-field">
-                <label for="clientEmail">Adres e-mail</label>
-                <input class="pyk-input" id="clientEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="np. anna@email.pl" required>
-                <small>Na ten adres wyślemy podsumowanie oferty.</small>
-              </div>
 
               <div class="pyk-field">
                 <label for="guestCount">Ilość gości</label>
@@ -1138,10 +1133,6 @@
               <input class="pyk-input" id="distanceKm" name="distance" type="number" inputmode="decimal" min="0" step="1" placeholder="np. 84" required>
               <small>Pierwsze 50 km jest w cenie. Każdy kolejny kilometr: 1,50 zł przed podwyżką za rok wesela. Możesz też wpisać dystans ręcznie.</small>
             </div>
-          <label class="pyk-consent">
-            <input type="checkbox" id="privacyConsent" name="privacy" required>
-            <span>Wyrażam zgodę na kontakt w sprawie oferty i akceptuję <a href="/polityka-prywatnosci.html" target="_blank" rel="noopener">politykę prywatności</a>.</span>
-          </label>
           </fieldset>
 
           <fieldset class="pyk-fieldset">
@@ -1221,6 +1212,17 @@
             </ul>
           </section>
         </div>
+          <div class="pyk-field">
+            <label for="clientEmail">Adres e-mail</label>
+            <input class="pyk-input" id="clientEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="np. anna@email.pl" required>
+            <small>Na ten adres wyślemy podsumowanie oferty.</small>
+          </div>
+
+          <label class="pyk-consent">
+            <input type="checkbox" id="privacyConsent" name="privacy" required>
+            <span>Wyrażam zgodę na kontakt w sprawie oferty i akceptuję <a href="/polityka-prywatnosci.html" target="_blank" rel="noopener">politykę prywatności</a>.</span>
+          </label>
+
           <button class="pyk-button pyk-button-primary" style="width:100%" type="submit" id="showQuoteBtn" aria-controls="quoteSummary">Pokaż wycenę</button>
           <div class="pyk-alert" id="formAlert" role="alert"></div>
         </form>
