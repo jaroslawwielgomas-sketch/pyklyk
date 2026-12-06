@@ -24,3 +24,9 @@ Wdrożony projekt Apps Script obsługuje arkusz leadów i powiadomienia na `kont
 1. Otwórz [kalkulator](https://pyklyk.pl/kalkulator/) i użyj własnego działającego adresu e-mail. CRM może pominąć powiadomienia dla adresów zaczynających się od `test@` lub `demo@`.
 2. Wyślij zapytanie o dostępność terminu albo zapytanie indywidualne.
 3. Sprawdź potwierdzenie w kalkulatorze, wpis w arkuszu leadów i powiadomienie na skrzynce firmowej.
+
+## Formularz rozmowy na stronie głównej
+
+Sekcja kontaktowa zawiera trzy pytania i prośbę o numer telefonu, bez imienia i e-maila. Klient może zmienić odpowiedzi przed wysłaniem. Prośby są wysyłane przez istniejącą konfigurację Web3Forms z `shared/content.js`. Potwierdzenie pojawia się wyłącznie po poprawnej odpowiedzi usługi. Formularz ten nie zapisuje zgłoszeń w arkuszu CRM; kalkulator nadal korzysta z osobnego endpointu Google Apps Script. Nie zastępuj aktywnego skryptu CRM starszą kopią z repozytorium.
+
+Sprawdzono lokalnie przebieg pytań, zmianę odpowiedzi, walidację telefonu, ponowienie po błędzie, zachowanie danych i blokadę podwójnego wysłania po sukcesie. Usługa Web3Forms przyjęła oznaczoną wiadomość testową; odbiór w skrzynce wymaga osobnego sprawdzenia.
