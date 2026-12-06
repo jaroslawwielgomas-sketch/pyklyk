@@ -1,0 +1,93 @@
+/* Port of the approved Pyk Łyk prototype, isolated from homepage styles. */
+(() => {
+'use strict';
+const mount=document.getElementById('pyk-conversation');if(!mount)return;
+const root=mount.attachShadow({mode:'open'});
+root.innerHTML="<style>\n:host{--ink:#172e29;--green:#204d40;--lime:#d9ec9e;--muted:#61706a;--line:#dde5de}*{box-sizing:border-box}.demo-content{margin:0;background:#f7f9f5;color:var(--ink);font:16px/1.5 system-ui,sans-serif}button,input{font:inherit}button,a,input{outline-offset:4px}button{cursor:pointer}header{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:24px}.logo{font-size:29px;font-weight:900;letter-spacing:-2px}.logo span{color:#68834a}.demo{border:1px solid var(--line);border-radius:24px;padding:7px 13px;font-size:13px;color:var(--muted)}main{max-width:1180px;margin:auto;padding:35px 24px 70px;display:grid;grid-template-columns:0.9fr 1.1fr;gap:75px;align-items:start}.intro{position:sticky;top:30px;padding-top:35px}.eyebrow{font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#577647}h2{font-size:clamp(38px,5vw,64px);line-height:1.04;letter-spacing:-3px;margin:20px 0 25px}h2 em{font-family:Georgia,serif;font-weight:400;color:#547c49}.intro p{font-size:18px;color:var(--muted);max-width:410px}.tags{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0}.tags span{font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:22px}.art{margin-top:42px;width:210px;height:180px;position:relative}.glass{position:absolute;left:40px;top:6px;width:130px;height:75px;background:linear-gradient(160deg,#b7d77c,#ebf5c7);clip-path:polygon(0 0,100% 0,53% 100%,47% 100%)}.stem{position:absolute;top:75px;left:102px;height:77px;width:4px;background:var(--green)}.base{position:absolute;top:151px;left:70px;width:70px;height:4px;border-radius:20px;background:var(--green)}.citrus{position:absolute;width:60px;height:60px;border-radius:50%;border:6px solid #85a953;background:#e6f4ad;top:-6px;left:130px}.spark{position:absolute;top:80px;left:190px;font-size:30px;color:#90aa57}.card{background:white;border:1px solid var(--line);border-radius:26px;box-shadow:0 20px 70px #173a2510;overflow:hidden}.cardhead{padding:24px 26px 20px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}.avatar{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:15px;background:var(--green);color:var(--lime);font-weight:900;font-size:20px}.cardhead strong{display:block}.cardhead small{font-size:13px;color:var(--muted)}.restart{margin-left:auto;background:transparent;border:0;color:var(--muted);font-size:14px;padding:8px}.progress{height:4px;background:#edf0e9}.progress div{height:100%;background:#90b461;transition:width .3s}.conversation{padding:26px}.turn{margin-bottom:20px}.options,.fields,.reply,.success{animation:enter .25s ease}.bubble.typing{width:fit-content;min-width:72px;margin-top:12px}.conversation{overflow-anchor:none}.bubble{background:#f0f4ee;padding:15px 18px;border-radius:3px 18px 18px 18px;max-width:93%;margin-bottom:12px}.reply{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:14px 0 25px}.reply span{background:var(--green);color:white;padding:11px 17px;border-radius:17px 3px 17px 17px;white-space:pre-line}.edit{border:0;background:transparent;color:var(--muted);font-size:13px;padding:7px}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.option{border:1px solid var(--line);background:#fff;text-align:left;border-radius:14px;padding:17px 14px;min-height:77px;color:var(--ink);transition:.15s}.option:hover{border-color:#668e49;background:#f5faed;transform:translateY(-2px)}.option b{display:block;font-size:24px;margin-bottom:7px;font-weight:400}.step{color:var(--muted);font-size:13px;margin:0 0 13px}.fields{display:grid;gap:14px}label{font-size:14px;font-weight:600;display:block}input{width:100%;margin-top:6px;border:1px solid #ccd7ce;border-radius:11px;background:white;padding:13px;color:var(--ink);min-width:0}input:disabled{background:#f2f4f0}label.check{font-weight:400;display:flex;gap:10px;align-items:center}input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--green)}.primary{background:var(--green);color:white;padding:14px 20px;border:0;border-radius:12px;width:100%;font-weight:650}.note{font-size:13px;color:var(--muted);margin:3px 0}.error{font-size:14px;color:#ac3333}.footer{border-top:1px solid var(--line);padding:19px 26px;color:var(--muted);font-size:14px}.footer a{color:var(--green);font-weight:600}.success{text-align:center;background:#f3f8e9;border-radius:18px;padding:28px 18px}.success .tick{font-size:35px;color:var(--green)}.success h2{font-size:24px}.summary{text-align:left;font-size:15px;white-space:pre-line;border-top:1px solid var(--line);padding-top:16px}.typing{display:flex;gap:5px;padding:16px}.typing i{width:7px;height:7px;background:#6c8067;border-radius:50%;animation:pulse .6s infinite alternate}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes pulse{to{opacity:.25;transform:translateY(-3px)}}@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(max-width:760px){header{padding:18px 20px}.logo{font-size:26px}main{display:block;padding:8px 16px 35px}.intro{position:static;padding:10px 6px 15px}.eyebrow{font-size:12px}h2{font-size:40px;letter-spacing:-1.6px;margin:12px 0 15px}.intro p{font-size:16px;margin:10px 0}.art,.tags{display:none}.cardhead{padding:18px}.conversation{padding:20px 16px}.footer{padding:17px}.card{border-radius:20px}.option{padding:14px 12px}.demo{font-size:12px}} \n[hidden]{display:none!important}.writing::after{content:\"\";display:inline-block;width:2px;height:1em;background:var(--green);margin-left:3px;vertical-align:-2px;animation:pulse .5s infinite alternate}\nheader{max-width:none;padding:22px clamp(16px,4vw,70px)}\nmain{max-width:none;display:block;padding:12px clamp(16px,4vw,70px) 65px}\n.intro{position:static;text-align:center;padding:20px 10px 32px}\nh2{font-size:clamp(32px,3.8vw,54px);line-height:1.15;letter-spacing:-1.6px;margin:12px auto 16px}.intro p{max-width:none;margin:0 auto}\n.card{width:100%}.cardhead{padding:24px clamp(18px,3vw,44px)}.conversation{padding:30px clamp(18px,3vw,44px)}\n.options{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.options.guests{grid-template-columns:repeat(5,minmax(0,1fr))}\n.option{text-align:center;position:relative;min-height:110px;padding:22px 16px}.option b{font-size:29px}.option.selected{background:var(--green);border-color:var(--green);color:white}.option.selected::after{content:'✓';position:absolute;right:9px;top:7px;display:grid;place-items:center;background:var(--lime);color:var(--green);border-radius:50%;width:23px;height:23px;font-size:15px;font-weight:800}.option[aria-pressed=false]{background:#fafbf8}.option:disabled{cursor:default}.option:disabled:hover{transform:none}\n.bubble{width:fit-content;max-width:95%}.fields{max-width:600px;padding:24px;border:1px solid var(--line);border-radius:16px;background:#fafcf8}.fields input{background:#fff}.reply{justify-content:flex-start}.reply span{background:#eef2e9;color:var(--ink)}.footer{text-align:center}.summary-bubble{border-left:3px solid #91ad63;max-width:100%;font-weight:550}\n@media(max-width:760px){header{padding:18px 16px}main{padding:0 12px 30px}.intro{padding:16px 5px 25px}h2{font-size:34px}.options,.options.guests{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.option{min-height:90px;padding:18px 10px}.conversation{padding:22px 14px}.cardhead{padding:17px 14px}.fields{max-width:none;padding:17px}.demo{max-width:145px;text-align:center}.footer{padding:17px 14px}}\n\n:host{display:block;width:100%;scroll-margin-top:100px}.demo-content{padding-top:24px}.honeypot{position:absolute;left:-10000px;top:auto}button:disabled{cursor:wait}.fields{width:100%;box-sizing:border-box}.option span{overflow-wrap:anywhere}\n</style><div class=\"demo-content\"><main><section class=\"intro\"><div class=\"eyebrow\">Mobilny drink bar · Pyk Łyk</div><h2>Zaplanujmy bar na <em>Twoją imprezę.</em></h2><p>Kilka krótkich odpowiedzi — pomożemy dobrać ofertę.</p></section><section class=\"card\" aria-label=\"Formularz rozmowy\"><div class=\"cardhead\"><div class=\"avatar\">PŁ</div><div><strong>Zaplanujmy Wasz bar</strong><small>Krótki formularz w formie rozmowy</small></div><button class=\"restart\" id=\"reset\">Od nowa</button></div><div class=\"progress\"><div id=\"bar\"></div></div><div class=\"conversation\" id=\"chat\" aria-live=\"polite\"></div><div class=\"footer\">Wolisz od razu poznać cenę? <a href=\"https://pyklyk.pl/kalkulator/\" target=\"_blank\" rel=\"noopener\">Przejdź do kalkulatora</a></div></section></main></div>";
+
+const chat=root.getElementById('chat'),bar=root.getElementById('bar');
+let answers=[],stage=0,busy=false,sending=false,sent=false,engaged=false,timer,typingTimer,turns=[];
+root.addEventListener('click',()=>{engaged=true},{capture:true});root.addEventListener('submit',()=>{engaged=true},{capture:true});
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const questions=['Cześć! 🍸 Na jaką imprezę szukasz drink baru?','Na ile osób planujecie imprezę?','Kiedy i gdzie będziecie świętować?','Zostaw numer telefonu — pomożemy dobrać ofertę podczas rozmowy.'];
+const choices=[[['💍','Wesele'],['🥂','Impreza firmowa'],['🎉','Urodziny / 18-stka'],['✨','Inna impreza']],[['','Do 25'],['','26–50'],['','51–75'],['','76–100'],['','101–125'],['','126–150'],['','151–175'],['','176–200'],['','Ponad 200'],['','Jeszcze nie wiem']]];
+function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+function focusLatest(element){if(!engaged)return;if(element)element.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'nearest'})}
+function question(i){return i===1&&answers[0]?.display==='Wesele'?'Piękna okazja! 💍 Na ile osób planujecie wesele?':questions[i]}
+function clearTimers(){clearTimeout(timer);clearTimeout(typingTimer)}
+function editAnswer(i){if(sending||sent)return;clearTimers();busy=false;answers.length=i;stage=i;turns.splice(i).forEach(t=>t.remove());chat.querySelector('.success')?.remove();appendQuestion(i,false)}
+function next(value){
+ if(busy||sending||sent)return;busy=true;const i=stage,active=turns[i];answers[i]=value;answers.length=i+1;
+ const opts=active.querySelector('.options');if(opts){opts.querySelectorAll('button').forEach(b=>{const selected=b.dataset.value===value.display;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected))})}else active.querySelector('.fields')?.remove();
+ if(!opts){const r=node('div','reply'),edit=node('button','edit','Zmień');edit.setAttribute('aria-label','Zmień odpowiedź: '+question(i));edit.onclick=()=>editAnswer(i);r.append(edit,node('span','',value.display));active.append(r);focusLatest(r);}
+ stage++;bar.style.width=(stage/4*100)+'%';
+ if(stage===4){timer=setTimeout(()=>{busy=false;finish()},reduced()?0:450);return}
+ timer=setTimeout(()=>appendQuestion(stage,true),reduced()?0:250);
+}
+function responseMessages(i){
+ if(i===1)return [answers[0].display==='Wesele'?'Szykuje się wyjątkowy dzień! 💍':'Brzmi jak okazja do wspólnego świętowania! 🥂'];
+ if(i===2)return [answers[1].display==='Jeszcze nie wiem'?'Nie szkodzi, liczbę gości ustalimy później.':'Dopasujemy bar do Waszej liczby gości!'];
+ if(i===3)return ['Mamy już najważniejsze informacje!', 'Wasza impreza: '+answers[0].display.toLowerCase()+'. Liczba gości: '+answers[1].display+'. '+answers[2].display+'. Porozmawiajmy o ofercie dopasowanej do Waszych planów.'];
+ return [];
+}
+function choose(i,value){
+ if(busy||sending||sent)return;
+ if(i<stage){clearTimers();answers.length=i;stage=i;turns.splice(i+1).forEach(t=>t.remove());chat.querySelector('.success')?.remove()}
+ next(value);
+}
+function appendQuestion(i,withDots){
+ busy=true;const active=node('div','turn');active.dataset.step=i;turns[i]=active;chat.append(active);
+ const messages=[...responseMessages(i),question(i)];let n=0;
+ function writeNext(){
+  const message=node('div','bubble');if(i===3&&n===1)message.classList.add('summary-bubble');active.append(message);
+  const begin=()=>{
+   const full=messages[n],letters=Array.from(full);message.replaceChildren();message.classList.remove('typing');message.classList.add('writing');message.removeAttribute('aria-label');
+   const visible=node('span');visible.setAttribute('aria-hidden','true');message.append(visible);let count=0;
+   const type=()=>{count++;visible.textContent=letters.slice(0,count).join('');if(count<letters.length&&!reduced()){typingTimer=setTimeout(type,/[,.!?]/.test(letters[count-1])?85:19)}else{message.classList.remove('writing');message.textContent=full;n++;if(n<messages.length){timer=setTimeout(writeNext,reduced()?0:280)}else{busy=false;addControls(active,i);focusLatest(active.lastElementChild)}}};
+   if(reduced())count=letters.length-1;type();
+  };
+  if(withDots&&!reduced()&&n===0){message.classList.add('typing');message.setAttribute('aria-label','Pyk Łyk pisze');for(let j=0;j<3;j++)message.append(node('i'));focusLatest(message);timer=setTimeout(begin,800)}else begin();
+ }
+ writeNext();
+}
+function addControls(active,i){
+ if(i<2){const opts=node('div',i===1?'options guests':'options');choices[i].forEach(([icon,text])=>{const b=node('button','option');if(icon)b.append(node('b','',icon));b.append(node('span','',text));b.dataset.value=text;b.setAttribute('aria-pressed','false');b.onclick=()=>choose(i,{display:text});opts.append(b)});active.append(opts);return}
+ const f=node('form','fields');
+ if(i===2){
+ f.innerHTML='<label>Data imprezy<input type="date" name="date" required></label><label class="check"><input type="checkbox" name="unknown">Nie znam jeszcze terminu</label><label>Miejscowość<input name="city" placeholder="np. Warszawa" maxlength="100" required autocomplete="address-level2"></label><button class="primary">Dalej</button>';
+ const d=f.elements.date,today=new Date();d.min=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+ f.elements.unknown.onchange=()=>{d.disabled=f.elements.unknown.checked;d.required=!d.disabled};
+ f.onsubmit=e=>{e.preventDefault();const city=f.elements.city.value.trim();if(!city){f.elements.city.setCustomValidity('Podaj miejscowość.');f.elements.city.reportValidity();return}const date=f.elements.unknown.checked?'Termin do ustalenia':d.value.split('-').reverse().join('.');next({display:date+' · '+city,date:f.elements.unknown.checked?'':d.value,city})};f.elements.city.oninput=()=>f.elements.city.setCustomValidity('');
+ }else{
+ f.innerHTML='<label>Twój numer telefonu<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="np. 500 600 700" required></label><input class="honeypot" name="website" type="text" autocomplete="off" tabindex="-1" aria-hidden="true"><p class="note">Oddzwonimy w ciągu 24 godzin. Klikając „Poproś o kontakt”, prosisz Pyk Łyk o telefon w sprawie oferty. <a href="/polityka-prywatnosci.html" target="_blank" rel="noopener">Polityka prywatności</a>.</p><p class="error" role="alert" hidden></p><button class="primary">Poproś o kontakt</button>';
+ f.onsubmit=e=>{e.preventDefault();const raw=f.elements.phone.value.trim(),digits=raw.replace(/\D/g,'');if(!/^[+\d\s()-]+$/.test(raw)||digits.length<9||digits.length>15){const err=f.querySelector('.error');err.hidden=false;err.textContent='Wpisz numer zawierający od 9 do 15 cyfr.';return}sendContact(f,raw)};
+ }
+ active.append(f);
+}
+function finish(){const s=node('div','success');s.append(node('div','tick','✓'),node('h2','','Dziękujemy za wiadomość!'),node('p','','Otrzymaliśmy prośbę o kontakt. Oddzwonimy w ciągu 24 godzin, żeby omówić Waszą imprezę.'),node('div','summary',answers.map(a=>a.display).join('\n')));root.getElementById('reset').disabled=false;const b=node('button','primary','Zaplanuj inną imprezę');b.style.marginTop='20px';b.onclick=reset;s.append(b);chat.append(s);focusLatest(s)}
+function reset(){if(sending)return;sent=false;clearTimers();answers=[];stage=0;busy=false;turns=[];chat.replaceChildren();bar.style.width='0%';appendQuestion(0,false)}
+ root.getElementById('reset').onclick=reset;reset();
+
+async function sendContact(form,phone){
+ if(busy||sending||sent||form.elements.website.value||!form.reportValidity())return;
+ sending=true;const controls=root.querySelectorAll('button,input');const previousDisabled=Array.from(controls,e=>e.disabled);controls.forEach(e=>e.disabled=true);
+ const button=form.querySelector('button.primary'),error=form.querySelector('.error');error.hidden=true;button.textContent='Wysyłamy…';
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
+ try{
+  const cfg=window.PYKLYK.config;
+  if(cfg.form.mode!=='web3forms'||!cfg.form.accessKey)throw Error('Brak konfiguracji');
+  const response=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:controller.signal,body:JSON.stringify({
+   access_key:cfg.form.accessKey,subject:'Pyk Łyk – prośba o telefon ze strony',from_name:'Formularz rozmowy Pyk Łyk',
+   telefon:phone,typ:answers[0].display,goscie:answers[1].display,termin:answers[2].date||'Termin do ustalenia',miejscowosc:answers[2].city,
+   message:'Prośba o kontakt telefoniczny w sprawie oferty.\nTelefon: '+phone+'\n'+answers.map(a=>a.display).join('\n'),
+   source:'rozmowa-pyklyk',pageUrl:window.location.href.split(/[?#]/)[0],zgoda:'Klient poprosił o kontakt telefoniczny w sprawie oferty; link do polityki prywatności przy przycisku.'
+  })});
+  const result=await response.json();if(!response.ok||result.success!==true)throw Error('Niepotwierdzona wysyłka');
+  sending=false;next({display:phone});sent=true;
+ }catch(e){
+  error.hidden=false;error.textContent='Nie udało się potwierdzić wysyłki. Spróbuj ponownie albo zadzwoń: 513 595 540.';
+  controls.forEach((element,index)=>element.disabled=previousDisabled[index]);button.textContent='Poproś o kontakt';
+ }finally{clearTimeout(timeout);sending=false}
+}
+
+})();

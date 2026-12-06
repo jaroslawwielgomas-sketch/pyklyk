@@ -25,8 +25,8 @@ Wdrożony projekt Apps Script obsługuje arkusz leadów i powiadomienia na `kont
 2. Wyślij zapytanie o dostępność terminu albo zapytanie indywidualne.
 3. Sprawdź potwierdzenie w kalkulatorze, wpis w arkuszu leadów i powiadomienie na skrzynce firmowej.
 
-## Formularz rozmowy na stronie głównej
+## Formularz rozmowy na początku strony
 
-Sekcja kontaktowa zawiera trzy pytania i prośbę o numer telefonu, bez imienia i e-maila. Klient może zmienić odpowiedzi przed wysłaniem. Prośby są wysyłane przez istniejącą konfigurację Web3Forms z `shared/content.js`. Potwierdzenie pojawia się wyłącznie po poprawnej odpowiedzi usługi. Formularz ten nie zapisuje zgłoszeń w arkuszu CRM; kalkulator nadal korzysta z osobnego endpointu Google Apps Script. Nie zastępuj aktywnego skryptu CRM starszą kopią z repozytorium.
+`shared/conversation.js` przenosi zaakceptowany prototyp „Pyk Łyk — rozmowa o Twojej imprezie” (projekt `appgprj_6b14bf2847348191ad58f8e207180f69`) bezpośrednio pod główne zdjęcie. Zachowuje pełną szerokość, dymki, kafelki, przedziały co 25 gości, datę i miejscowość oraz animację pisania. Shadow DOM izoluje style prototypu od strony. Końcowy krok wysyła prawdziwe zapytanie przez istniejącą konfigurację Web3Forms. Pokazuje potwierdzenie wyłącznie po odpowiedzi `success: true`, zachowuje dane po błędzie i blokuje wielokrotne wysłanie.
 
-Sprawdzono lokalnie przebieg pytań, zmianę odpowiedzi, walidację telefonu, ponowienie po błędzie, zachowanie danych i blokadę podwójnego wysłania po sukcesie. Usługa Web3Forms przyjęła oznaczoną wiadomość testową; odbiór w skrzynce wymaga osobnego sprawdzenia.
+Formularz kontaktowy na końcu strony przywrócono z wersji sprzed zmiany nr 5. Kalkulator nadal korzysta ze swojego endpointu CRM. Formularz rozmowy nie zapisuje zgłoszeń w arkuszu CRM.
