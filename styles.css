@@ -179,7 +179,7 @@ body { background: var(--cream); color: var(--ink); }
 .hero__title { font-family: var(--pl-font-head); font-weight: 400; line-height: .92; margin: 0 0 1.3rem; }
 .hero__title-main { display: block; color: #F7F1E6; font-size: clamp(3.4rem, 11vw, 7.6rem); animation: rise .9s .18s both; }
 .hero__accent { display: block; font-family: "Caveat", cursive; font-weight: 700; color: var(--brass-lite);
-  font-size: clamp(3.4rem, 13vw, 8.4rem); line-height: .7; margin-top: -.1em; margin-left: .15em; transform: rotate(-4deg);
+  font-size: clamp(3.4rem, 13vw, 8.4rem); line-height: 1; margin-top: .12em; margin-left: .15em; transform: rotate(-4deg);
   transform-origin: left; text-shadow: 0 6px 24px rgba(0,0,0,.25); animation: riseTilt .9s .32s both; }
 .hero__sub { max-width: 47ch; font-size: clamp(1.05rem, 1.8vw, 1.28rem); color: #EFE6D6; font-weight: 400; margin: 1.6rem 0 2rem; animation: rise .9s .42s both; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 1rem; animation: rise .9s .52s both; }
