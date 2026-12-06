@@ -1118,7 +1118,7 @@
                 <div class="pyk-guest-value"><input class="pyk-input" id="guestCount" name="guests" type="number" inputmode="numeric" min="1" max="230" step="1" value="120" aria-describedby="guestCountHelp" required><span aria-hidden="true">gości</span></div>
                 <input class="pyk-guest-slider" id="guestCountSlider" type="range" min="10" max="230" step="10" value="120" aria-label="Liczba gości — suwak co 10" aria-describedby="guestCountHelp">
                 <div class="pyk-guest-scale" aria-hidden="true"><span>10</span><span>230</span></div>
-                <small id="guestCountHelp">Przesuń suwak co 10 lub wpisz dokładną liczbę. Do 230 gości kalkulator podaje wycenę automatycznie.</small>
+                <small id="guestCountHelp">Powyżej 230 gości przygotujemy wycenę indywidualną.</small>
               </div>
 
               <div class="pyk-field">
@@ -1232,7 +1232,7 @@
             <span>Wyrażam zgodę na kontakt w sprawie oferty i akceptuję <a href="/polityka-prywatnosci.html" target="_blank" rel="noopener">politykę prywatności</a>.</span>
           </label>
 
-          <button class="pyk-button pyk-button-primary" style="width:100%" type="submit" id="showQuoteBtn" aria-controls="quoteSummary">Pokaż wycenę</button>
+          <button class="pyk-button pyk-button-primary" style="width:100%" type="submit" id="showQuoteBtn" aria-controls="quoteSummary">Pokaż cenę i wyślij podsumowanie</button>
           <div class="pyk-alert" id="formAlert" role="alert"></div>
         </form>
       </section>
@@ -1806,7 +1806,7 @@
           }
         } finally {
           showQuoteBtn.disabled = false;
-          showQuoteBtn.textContent = "Pokaż wycenę";
+          showQuoteBtn.textContent = "Pokaż cenę i wyślij podsumowanie";
         }
       }
 
@@ -1833,7 +1833,7 @@
 
         if (!reveal) {
           lastQuote = null;
-          showLocked('Kliknij „Pokaż wycenę” pod sekcją „Zapewniamy”, aby zobaczyć cenę.');
+          showLocked('Kliknij „Pokaż cenę i wyślij podsumowanie” pod sekcją „Zapewniamy”, aby zobaczyć cenę.');
           return;
         }
         lastQuote = quote;
