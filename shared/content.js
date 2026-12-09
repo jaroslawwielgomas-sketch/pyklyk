@@ -101,13 +101,13 @@ window.PYKLYK = {
           name: "Elegancki biały",
           material: "ekoskóra",
           desc: "Nowoczesny, pikowany bar w bieli - pasuje do eleganckich sal weselnych i przyjęć w stylu glamour.",
-          image: "bar-white-01"
+          image: "barmanka-przy-bialym-barze-weselnym"
         },
         {
           name: "Stylowy drewniany",
           material: "naturalne drewno",
           desc: "Ciepły, rustykalny bar z drewna - idealny na wesela w stodole, plenerze i przyjęcia w klimacie boho.",
-          image: "bar-wood-01"
+          image: "kolorowy-koktajl-przy-mobilnym-barze"
         }
       ]
     },
@@ -363,32 +363,32 @@ window.PYKLYK = {
      (bez rozszerzenia; helper poda .webp z fallbackiem .jpg)
      ------------------------------------------------------------------------- */
   images: {
-    heroLandscape: ["cocktails-01", "bartender-fire", "bar-white-03", "bartender-03"],
-    heroPortrait:  ["bar-wood-01", "cocktails-09", "detail-mojito", "couple-01"],
-    barWhite: ["bar-white-01", "bar-white-02", "bar-white-03"],
-    barWood:  ["bar-wood-01", "bar-wood-02", "bar-wood-03"],
-    bartenders: ["bartender-01","bartender-02","bartender-03","bartender-fire","bartender-04","bartender-05","bartender-06","bartender-07"],
-    couples: ["couple-01","couple-02","couple-03","couple-04"],
+    heroLandscape: ["kolorowe-koktajle-z-owocowymi-dekoracjami", "barman-przygotowujacy-plonace-koktajle", "bialy-drink-bar-z-kolorowymi-koktajlami", "barman-prezentujacy-karte-koktajli"],
+    heroPortrait:  ["kolorowy-koktajl-przy-mobilnym-barze", "koktajle-na-przyjeciu-w-plenerze", "mojito-z-mieta-limonka-i-lodem", "para-mloda-z-barmanem-na-weselu"],
+    barWhite: ["barmanka-przy-bialym-barze-weselnym", "barmanka-z-koktajlami-przy-bialym-barze", "bialy-drink-bar-z-kolorowymi-koktajlami"],
+    barWood:  ["kolorowy-koktajl-przy-mobilnym-barze", "barman-z-koktajlami-na-przyjeciu", "barmanka-przy-drewnianym-barze"],
+    bartenders: ["barman-nalewajacy-koktajl-z-shakera","barmani-przygotowujacy-shoty","barman-prezentujacy-karte-koktajli","barman-przygotowujacy-plonace-koktajle","barman-podajacy-koktajle","barman-za-barem-na-sali-weselnej","niebieski-koktajl-podany-przez-barmana","przygotowanie-mojito-przy-barze"],
+    couples: ["para-mloda-z-barmanem-na-weselu","barmanka-z-drinkami-przy-budce-telefonicznej","koktajle-na-tle-dekoracji-weselnej","zdjecie-z-przyjecia-w-ramce-weselnej"],
     gallery: [
-      "wesele-para-przy-barze","wesele-barmanka","koktajl-zachod-slonca","wesele-goscie-przy-barze",
-      "wesele-goscie-z-drinkami","koktajl-blekitny","koktajle-owocowy-toast","barman-shakery-koktajle",
-      "koktajle-mojito-i-sour","koktajl-owocowa-dekoracja",
-      "cocktails-01","cocktails-02","cocktails-03","cocktails-04","cocktails-05","cocktails-06",
-      "cocktails-07","cocktails-08","cocktails-09","cocktails-10","cocktails-11","cocktails-12",
-      "cocktails-13","detail-mojito","detail-whisky","bar-lights",
-      "bartender-01","bartender-fire","bartender-04","bar-wood-01","couple-01","couple-03"
+      "para-mloda-przy-drewnianym-drink-barze","barmanka-przy-drink-barze-na-weselu","rozowy-koktajl-na-tle-zachodu-slonca","goscie-weselni-przy-drewnianym-barze",
+      "para-mloda-z-koktajlami-na-weselu","blekitny-koktajl-z-lodem-i-cytryna","toast-kolorowymi-koktajlami-przy-barze","barman-shakery-koktajle",
+      "koktajle-mojito-i-sour","warstwowy-koktajl-z-dekoracja-owocowa",
+      "kolorowe-koktajle-z-owocowymi-dekoracjami","barmanka-prezentujaca-owocowe-koktajle","niebieski-koktajl-z-dekoracja-owocowa","barman-z-dwoma-kolorowymi-koktajlami","owocowe-drinki-z-pitaja-i-cytrusami","koktajle-z-mgielka-suchego-lodu",
+      "barmanka-z-duzym-kolorowym-drinkiem","kolorowe-koktajle-na-blacie-baru","koktajle-na-przyjeciu-w-plenerze","drinki-z-cytrusami-wieczorem","koktajle-z-pianka-i-dekoracjami","kolorowe-shoty-przy-barze",
+      "mojito-na-tle-palacu-kultury-warszawa","mojito-z-mieta-limonka-i-lodem","koktajl-z-whisky-i-suszonym-cytrusem","podswietlony-drink-bar-na-wesele",
+      "barman-nalewajacy-koktajl-z-shakera","barman-przygotowujacy-plonace-koktajle","barman-podajacy-koktajle","kolorowy-koktajl-przy-mobilnym-barze","para-mloda-z-barmanem-na-weselu","koktajle-na-tle-dekoracji-weselnej"
     ],
     galleryAlt: {
-      "wesele-para-przy-barze": "Para młoda przy drewnianym barze Pyk Łyk podczas wesela",
-      "wesele-barmanka": "Barmanka Pyk Łyk przygotowuje koktajle przy drewnianym barze",
-      "koktajl-zachod-slonca": "Różowy koktajl z karambolą na tle zachodu słońca",
-      "wesele-goscie-przy-barze": "Goście weselni przy mobilnym drink barze Pyk Łyk",
-      "wesele-goscie-z-drinkami": "Goście weselni z pomarańczowymi koktajlami w dłoniach",
-      "koktajl-blekitny": "Błękitny koktajl z lodem i cytryną podawany przy barze",
-      "koktajle-owocowy-toast": "Toast kolorowymi koktajlami z dekoracjami ze świeżych owoców",
+      "para-mloda-przy-drewnianym-drink-barze": "Para młoda przy drewnianym barze Pyk Łyk podczas wesela",
+      "barmanka-przy-drink-barze-na-weselu": "Barmanka Pyk Łyk przygotowuje koktajle przy drewnianym barze",
+      "rozowy-koktajl-na-tle-zachodu-slonca": "Różowy koktajl z karambolą na tle zachodu słońca",
+      "goscie-weselni-przy-drewnianym-barze": "Goście weselni przy mobilnym drink barze Pyk Łyk",
+      "para-mloda-z-koktajlami-na-weselu": "Goście weselni z pomarańczowymi koktajlami w dłoniach",
+      "blekitny-koktajl-z-lodem-i-cytryna": "Błękitny koktajl z lodem i cytryną podawany przy barze",
+      "toast-kolorowymi-koktajlami-przy-barze": "Toast kolorowymi koktajlami z dekoracjami ze świeżych owoców",
       "barman-shakery-koktajle": "Barman Pyk Łyk z shakerami za barem pełnym kolorowych koktajli",
       "koktajle-mojito-i-sour": "Mojito z miętą i limonką oraz koktajle z pianką i karambolą",
-      "koktajl-owocowa-dekoracja": "Warstwowy koktajl z dekoracją z arbuza, pitai i cytrusów"
+      "warstwowy-koktajl-z-dekoracja-owocowa": "Warstwowy koktajl z dekoracją z arbuza, pitai i cytrusów"
     }
   }
 };

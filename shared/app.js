@@ -33,7 +33,7 @@
 
   /* ---------------------------------------------------------------------------
      OBRAZY - <picture> z WebP i fallbackiem JPG
-     name: nazwa pliku bez rozszerzenia (np. "cocktails-01")
+     name: nazwa pliku bez rozszerzenia (np. "kolorowe-koktajle-z-owocowymi-dekoracjami")
      --------------------------------------------------------------------------- */
   PL.img = function (name, opts) {
     opts = opts || {};
@@ -738,33 +738,33 @@
   // Wymiary źródłowe zdjęć galerii (px) → pozwalają zarezerwować wysokość kafelka
   // ZANIM obraz się doładuje, więc masonry nie „rośnie" i kotwice trafiają w cel.
   var GAL_DIMS = {
-    "cocktails-01": [1800, 1350], "cocktails-02": [1399, 1727], "cocktails-03": [1317, 1800],
-    "cocktails-04": [1350, 1800], "cocktails-05": [1351, 1800], "cocktails-06": [960, 879],
-    "cocktails-07": [1515, 1800], "cocktails-08": [1350, 1800], "cocktails-09": [1320, 1800],
-    "cocktails-10": [1281, 1800], "cocktails-11": [1350, 1800], "cocktails-12": [1350, 1800],
-    "cocktails-13": [1083, 1800], "detail-mojito": [1440, 1800], "detail-whisky": [1350, 1800],
-    "bar-lights": [1477, 1800], "bartender-01": [1620, 1080], "bartender-fire": [960, 638],
-    "bartender-04": [1470, 1800], "bar-wood-01": [1350, 1800], "couple-01": [1350, 1800],
-    "couple-03": [1125, 1800],
-    "wesele-para-przy-barze": [1536, 1024], "wesele-barmanka": [1024, 1536],
-    "koktajl-zachod-slonca": [1024, 1536], "wesele-goscie-przy-barze": [1536, 1024],
-    "wesele-goscie-z-drinkami": [1024, 1536], "koktajl-blekitny": [1024, 1536],
-    "koktajle-owocowy-toast": [1024, 1536], "barman-shakery-koktajle": [1024, 1536],
-    "koktajle-mojito-i-sour": [1024, 1536], "koktajl-owocowa-dekoracja": [1024, 1536]
+    "kolorowe-koktajle-z-owocowymi-dekoracjami": [1800, 1350], "barmanka-prezentujaca-owocowe-koktajle": [1399, 1727], "niebieski-koktajl-z-dekoracja-owocowa": [1317, 1800],
+    "barman-z-dwoma-kolorowymi-koktajlami": [1350, 1800], "owocowe-drinki-z-pitaja-i-cytrusami": [1351, 1800], "koktajle-z-mgielka-suchego-lodu": [960, 879],
+    "barmanka-z-duzym-kolorowym-drinkiem": [1515, 1800], "kolorowe-koktajle-na-blacie-baru": [1350, 1800], "koktajle-na-przyjeciu-w-plenerze": [1320, 1800],
+    "drinki-z-cytrusami-wieczorem": [1281, 1800], "koktajle-z-pianka-i-dekoracjami": [1350, 1800], "kolorowe-shoty-przy-barze": [1350, 1800],
+    "mojito-na-tle-palacu-kultury-warszawa": [1083, 1800], "mojito-z-mieta-limonka-i-lodem": [1440, 1800], "koktajl-z-whisky-i-suszonym-cytrusem": [1350, 1800],
+    "podswietlony-drink-bar-na-wesele": [1477, 1800], "barman-nalewajacy-koktajl-z-shakera": [1620, 1080], "barman-przygotowujacy-plonace-koktajle": [960, 638],
+    "barman-podajacy-koktajle": [1470, 1800], "kolorowy-koktajl-przy-mobilnym-barze": [1350, 1800], "para-mloda-z-barmanem-na-weselu": [1350, 1800],
+    "koktajle-na-tle-dekoracji-weselnej": [1125, 1800],
+    "para-mloda-przy-drewnianym-drink-barze": [1536, 1024], "barmanka-przy-drink-barze-na-weselu": [1024, 1536],
+    "rozowy-koktajl-na-tle-zachodu-slonca": [1024, 1536], "goscie-weselni-przy-drewnianym-barze": [1536, 1024],
+    "para-mloda-z-koktajlami-na-weselu": [1024, 1536], "blekitny-koktajl-z-lodem-i-cytryna": [1024, 1536],
+    "toast-kolorowymi-koktajlami-przy-barze": [1024, 1536], "barman-shakery-koktajle": [1024, 1536],
+    "koktajle-mojito-i-sour": [1024, 1536], "warstwowy-koktajl-z-dekoracja-owocowa": [1024, 1536]
   };
 
   var GAL_FEATURED = [
-    "koktajle-owocowy-toast", "cocktails-13", "bartender-01", "koktajl-zachod-slonca",
-    "bar-lights", "wesele-goscie-z-drinkami", "koktajle-mojito-i-sour", "barman-shakery-koktajle",
-    "cocktails-06", "cocktails-10", "bartender-04", "wesele-goscie-przy-barze"
+    "toast-kolorowymi-koktajlami-przy-barze", "mojito-na-tle-palacu-kultury-warszawa", "barman-nalewajacy-koktajl-z-shakera", "rozowy-koktajl-na-tle-zachodu-slonca",
+    "podswietlony-drink-bar-na-wesele", "para-mloda-z-koktajlami-na-weselu", "koktajle-mojito-i-sour", "barman-shakery-koktajle",
+    "koktajle-z-mgielka-suchego-lodu", "drinki-z-cytrusami-wieczorem", "barman-podajacy-koktajle", "goscie-weselni-przy-drewnianym-barze"
   ];
   var GAL_ALT = {
-    "cocktails-13": "Mojito z miętą i limonką na tle Pałacu Kultury i Nauki w Warszawie",
-    "bartender-01": "Barman Pyk Łyk nalewa koktajl z shakera",
-    "bar-lights": "Podświetlony mobilny bar Pyk Łyk podczas wesela",
-    "cocktails-06": "Koktajle z efektowną mgiełką suchego lodu",
-    "cocktails-10": "Wieczorne koktajle z dekoracjami z cytrusów",
-    "bartender-04": "Uśmiechnięty barman Pyk Łyk podaje koktajle"
+    "mojito-na-tle-palacu-kultury-warszawa": "Mojito z miętą i limonką na tle Pałacu Kultury i Nauki w Warszawie",
+    "barman-nalewajacy-koktajl-z-shakera": "Barman Pyk Łyk nalewa koktajl z shakera",
+    "podswietlony-drink-bar-na-wesele": "Podświetlony mobilny bar Pyk Łyk podczas wesela",
+    "koktajle-z-mgielka-suchego-lodu": "Koktajle z efektowną mgiełką suchego lodu",
+    "drinki-z-cytrusami-wieczorem": "Wieczorne koktajle z dekoracjami z cytrusów",
+    "barman-podajacy-koktajle": "Uśmiechnięty barman Pyk Łyk podaje koktajle"
   };
   var galleryInstance = 0;
   PL.renderGallery = function (target) {
