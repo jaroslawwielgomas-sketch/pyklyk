@@ -714,12 +714,14 @@
 
   PL.renderFaq = function (target) {
     var t = el(target); if (!t) return;
-    t.innerHTML = C.faq.map(function (f) {
+    t.innerHTML = C.faq.map(function (f, i) {
+      var questionId = "faq-pytanie-" + (i + 1);
+      var answerId = "faq-odpowiedz-" + (i + 1);
       var extra = f.map ? PL.renderServiceMap(f.map) : "";
       return '<div class="pl-faq__item" data-faq-item data-reveal>' +
-        '<button class="pl-faq__q" data-faq-q><span class="pl-faq__qtext">' + f.q + "</span>" +
+        '<button class="pl-faq__q" id="' + questionId + '" aria-controls="' + answerId + '" aria-expanded="false" data-faq-q><span class="pl-faq__qtext">' + f.q + "</span>" +
           '<span class="pl-faq__icon">' + PL.icon("chevron", { size: 20 }) + "</span></button>" +
-        '<div class="pl-faq__a" data-faq-a><div class="pl-faq__a-inner"><p>' + f.a + "</p>" + extra + "</div></div></div>";
+        '<div class="pl-faq__a" id="' + answerId + '" aria-labelledby="' + questionId + '" data-faq-a><div class="pl-faq__a-inner"><p>' + f.a + "</p>" + extra + "</div></div></div>";
     }).join("");
   };
 
@@ -766,16 +768,15 @@
     "drinki-z-cytrusami-wieczorem": "Wieczorne koktajle z dekoracjami z cytrusów",
     "barman-podajacy-koktajle": "Uśmiechnięty barman Pyk Łyk podaje koktajle"
   };
-  var galleryInstance = 0;
-  PL.renderGallery = function (target) {
-    var t = el(target); if (!t) return;
-    if (t._galleryCleanup) t._galleryCleanup();
+  // Shared by the HTML build and the browser fallback. All images exist before
+  // interaction; the browser only reveals or hides the second grid.
+  PL.galleryMarkup = function () {
     var all = C.images.gallery;
     var featured = GAL_FEATURED.filter(function (name, i, list) {
       return all.indexOf(name) !== -1 && list.indexOf(name) === i;
     });
     var remaining = all.filter(function (name) { return featured.indexOf(name) === -1; });
-    var extraId = "gallery-extra-" + (++galleryInstance);
+    var extraId = "gallery-extra";
 
     function pictures(names) {
       return names.map(function (name) {
@@ -785,16 +786,23 @@
       }).join("");
     }
 
-    t.innerHTML = '<div class="gal-grid" data-gallery-featured>' + pictures(featured) + '</div>' +
-      '<div class="gal-grid" id="' + extraId + '" data-gallery-extra hidden></div>' +
+    return '<div class="gal-grid" data-gallery-featured>' + pictures(featured) + '</div>' +
+      '<div class="gal-grid" id="' + extraId + '" data-gallery-extra hidden>' + pictures(remaining) + '</div>' +
       (remaining.length ? '<div class="gallery__actions"><button class="btn btn--ghost gallery__toggle" type="button" aria-expanded="false" aria-controls="' + extraId + '">' +
         '<span>Pokaż więcej zdjęć</span>' + PL.icon("chevron", { size: 18 }) + '</button>' +
         '<p class="gallery__count" aria-live="polite">' + featured.length + ' z ' + all.length + ' zdjęć</p></div>' : '');
+  };
+
+  PL.renderGallery = function (target) {
+    var t = el(target); if (!t) return;
+    if (t._galleryCleanup) t._galleryCleanup();
+    if (!t.querySelector("[data-gallery-featured]")) t.innerHTML = PL.galleryMarkup();
+    var all = C.images.gallery;
+    var featuredCount = t.querySelectorAll("[data-gallery-featured] .pl-gal__item").length;
 
     var grids = t.querySelectorAll(".gal-grid");
     var extra = t.querySelector("[data-gallery-extra]");
     var toggle = t.querySelector(".gallery__toggle");
-    var renderedExtra = false;
 
     // Wysokość wynika z wymiarów źródłowych, również przed pobraniem zdjęcia.
     function layout() {
@@ -816,14 +824,10 @@
 
     if (toggle) toggle.addEventListener("click", function () {
       var open = toggle.getAttribute("aria-expanded") !== "true";
-      if (open && !renderedExtra) {
-        extra.innerHTML = pictures(remaining);
-        renderedExtra = true;
-      }
       extra.hidden = !open;
       toggle.setAttribute("aria-expanded", String(open));
       toggle.querySelector("span").textContent = open ? "Zwiń galerię" : "Pokaż więcej zdjęć";
-      t.querySelector(".gallery__count").textContent = (open ? all.length : featured.length) + " z " + all.length + " zdjęć";
+      t.querySelector(".gallery__count").textContent = (open ? all.length : featuredCount) + " z " + all.length + " zdjęć";
       layout();
       if (!open) {
         var rect = toggle.getBoundingClientRect();

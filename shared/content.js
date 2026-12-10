@@ -162,7 +162,7 @@ window.PYKLYK = {
     { icon: "fruit",    title: "Dodatki i dekoracje",   desc: "Świeże owoce i warzywa, zioła, syropy oraz akcesoria: słomki, serwetki, dekoracje." },
     { icon: "soda",     title: "Napoje",                desc: "Soki i napoje gazowane potrzebne do przygotowania koktajli." },
     { icon: "bottle",   title: "Alkohole i likiery",    desc: "Pełen asortyment alkoholi i likierów do karty drinków." },
-    { icon: "truck",    title: "Transport w cenie",     desc: "Dojazd i transport baru wliczone w cenę usługi." }
+    { icon: "truck",    title: "Transport do 50 km w cenie", desc: "Dojazd do 50 km od Warszawy w cenie. Powyżej 50 km: 1,50 zł za każdy dodatkowy kilometr." }
   ],
 
   // Prezent od firmy
@@ -268,7 +268,7 @@ window.PYKLYK = {
   faq: [
     {
       q: "Dlaczego warto wybrać Pyk Łyk jako drink bar na wesele?",
-      a: "Pyk Łyk łączy 12 lat doświadczenia, ponad 1000 realizacji, dwóch barmanów na przyjęciu, mobilny bar, pełne wyposażenie, szkło, lód, napoje, alkohole i autorskie koktajle. Na profilu Wesele z Klasą firma ma średnią 5,00/5 z 60 opinii, a dodatkowe rekomendacje klientów można znaleźć także na Facebooku."
+      a: "Pyk Łyk łączy 12 lat doświadczenia, ponad 1000 realizacji, dwóch barmanów na przyjęciu, mobilny bar, pełne wyposażenie, szkło, lód, napoje, alkohole i autorskie koktajle. Na profilu Wesele z Klasą firma ma średnią 5,00/5 na podstawie ponad 60 opinii, a dodatkowe rekomendacje klientów można znaleźć także na Facebooku."
     },
     {
       q: "Z jakim wyprzedzeniem najlepiej rezerwować termin?",
@@ -280,7 +280,7 @@ window.PYKLYK = {
     },
     {
       q: "Jakie imprezy obsługujecie?",
-      a: "Obsługujemy różnorodne wydarzenia: wesela, imprezy okolicznościowe, urodziny i osiemnastki, wieczory panieńskie, imprezy firmowe, imprezy plenerowe oraz imprezy tematyczne (np. świąteczne czy w klimacie Halloween)."
+      a: "Obsługujemy różnorodne wydarzenia: wesela, imprezy okolicznościowe, urodziny i osiemnastki, imprezy firmowe, imprezy plenerowe oraz imprezy tematyczne (np. świąteczne czy w klimacie Halloween)."
     },
     {
       q: "Czy Pyk Łyk to barman na wesele w Warszawie i na Mazowszu?",
@@ -307,8 +307,8 @@ window.PYKLYK = {
       a: "Oczywiście. Standardowa karta to punkt wyjścia — chętnie przygotujemy koktajle spoza menu i dopasujemy ofertę do motywu przewodniego Waszej imprezy."
     },
     {
-      q: "Ile kosztuje obsługa baru?",
-      a: "Cena zależy od liczby gości, terminu, lokalizacji i wybranego pakietu. Skorzystaj z naszego <a href=\"/kalkulator/\">kalkulatora wyceny</a>, aby sprawdzić koszt obsługi na Twoje przyjęcie. Jeśli masz dodatkowe pytania lub potrzebujesz indywidualnej oferty, napisz do nas albo zadzwoń pod 513 595 540."
+      q: "Ile kosztuje drink bar na wesele?",
+      a: "Cena mobilnego drink baru na wesele dla 100 gości zaczyna się od 4100 zł. Ostateczny koszt zależy od terminu, lokalizacji i wybranego pakietu. Dokładną cenę swojego przyjęcia sprawdzisz w naszym <a href=\"/kalkulator/\">kalkulatorze</a>."
     },
     {
       q: "Gdzie dojeżdża Wasz mobilny drink bar i w jakich miastach obsługujecie wesela?",

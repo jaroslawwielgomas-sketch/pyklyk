@@ -30,3 +30,9 @@ Wdrożony projekt Apps Script obsługuje arkusz leadów i powiadomienia na `kont
 `shared/conversation.js` przenosi zaakceptowany prototyp „Pyk Łyk — rozmowa o Twojej imprezie” (projekt `appgprj_6b14bf2847348191ad58f8e207180f69`) bezpośrednio pod główne zdjęcie. Zachowuje pełną szerokość, dymki, kafelki, przedziały co 25 gości, datę i miejscowość oraz animację pisania. Shadow DOM izoluje style prototypu od strony. Końcowy krok wysyła prawdziwe zapytanie przez istniejącą konfigurację Web3Forms. Pokazuje potwierdzenie wyłącznie po odpowiedzi `success: true`, zachowuje dane po błędzie i blokuje wielokrotne wysłanie.
 
 Formularz kontaktowy na końcu strony przywrócono z wersji sprzed zmiany nr 5. Kalkulator nadal korzysta ze swojego endpointu CRM. Formularz rozmowy nie zapisuje zgłoszeń w arkuszu CRM.
+
+## Aktualizacja treści SEO
+
+Po zmianie FAQ lub zdjęć galerii w `shared/content.js` uruchom `node scripts/build-seo.mjs` i dodaj wynikowy `index.html` do tego samego commita. Skrypt korzysta z rendererów strony i zapisuje pełne FAQ, zgodne dane strukturalne oraz wszystkie zdjęcia w HTML. Przycisk galerii zmienia jedynie widoczność istniejących zdjęć.
+
+Daty `lastmod` w `sitemap.xml` aktualizuj zgodnie z rzeczywistą datą istotnej zmiany danej strony.
