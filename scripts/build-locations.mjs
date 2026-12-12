@@ -26,7 +26,10 @@ function footerLinks(wrapper, current = '') {
 function addFooter(source, wrapper, current) {
   source = source.replace(/<!-- location-footer:start -->[\s\S]*?<!-- location-footer:end -->\s*/g, '');
   if (!source.includes('</footer>')) throw new Error('Missing footer');
-  source = source.replace('</footer>', `${footerLinks(wrapper, current)}\n</footer>`);
+  if (wrapper === 'pl-container') {
+    const links = footerLinks(wrapper, current).replace('<details>', '<details open>');
+    source = source.replace('  <div class="pl-container footer__bar">', `${links}\n  <div class="pl-container footer__bar">`);
+  } else source = source.replace('</footer>', `${footerLinks(wrapper, current)}\n</footer>`);
   if (source.includes('href="/shared/locations.css')) source = source.replace(/<link rel="stylesheet" href="\/shared\/locations\.css[^\"]*">/, css);
   else source = source.replace('</head>', `${css}\n</head>`);
   return source;
