@@ -71,7 +71,7 @@ window.PYKLYK = {
   copy: {
     hero: {
       kicker:   "Profesjonalna obsługa barmańska",
-      title:    "Barman na wesele i mobilny drink bar",
+      title:    "Mobilny drink bar na wesela i eventy",
       subtitle: "Mobilny bar, autorskie koktajle i barmani z pasją - sprawimy, że Twoje wesele lub event zapamiętają wszyscy goście.",
       ctaPrimary:   "Zapytaj o termin",
       ctaSecondary: "Zobacz ofertę"
@@ -267,7 +267,7 @@ window.PYKLYK = {
      ------------------------------------------------------------------------- */
   faq: [
     {
-      q: "Dlaczego warto wybrać Pyk Łyk jako drink bar na wesele?",
+      q: "Dlaczego warto wybrać mobilny drink bar Pyk Łyk?",
       a: "Pyk Łyk łączy 12 lat doświadczenia, ponad 1000 realizacji, dwóch barmanów na przyjęciu, mobilny bar, pełne wyposażenie, szkło, lód, napoje, alkohole i autorskie koktajle. Na profilu Wesele z Klasą firma ma średnią 5,00/5 na podstawie ponad 60 opinii, a dodatkowe rekomendacje klientów można znaleźć także na Facebooku."
     },
     {
@@ -283,8 +283,8 @@ window.PYKLYK = {
       a: "Obsługujemy różnorodne wydarzenia: wesela, imprezy okolicznościowe, urodziny i osiemnastki, imprezy firmowe, imprezy plenerowe oraz imprezy tematyczne (np. świąteczne czy w klimacie Halloween)."
     },
     {
-      q: "Czy Pyk Łyk to barman na wesele w Warszawie i na Mazowszu?",
-      a: "Tak. Pyk Łyk zapewnia profesjonalnego barmana na wesele, mobilny drink bar i kompleksową obsługę barmańską w Warszawie, na Mazowszu oraz w wybranych lokalizacjach województwa łódzkiego i lubelskiego. Najczęściej dojeżdżamy do ok. 150 km od Warszawy."
+      q: "Gdzie znajdziemy szczegóły oferty weselnej?",
+      a: '<a href="/barman-na-wesele/">Sprawdź ofertę baru na wesele</a> - znajdziesz tam zakres obsługi, przykładową kartę drinków i informacje organizacyjne. Możesz również pobrać ofertę PDF i przejść do kalkulatora wyceny przyjęcia.'
     },
     {
       q: "Czy alkohol jest po Waszej stronie?",
@@ -311,8 +311,8 @@ window.PYKLYK = {
       a: "Cena mobilnego drink baru na wesele dla 100 gości zaczyna się od 4100 zł. Ostateczny koszt zależy od terminu, lokalizacji i wybranego pakietu. Dokładną cenę swojego przyjęcia sprawdzisz w naszym <a href=\"/kalkulator/\">kalkulatorze</a>."
     },
     {
-      q: "Gdzie dojeżdża Wasz mobilny drink bar i w jakich miastach obsługujecie wesela?",
-      a: "Nasz główny obszar działania to Warszawa oraz miejscowości w promieniu do 150 km. Najczęściej zapewniamy profesjonalnego barmana na wesele w takich miastach jak: Warszawa, Łódź, Radom, Płock, Siedlce, Skierniewice i Puławy. Jesteśmy w pełni elastyczni, dlatego z przyjemnością zorganizujemy kompleksową obsługę barmańską w dowolnym miejscu na terenie województwa mazowieckiego, łódzkiego i północnej części lubelskiego.",
+      q: "Gdzie dojeżdża Wasz mobilny drink bar?",
+      a: "Nasz główny obszar działania to Warszawa oraz miejscowości w promieniu do 150 km. Obsługujemy wesela i eventy w takich miastach jak: Warszawa, Łódź, Radom, Płock, Siedlce, Skierniewice i Puławy. Jesteśmy w pełni elastyczni, dlatego z przyjemnością zorganizujemy kompleksową obsługę barmańską w dowolnym miejscu na terenie województwa mazowieckiego, łódzkiego i północnej części lubelskiego.",
       map: {
         title: "Obszar dojazdu Pyk Łyk",
         label: "Orientacyjny promień dojazdu 150 km od Warszawy z największymi miastami w zasięgu",

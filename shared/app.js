@@ -254,33 +254,28 @@
   }
 
   /* ---------------------------------------------------------------------------
-     LICZNIKI - animacja liczb, gdy wejdą w widok  ([data-counter="1000"])
+     LICZNIKI - stałe wartości, wyłącznie wizualna animacja wejścia
      --------------------------------------------------------------------------- */
   PL.initCounters = function () {
     var els = document.querySelectorAll("[data-counter]");
     if (!els.length) return;
+    // Never replace the factual text with animation frames (including zero).
+    // The final values remain readable without JavaScript and during rendering.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        !("IntersectionObserver" in window)) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         io.unobserve(en.target);
-        animate(en.target);
+        if (typeof en.target.animate === "function") {
+          en.target.animate([
+            { opacity: 0.6 },
+            { opacity: 1 }
+          ], { duration: 700, easing: "ease-out" });
+        }
       });
     }, { threshold: 0.4 });
     els.forEach(function (el) { io.observe(el); });
-
-    function animate(el) {
-      var target = parseFloat(el.getAttribute("data-counter")) || 0;
-      var dur = 1600, start = null;
-      function step(ts) {
-        if (!start) start = ts;
-        var p = Math.min((ts - start) / dur, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased).toLocaleString("pl-PL");
-        if (p < 1) requestAnimationFrame(step);
-        else el.textContent = target.toLocaleString("pl-PL");
-      }
-      requestAnimationFrame(step);
-    }
   };
 
   /* ---------------------------------------------------------------------------
@@ -469,7 +464,7 @@
     var t = el(target); if (!t) return;
     t.innerHTML = C.stats.map(function (s) {
       return '<div class="pl-stat" data-reveal>' +
-        '<span class="pl-stat__num"><span data-counter="' + s.value + '">0</span>' +
+        '<span class="pl-stat__num"><span data-counter="' + s.value + '">' + s.value + '</span>' +
         (s.suffix ? '<span class="pl-stat__suffix">' + s.suffix + "</span>" : "") + "</span>" +
         '<span class="pl-stat__label">' + s.label + "</span></div>";
     }).join("");
