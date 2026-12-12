@@ -61,3 +61,11 @@ Opis, pytania, wygląd i wysyłka pozostają wspólne, bez wariantów dla miast.
 Oba skrypty są ładowane z `defer`, w kolejności konfiguracja → rozmowa.
 Klasyczny formularz w `#kontakt` pozostaje bez zmian. Zgłoszenie z kafelków
 zawiera istniejące pole `pageUrl`, wskazujące stronę, z której pochodzi kontakt.
+
+`scripts/location-details.mjs` zawiera miejscowości do `areaServed`, kontekstowe
+linki do innych miast, wybór prawdziwych opinii i pulę 15 zdjęć do galerii.
+Podsumowania opinii są oznaczone jako podsumowania i odsyłają do pełnych wpisów;
+ich autorzy, miejscowości oraz daty pochodzą ze źródeł, bez przypisywania
+recenzji do miasta podstrony. Alt opisuje widoczne zdjęcie, a nie niepotwierdzoną
+lokalizację realizacji. Sekcja „Gdzie działamy” jest natywną, zwijaną listą
+`details`; wszystkie 13 odnośników znajduje się w HTML także bez JavaScript.

@@ -1,10 +1,5 @@
 // Local offer copy. Add only verified local photographs and event descriptions.
-// The shared testimonial describes Pyk Łyk, without claiming a local event.
-export const testimonial = {
-  text: 'Pyszne drinki, barmani również potrafili dostosować się do potrzeb i gustów gości. Dziękujemy za profesjonalną obsługę 🩷',
-  author: 'Milena', date: '25.10.2026', source: 'Wesele z Klasą',
-  url: 'https://www.weselezklasa.pl/ogloszenia-weselne/barman-na-wesele,25243/'
-};
+// Review sources, local links and gallery rotation live in location-details.mjs.
 
 export const locations = [
   {

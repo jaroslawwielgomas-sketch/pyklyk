@@ -3,7 +3,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { locations, testimonial } from './locations.mjs';
+import { locations } from './locations.mjs';
+import { regionalDetails, fartherCities, travelReassurance, galleryFor, reviewsFor } from './location-details.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => readFileSync(resolve(root, p), 'utf8');
@@ -12,21 +13,22 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&
 const json = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const pathFor = l => `/drink-bar-${l.slug}/`;
 const urlFor = l => `https://pyklyk.pl${pathFor(l)}`;
-const css = '<link rel="stylesheet" href="/shared/locations.css?v=20261212-copy2">';
+const css = '<link rel="stylesheet" href="/shared/locations.css?v=20261212-region3">';
 const start = '<!-- location-footer:start -->';
 const end = '<!-- location-footer:end -->';
 function footerLinks(wrapper, current = '') {
   return `${start}\n<section class="${wrapper} location-footer" aria-label="Obszar działania Pyk Łyk">
-  <h2>Gdzie działamy</h2>
+  <details><summary>Gdzie działamy <span>${locations.length} miast i okolice</span></summary>
   <nav aria-label="Drink bar według miasta">${locations.map(l => `<a href="${pathFor(l)}"${l.slug === current ? ' aria-current="page"' : ''}>${esc(l.city)}</a>`).join('\n')}</nav>
-  <p>Dojeżdżamy z Warszawy do miejsca Twojej imprezy. Obsługujemy również okolice wymienionych miast.</p>
+  </details>
 </section>\n${end}`;
 }
 function addFooter(source, wrapper, current) {
   source = source.replace(/<!-- location-footer:start -->[\s\S]*?<!-- location-footer:end -->\s*/g, '');
   if (!source.includes('</footer>')) throw new Error('Missing footer');
   source = source.replace('</footer>', `${footerLinks(wrapper, current)}\n</footer>`);
-  if (!source.includes('href="/shared/locations.css')) source = source.replace('</head>', `${css}\n</head>`);
+  if (source.includes('href="/shared/locations.css')) source = source.replace(/<link rel="stylesheet" href="\/shared\/locations\.css[^\"]*">/, css);
+  else source = source.replace('</head>', `${css}\n</head>`);
   return source;
 }
 
@@ -36,16 +38,24 @@ const footer = wedding.match(/<footer class="of-footer">[\s\S]*?<\/footer>/)?.[0
 const form = wedding.match(/<form class="of-form"[\s\S]*?<\/form>/)?.[0];
 if (!header || !footer || !form) throw new Error('Offer template boundaries changed; inspect before building.');
 
-function photo(file, alt, {hero = false, responsive = false} = {}) {
+function photo(file, alt, {hero = false, responsive = false, width = 1200, height = 900} = {}) {
   const src = `/assets/img/${file}${responsive ? '-1200' : ''}.webp`;
   const set = responsive ? ` srcset="/assets/img/${file}-480.webp 480w, /assets/img/${file}-800.webp 800w, /assets/img/${file}-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 36px), 580px"` : '';
-  return `<img${hero ? ' class="of-hero-img"' : ''} src="${src}"${set} alt="${esc(alt)}" width="1200" height="900" ${hero ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+  return `<img${hero ? ' class="of-hero-img"' : ''} src="${src}"${set} alt="${esc(alt)}" width="${width}" height="${height}" ${hero ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
 }
 function section(title, content, tinted = false) {
   return `<section class="of-section${tinted ? ' of-tint' : ''}"><div class="of-wrap"><div class="of-section-head"><h2>${esc(title)}</h2></div>${content}</div></section>`;
 }
 
-for (const l of locations) {
+for (const [locationIndex, l] of locations.entries()) {
+  const region = regionalDetails[l.slug];
+  if (!region) throw new Error(`Missing area and content data for ${l.slug}`);
+  const related = region.related.map(slug => {
+    const target = locations.find(city => city.slug === slug);
+    if (!target || target.slug === l.slug) throw new Error(`Invalid related city: ${slug}`);
+    return `<a href="${pathFor(target)}">drink bar ${esc(target.inCity)}</a>`;
+  });
+  const relatedText = related.length ? `<p>Planujesz przyjęcie gdzie indziej? Zobacz także ${related.join(' lub ')}.</p>` : '';
   const title = `Drink bar ${l.city} - barman na wesele i imprezę | Pyk Łyk`;
   const description = `Mobilny drink bar i barman na wesele ${l.inCity}. Obsługa imprez firmowych, urodzin i jubileuszy. Zobacz menu, zdjęcia i sprawdź wycenę Pyk Łyk.`;
   const url = urlFor(l);
@@ -60,23 +70,27 @@ for (const l of locations) {
   const questions = [
     ...l.faqs,
     [`Jak sprawdzić cenę drink baru na wesele ${l.inCity}?`, 'W kalkulatorze wybierz termin, liczbę gości, miejsce wesela oraz bar i menu. Zobaczysz wycenę dla swojej konfiguracji. Imprezy firmowe, urodziny i pozostałe wydarzenia wyceniamy indywidualnie — napisz do nas przez formularz poniżej.'],
-    ['Co jest potrzebne, żeby zapytać o ofertę?', 'Na początek wystarczą termin, miejscowość i orientacyjna liczba gości. Nie musisz mieć jeszcze wybranej sali ani gotowej karty drinków. Dostępność terminu potwierdzimy po otrzymaniu zapytania.']
+    ['Co jest potrzebne, żeby zapytać o ofertę?', 'Na początek wystarczą termin, miejscowość i orientacyjna liczba gości. Nie musisz mieć jeszcze wybranej sali ani gotowej karty drinków. Dostępność terminu potwierdzimy po otrzymaniu zapytania.'],
+    ['Czy zapewniacie alkohol do drinków?', 'Zapewniamy alkohole i likiery do wybranej karty. Listę tego, co przywozimy, i tego, co przygotowuje organizator, pokazujemy w kalkulatorze oraz potwierdzamy w ofercie przed rezerwacją.'],
+    ['Do której godziny pracują barmani na weselu?', 'Standardowa obsługa wesela trwa do 2:00 w nocy. Dłuższą pracę baru możemy omówić przed przyjęciem. Przy imprezach firmowych, urodzinach i innych wydarzeniach godziny ustalamy indywidualnie.'],
+    [`Jak wyceniacie dojazd na przyjęcie ${l.inCity}?`, 'W ofercie weselnej dojazd do 50 km od Warszawy jest w cenie. Dalszy transport uwzględnia kalkulator po podaniu dystansu, a pełną wycenę zobaczysz przed rezerwacją. Na imprezy firmowe i prywatne przygotowujemy ofertę z kosztem dojazdu.']
   ];
   const schema = {
     '@context':'https://schema.org', '@graph': [
       {'@type':'Service', '@id':`${url}#usluga`, name:`Mobilny drink bar ${l.inCity}`, serviceType:'Obsługa barmańska wesel i imprez', url, description,
         provider:{'@type':'Organization','@id':'https://pyklyk.pl/#business',name:'Pyk Łyk',url:'https://pyklyk.pl/',telephone:'+48513595540',address:{'@type':'PostalAddress',streetAddress:'ul. Karola Taylora 6A',addressLocality:'Warszawa',postalCode:'02-495',addressCountry:'PL'}},
-        areaServed:{'@type':'City',name:l.city,containedInPlace:{'@type':'AdministrativeArea',name:`województwo ${l.region}`}}},
+        areaServed:[
+          {'@type':'City',name:l.city,containedInPlace:{'@type':'AdministrativeArea',name:`województwo ${l.region}`}},
+          ...region.nearby.map(name => ({'@type':'Place',name,containedInPlace:{'@type':'AdministrativeArea',name:`województwo ${l.region}`}})),
+          ...(region.districts || []).map(name => ({'@type':'AdministrativeArea',name,containedInPlace:{'@type':'City',name:l.city}}))
+        ]},
       {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Strona główna',item:'https://pyklyk.pl/'},{'@type':'ListItem',position:2,name:`Drink bar ${l.city}`,item:url}]},
       {'@type':'FAQPage',mainEntity:questions.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}
     ]
   };
   // Later: append verified city-specific images here in locations.mjs.
-  const images = l.photos || [
-    {file:'barmanka-przy-bialym-barze-weselnym',alt:'Barmanka Pyk Łyk przy białym drink barze',caption:'Biały bar i obsługa Pyk Łyk.'},
-    {file:'barman-z-dwoma-kolorowymi-koktajlami',alt:'Barman Pyk Łyk prezentujący dwa kolorowe koktajle',caption:'Koktajle przygotowywane dla gości.'},
-    {file:'para-mloda-z-koktajlami-na-weselu',alt:'Para młoda z koktajlami podczas wesela obsługiwanego przez Pyk Łyk',caption:'Chwile przy barze podczas wesela.'}
-  ];
+  const images = l.photos || galleryFor(locationIndex);
+  const selectedReviews = reviewsFor(l.slug);
   const body = `
 ${header}
 <main id="tresc">
@@ -85,16 +99,16 @@ ${header}
   <section class="of-hero"><div>
     <p class="of-script">Spotkajmy się przy barze.</p>
     <h1>Drink bar ${esc(l.inCity)} na wesele i imprezę</h1>
-    <p class="of-intro">${esc(l.intro)}</p>
+    <p class="of-intro">${esc(region.intro || l.intro)}</p>
     <div class="of-actions"><a class="of-btn" href="/kalkulator/">Sprawdź cenę drink baru</a><a class="of-btn of-btn-outline" href="#kontakt">Zapytaj o ofertę na swoją imprezę</a></div>
     <p class="of-small loc-calculator-note">Kalkulator wycenia wesela. Na pozostałe imprezy przygotujemy indywidualną ofertę.</p>
     <p class="of-hero-note">${esc(l.city)} i okolice · Dojeżdżamy z Warszawy</p>
   </div>${photo('para-mloda-przy-drewnianym-drink-barze','Para młoda przy drewnianym drink barze Pyk Łyk',{hero:true,responsive:true})}</section>
   <div class="of-proof"><span><strong>12 lat</strong> doświadczenia za barem</span><span><strong>1000+</strong> zrealizowanych imprez</span><span><strong>150+</strong> opinii na Facebooku i Wesele z Klasą</span></div>
-  <figure class="loc-review"><figcaption>Tak oceniają nas klienci</figcaption><blockquote cite="${esc(testimonial.url)}"><p>„${esc(testimonial.text)}”</p></blockquote><p class="loc-review-source">${esc(testimonial.author)} · opinia o Pyk Łyk · ${esc(testimonial.date)}<br><a href="${esc(testimonial.url)}" target="_blank" rel="noopener">Źródło: ${esc(testimonial.source)}</a></p></figure>
+  <section class="loc-reviews" aria-labelledby="opinie-tytul"><h2 id="opinie-tytul">Opinie klientów o Pyk Łyk</h2><p class="of-small">Podsumowania wybranych opinii z serwisu Wesele z Klasą. Pełne wpisy znajdziesz pod linkami.</p><div class="loc-review-list">${selectedReviews.map(review => `<article class="loc-review-card"><h3>${esc(review.author)}</h3><p>${esc(review.text)}</p><p class="loc-review-source">${esc(review.city)} · ${esc(review.date)}<br><a href="${esc(review.url)}" target="_blank" rel="noopener">Przeczytaj opinię w Wesele z Klasą</a></p></article>`).join('')}</div></section>
 </div>
 <section id="pyk-conversation" aria-label="Zaplanujmy bar na Twoją imprezę"></section>
-${section(l.heading,`<div class="of-prose">${l.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`)}
+${section(region.heading || l.heading,`<div class="of-prose">${l.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}${relatedText}</div>`)}
 ${section('Na jaką okazję szukasz barmana?',`<div class="of-cards">
   <article class="of-card"><h3>Barman na wesele</h3><p>${esc(l.wedding)}</p><a href="/barman-na-wesele/">Poznaj ofertę weselną</a></article>
   <article class="of-card"><h3>Barman na imprezę firmową</h3><p>${esc(l.business)}</p><a href="/barman-na-impreze-firmowa/">Zobacz obsługę eventów firmowych</a></article>
@@ -104,8 +118,8 @@ ${section('Mobilny bar z obsługą barmańską',`<div class="of-two"><div class=
 <aside class="of-panel"><h3>Co przywozimy?</h3><ul class="of-check"><li>Biały lub drewniany bar.</li><li>Szkło, sprzęt barmański i lód.</li><li>Składniki i dekoracje do wybranego menu, zgodnie z ofertą.</li><li>Kartę drinków dla gości.</li></ul></aside></div>`)}
 ${section('Biały czy drewniany drink bar?',`<div class="of-two of-bars"><article>${photo('bialy-pikowany-bar-na-wesele','Biały pikowany drink bar Pyk Łyk',{responsive:true})}<h3>Jasny i elegancki</h3><p>Biały bar z pikowanym wykończeniem do jasnych sal i eleganckich przyjęć.</p></article><article>${photo('drewniany-mobilny-drink-bar','Drewniany mobilny bar Pyk Łyk',{responsive:true})}<h3>Naturalne drewno</h3><p>Drewniany bar do naturalnych dekoracji, przyjęć boho i rustykalnych wnętrz.</p></article></div>`,true)}
 ${section('Co podać gościom? Zobacz kartę drinków',`<div class="of-prose"><p>Karta Standard obejmuje 21 pozycji: 12 drinków alkoholowych, 6 bezalkoholowych i 3 shoty. Możesz rozszerzyć menu o pakiety z dodatkowymi propozycjami, np. z prosecco lub whisky. Osobną kartą jest All The Best, która nie łączy się z pakietami dodatkowymi.</p><p>Masz ulubiony koktajl lub pomysł na <a href="/barman-na-impreze-tematyczna/">imprezę tematyczną</a>? Porozmawiajmy o dopasowaniu menu.</p></div><div class="of-actions"><a class="of-btn of-btn-outline" href="/#menu">Zobacz drinki i pakiety</a></div>`)}
-${section('Tak wygląda bar Pyk Łyk na przyjęciach',`<p>Zdjęcia z naszych realizacji. Więcej znajdziesz w <a href="/#galeria">galerii Pyk Łyk</a>.</p><div class="loc-gallery">${images.map(p=>`<figure class="loc-photo">${photo(p.file,p.alt,{responsive:!!p.responsive})}<figcaption>${esc(p.caption)}</figcaption></figure>`).join('')}</div>`,true)}
-${section(`Jak zamówić bar ${l.inCity}?`,`<div class="of-prose"><p>${esc(l.travel)}</p></div><div class="of-actions"><a class="of-btn" href="/kalkulator/">Sprawdź cenę na wesele</a><a class="of-btn of-btn-outline" href="#kontakt">Zapytaj o ofertę i termin</a></div>`)}
+${section('Tak wygląda bar Pyk Łyk na przyjęciach',`<p>Zdjęcia z naszych realizacji. Więcej znajdziesz w <a href="/#galeria">galerii Pyk Łyk</a>.</p><div class="loc-gallery">${images.map(p=>`<figure class="loc-photo">${photo(p.file,p.alt,{responsive:!!p.responsive,width:p.width,height:p.height})}<figcaption>${esc(p.caption)}</figcaption></figure>`).join('')}</div>`,true)}
+${section(`Jak zamówić bar ${l.inCity}?`,`<div class="of-prose"><p>${esc(l.travel)}</p>${fartherCities.has(l.slug) ? `<p>${esc(travelReassurance)}</p>` : ''}</div><div class="of-actions"><a class="of-btn" href="/kalkulator/">Sprawdź cenę na wesele</a><a class="of-btn of-btn-outline" href="#kontakt">Zapytaj o ofertę i termin</a></div>`)}
 ${section(`Pytania o drink bar ${l.inCity}`,`<div class="of-faq">${questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`,true)}
 <section class="of-contact" id="kontakt"><div class="of-wrap of-two"><div><p class="of-script">Opowiedz nam o swojej imprezie.</p><h2>Zapytaj o barmana ${esc(l.inCity)}</h2><p>Podaj termin, miejscowość i orientacyjną liczbę gości. Nie masz jeszcze wybranej sali? To nie przeszkadza — szczegóły ustalimy później.</p><p>Odezwiemy się z informacją o dostępności i propozycją obsługi.</p><div class="of-contact-links"><a href="tel:+48513595540">513 595 540</a><a href="mailto:kontakt@pyklyk.pl">kontakt@pyklyk.pl</a></div></div>${localForm}</div></section>
 </main>
