@@ -1,186 +1,231 @@
-// Editorial content. Add verified local photographs in `photos` when available.
-// Current photographs show Pyk Łyk's work without claiming a particular location.
+// Local offer copy. Add only verified local photographs and event descriptions.
+// The shared testimonial describes Pyk Łyk, without claiming a local event.
+export const testimonial = {
+  text: 'Pyszne drinki, barmani również potrafili dostosować się do potrzeb i gustów gości. Dziękujemy za profesjonalną obsługę 🩷',
+  author: 'Milena', date: '25.10.2026', source: 'Wesele z Klasą',
+  url: 'https://www.weselezklasa.pl/ogloszenia-weselne/barman-na-wesele,25243/'
+};
+
 export const locations = [
   {
     slug: 'warszawa', city: 'Warszawa', inCity: 'w Warszawie', region: 'mazowieckie',
-    intro: 'Wesele w sali, urodziny w domu czy wieczór dla zespołu? W Warszawie przyjeżdżamy z mobilnym barem tam, gdzie planujesz spotkanie. Przygotowujemy koktajle, pomagamy gościom wybrać smaki i zajmujemy się obsługą stanowiska. Ty możesz spędzić ten czas ze swoimi gośćmi.',
-    heading: 'Drink bar w Warszawie: od kameralnego przyjęcia po firmowy event',
+    intro: 'Wesele w sali, urodziny w domu czy wieczór dla zespołu? Przyjedziemy z mobilnym barem w wybrane miejsce w Warszawie. Przygotujemy drinki, podpowiemy gościom, czego spróbować, i zadbamy o obsługę przy barze. Ty możesz po prostu dołączyć do rozmowy i spędzić czas ze swoimi gośćmi.',
+    heading: 'Twój pomysł na imprezę, nasz bar',
     paragraphs: [
-      'Nasza siedziba mieści się w Ursusie, ale lokalizację baru ustalamy według miejsca Twojego wydarzenia. Przy zapytaniu o imprezę na Mokotowie, Woli, w Wilanowie czy innej części Warszawy podaj dokładny adres. Samo określenie dzielnicy nie mówi nam jeszcze, jak dostarczyć wyposażenie do sali.',
-      'W hotelu lub biurowcu warto wcześniej sprawdzić dostęp do windy, możliwość rozładunku i godzinę udostępnienia pomieszczenia. Jeśli bar ma stanąć na piętrze albo na dziedzińcu, daj znać przed przygotowaniem oferty. Dzięki temu możemy zaplanować wniesienie sprzętu i spokojnie przygotować stanowisko przed przyjazdem gości.'
+      'Nasza siedziba jest w Ursusie. Obsługujemy przyjęcia także w pozostałych częściach Warszawy: na Woli, Mokotowie, w Wilanowie i innych dzielnicach. Mobilny drink bar przywozimy do sal weselnych, siedzib firm i na prywatne przyjęcia.',
+      'Nie musisz znać się na koktajlach, żeby wybrać dobrą kartę. Wystarczy powiedzieć nam, co lubisz i jak wyobrażasz sobie spotkanie. Pomożemy dobrać menu oraz biały lub drewniany bar pasujący do miejsca imprezy.'
     ],
-    wedding: 'Organizując wesele w Warszawie, często trzeba dopasować kilku usługodawców do jednego harmonogramu sali. Ustalimy godzinę przyjazdu, miejsce baru i początek serwisu, żeby przygotowania nie kolidowały z dekorowaniem stołów czy pracą pozostałej obsługi. Wy wybieracie styl baru i menu, a my pomagamy przełożyć ten wybór na organizację przyjęcia.',
-    business: 'Drink bar na imprezę firmową w Warszawie możemy przygotować na integrację, jubileusz, wigilię lub spotkanie z klientami. Podaj plan części oficjalnej i przewidywane godziny serwisu. Menu z koktajlami bezalkoholowymi pozwoli uwzględnić również osoby, które po spotkaniu wracają samochodem.',
-    private: 'Na urodziny, osiemnastkę lub domówkę najpierw ustalamy, ile miejsca można przeznaczyć na stanowisko. Mobilny bar nie musi być częścią dużej uroczystości. Napisz, ilu gości zapraszasz i gdzie się spotykacie, a sprawdzimy odpowiedni zakres obsługi.',
-    travel: 'Działamy z Warszawy i dojeżdżamy także do miejscowości pod stolicą. W przypadku sali poza miastem wpisz jej rzeczywistą lokalizację. Ofertę i transport ustalamy dla miejsca imprezy, a nie adresu zamieszkania organizatora.',
-    faq: ['Czy obsługujecie imprezy w warszawskich biurach?', 'Tak. Przed potwierdzeniem obsługi ustalamy warunki dostawy, dostęp do pomieszczenia i godziny pracy baru. W zapytaniu podaj piętro, możliwość skorzystania z windy oraz planowaną liczbę uczestników.']
+    wedding: 'Barman na wesele w Warszawie zadba o drinki między posiłkami i kolejnymi tańcami. Goście mogą zamówić coś znanego albo poprosić nas o podpowiedź. Wy wybieracie kartę, a my zajmujemy się przygotowaniem baru i obsługą.',
+    business: 'Integracja na Woli, kolacja zespołu na Mokotowie czy jubileusz w centrum? Dopasujemy bar do Twojego wydarzenia. Przygotowujemy również koktajle bezalkoholowe, więc do spotkania przy barze mogą dołączyć także osoby, które nie piją alkoholu.',
+    private: 'Na urodziny, osiemnastkę lub domówkę możemy przygotować kartę z ulubionymi smakami gospodarza. Jeśli impreza ma motyw przewodni, porozmawiajmy o nazwach i wyglądzie drinków. Napisz, ilu gości zapraszasz, a przedstawimy propozycję obsługi.',
+    travel: 'Dojeżdżamy na terenie Warszawy i do miejscowości pod stolicą. Na początek wystarczy dzielnica lub miejscowość. Gdy wybierzesz salę, omówimy szczegóły przygotowania baru.',
+    faqs: [
+      ['Czy można zamówić bar na imprezę w biurze w Warszawie?', 'Tak. Możemy przyjechać do siedziby firmy z mobilnym barem, wyposażeniem i kartą koktajli. Napisz, ile osób planujesz zaprosić i kiedy odbędzie się spotkanie. Warunki ustawienia baru omówimy przed imprezą.'],
+      ['Czy obsługujecie również urodziny i domówki?', 'Tak, przyjmujemy zapytania także o prywatne przyjęcia. Podaj orientacyjną liczbę gości i miejsce spotkania. Na tej podstawie zaproponujemy menu i godziny pracy barmana.']
+    ]
   },
   {
     slug: 'pruszkow', city: 'Pruszków', inCity: 'w Pruszkowie', region: 'mazowieckie',
-    intro: 'Planujesz przyjęcie w Pruszkowie i chcesz mieć bar z obsługą na miejscu? Pyk Łyk przywozi stanowisko, przygotowuje kartę koktajli i zajmuje się gośćmi przy barze. Obsługujemy wesela, imprezy firmowe i urodziny, dopasowując ofertę do liczby osób oraz planu wieczoru.',
-    heading: 'Mobilny bar w Pruszkowie i po zachodniej stronie Warszawy',
+    intro: 'Planujesz przyjęcie w Pruszkowie? Przywieziemy mobilny drink bar i przygotujemy koktajle dla Twoich gości. Możesz wybrać styl baru i kartę drinków, a nam powierzyć przygotowania oraz obsługę. Obsługujemy wesela, imprezy firmowe, urodziny i rodzinne jubileusze.',
+    heading: 'Dobry wieczór zaczyna się przy barze',
     paragraphs: [
-      'Pruszków jest blisko naszej siedziby w warszawskim Ursusie. Możesz zapytać nas również o przyjęcie w Piastowie, Michałowicach lub Komorowie. Wystarczy podać miejscowość i adres sali, żebyśmy mogli sprawdzić logistykę dojazdu oraz dostępność ekipy.',
-      'Przy uroczystości rodzinnej ważne jest, by stanowisko pasowało do przestrzeni i nie utrudniało rozmów przy stołach. Jeśli sala jest już zarezerwowana, wyślij informację o planowanym ustawieniu baru. W domu lub ogrodzie wcześniej ustalimy miejsce pracy, drogę wniesienia wyposażenia i warunki przygotowania koktajli.'
+      'Do Pruszkowa mamy blisko z naszej siedziby w warszawskim Ursusie. Dojeżdżamy również do Piastowa, Michałowic i Komorowa. Bar może towarzyszyć weselu w sali, spotkaniu zespołu albo przyjęciu w domu czy ogrodzie.',
+      'Jedni goście mają swój ulubiony koktajl, inni wolą spróbować czegoś nowego. Lubimy oba podejścia. Podpowiemy smak, dobierzemy drinka z karty i przygotujemy też propozycje bez alkoholu.'
     ],
-    wedding: 'Barman na wesele w Pruszkowie może obsługiwać gości zarówno w sali w mieście, jak i w obiekcie w okolicy. Na etapie ustaleń wybierzecie biały lub drewniany bar i kartę drinków. Warto pomyśleć też o osobach, które nie piją alkoholu: przygotowujemy dla nich koktajle z taką samą dbałością o smak i podanie.',
-    business: 'Organizujesz spotkanie zespołu w Pruszkowie? Do wyceny imprezy firmowej potrzebujemy liczby uczestników i godzin obsługi. Bar można dopasować do kolacji, integracji lub świątecznego spotkania. Omówimy, kiedy najlepiej rozpocząć serwis i jak połączyć go z pozostałymi punktami programu.',
-    private: 'Na urodzinach i jubileuszach rodzinnych sprawdza się karta dopasowana do preferencji gospodarzy. Powiedz nam, czy wolisz lekkie owocowe smaki, klasykę czy imprezę z motywem przewodnim. Na osiemnastkach ustalamy także propozycje bezalkoholowe dla niepełnoletnich gości.',
-    travel: 'Dojeżdżamy z Warszawy do Pruszkowa i okolic. Jeśli przyjęcie odbywa się w miejscowości obok, podaj jej nazwę zamiast ogólnego „okolice Pruszkowa”. Dokładna lokalizacja pozwala uwzględnić właściwy dojazd w ofercie.',
-    faq: ['Czy możecie przyjechać także do Piastowa lub Komorowa?', 'Tak, możesz zapytać o obsługę również w tych miejscowościach. Podaj adres przyjęcia, datę i liczbę gości. Potwierdzimy dostępność oraz zakres dojazdu w odpowiedzi.']
+    wedding: 'Na weselu w Pruszkowie drink bar może stać się miejscem spotkań rodziny i znajomych. Pomożemy Wam wybrać menu z różnymi smakami. W karcie znajdą coś dla siebie również osoby, które nie piją alkoholu.',
+    business: 'Na integrację, jubileusz lub wigilię firmową przygotowujemy ofertę dopasowaną do planu spotkania. Bar może działać przy kolacji albo podczas wieczornej części imprezy. Ty określasz okazję i liczbę uczestników, my proponujemy obsługę oraz menu.',
+    private: 'Okrągłe urodziny, osiemnastka lub rocznica ślubu? Zacznijmy od smaków, które lubicie. Wspólnie wybierzemy koktajle na ten wieczór, a barman zajmie się ich przygotowaniem. Gospodarz nie musi przez całą imprezę stać przy napojach.',
+    travel: 'Obsługujemy Pruszków i okolice. Przyjedziemy w miejsce przyjęcia, a szczegóły dojazdu uwzględnimy w ofercie. Jeśli dopiero wybierasz lokal, możesz zapytać o termin już teraz.',
+    faqs: [
+      ['Czy przyjedziecie także do Piastowa lub Komorowa?', 'Tak, obsługujemy również przyjęcia w tych miejscowościach oraz w Michałowicach. W wiadomości podaj miejscowość, datę i orientacyjną liczbę gości. Potwierdzimy dostępność terminu i przedstawimy ofertę.'],
+      ['Jaki bar wybrać na wesele w Pruszkowie?', 'Biały bar dobrze pasuje do jasnych, eleganckich sal, a drewniany do naturalnych dekoracji. Możecie zacząć od zdjęć obu wariantów na tej stronie. Dostępność wybranego baru potwierdzimy przy rezerwacji.']
+    ]
   },
   {
     slug: 'grodzisk-mazowiecki', city: 'Grodzisk Mazowiecki', inCity: 'w Grodzisku Mazowieckim', region: 'mazowieckie',
-    intro: 'Szukasz drink baru na wesele w Grodzisku Mazowieckim albo barmana na prywatną imprezę? Przyjedziemy z własnym stanowiskiem i przygotujemy koktajle według uzgodnionego menu. Możesz wybrać styl baru, opowiedzieć nam o swoich ulubionych smakach i dopasować ofertę do przyjęcia.',
-    heading: 'Koktajle na przyjęcie w Grodzisku Mazowieckim i okolicach',
+    intro: 'Szukasz barmana na wesele w Grodzisku Mazowieckim? A może chcesz zaprosić znajomych na urodziny z koktajlami? Przyjedziemy z mobilnym barem, przygotujemy wybrane menu i zajmiemy się gośćmi przy barze. Ty wybierasz okazję, my pomagamy dobrać do niej drinki.',
+    heading: 'Bar, który pasuje do Waszego przyjęcia',
     paragraphs: [
-      'Przyjmujemy zapytania o obsługę w Grodzisku Mazowieckim, Milanówku i Podkowie Leśnej oraz w pobliskich miejscowościach. Jeśli Wasza sala znajduje się poza miastem, podajcie jej adres już przy pierwszym kontakcie. Do planowania transportu potrzebujemy miejsca przyjęcia, nawet gdy formalnie organizujecie wesele „w Grodzisku”.',
-      'Bar w ogrodzie lub pod namiotem wymaga wcześniejszego ustalenia warunków pracy. Potrzebne jest stabilne podłoże i zadaszenie, a ustawienie stanowiska powinno pozwalać swobodnie podchodzić po drinki. Warto mieć także uzgodnione miejsce na wypadek zmiany pogody.'
+      'Obsługujemy Grodzisk Mazowiecki oraz okolice, w tym Milanówek i Podkowę Leśną. Przywozimy bar do miejsca Waszej imprezy: sali weselnej, siedziby firmy lub na prywatne przyjęcie.',
+      'Styl baru możecie dopasować do dekoracji, a kartę do swoich ulubionych smaków. Drewniane wykończenie czy elegancka biel? Klasyczne drinki czy więcej owocowych propozycji? Pokażemy Wam dostępne warianty i pomożemy wybrać.'
     ],
-    wedding: 'Drink bar na wesele w Grodzisku Mazowieckim dopasujemy do charakteru sali. Drewniane stanowisko może towarzyszyć naturalnym dekoracjom, a biały bar pasować do jasnego wnętrza. Najważniejsze pozostaje jednak menu: pomożemy połączyć różne smaki, żeby goście mieli wybór między klasycznymi drinkami a owocowymi propozycjami.',
-    business: 'Na integracji lub jubileuszu firmy bar może działać po kolacji albo podczas mniej formalnej części spotkania. Jeśli planujesz event w Grodzisku Mazowieckim, opisz harmonogram i liczbę uczestników. Przygotujemy indywidualną propozycję obsługi, w tym wariant z koktajlami bez alkoholu.',
-    private: 'Przy domowej imprezie urodzinowej warto zarezerwować miejsce na bar jeszcze przed rozstawieniem stołów. Daj znać, czy wydarzenie odbywa się wewnątrz, na tarasie czy w ogrodzie. Dopasujemy organizację stanowiska do uzgodnionych warunków i liczby gości.',
-    travel: 'Zespół Pyk Łyk dojeżdża z Warszawy do Grodziska Mazowieckiego i okolic. Przy ustalaniu godziny przyjazdu uwzględniamy rozładunek i przygotowanie baru. Jeżeli obiekt udostępnia przestrzeń dopiero o określonej porze, napisz o tym wcześniej.',
-    faq: ['Czy bar może stanąć w ogrodzie pod Grodziskiem?', 'Tak, po ustaleniu warunków obsługi. Potrzebujemy zadaszenia, stabilnego miejsca na stanowisko i możliwości dostarczenia wyposażenia. Przed imprezą uzgodnimy również rozwiązanie na wypadek niepogody.']
+    wedding: 'Drink bar na wesele w Grodzisku Mazowieckim to okazja, by goście spróbowali czegoś nowego i porozmawiali przy koktajlu. Przygotowujemy też drinki bezalkoholowe. Nie musicie samodzielnie układać receptur — zaczniemy od gotowych kart i Waszych preferencji.',
+    business: 'Po części oficjalnej czas na swobodną rozmowę. Na integracji lub jubileuszu firmy bar może towarzyszyć kolacji i wieczornemu spotkaniu. Napisz, jak planujesz wydarzenie, a dobierzemy godziny pracy barmanów i zaproponujemy menu.',
+    private: 'Przy urodzinach, osiemnastce i rodzinnej rocznicy najważniejsi są zaproszeni ludzie. My zajmiemy się koktajlami, żeby gospodarz mógł bawić się razem z nimi. Na przyjęcie z motywem przewodnim możemy zaproponować dopasowaną kartę drinków.',
+    travel: 'Do Grodziska Mazowieckiego i pobliskich miejscowości przyjeżdżamy z Warszawy. Bar przygotowujemy przed rozpoczęciem obsługi gości. Dokładne miejsce i godziny omówimy przed przyjęciem.',
+    faqs: [
+      ['Czy dojeżdżacie również do Milanówka i Podkowy Leśnej?', 'Tak, możesz zapytać o bar także w tych miejscowościach. Podaj termin, orientacyjną liczbę gości i miejsce przyjęcia. Przygotujemy ofertę z dojazdem.'],
+      ['Czy drink bar może stanąć w ogrodzie?', 'Tak, możemy obsługiwać przyjęcie na zewnątrz. Potrzebne jest zadaszenie i stabilne miejsce na bar. Szczegóły ustawienia oraz rozwiązanie na wypadek niepogody ustalimy wcześniej.']
+    ]
   },
   {
     slug: 'piaseczno', city: 'Piaseczno', inCity: 'w Piasecznie', region: 'mazowieckie',
-    intro: 'Drink bar na wesele, barman na urodziny czy koktajle podczas firmowej kolacji? W Piasecznie oferujemy mobilny bar z obsługą i menu dobranym do okazji. Przyjeżdżamy w ustalone miejsce, przygotowujemy stanowisko i pomagamy gościom znaleźć ich ulubiony smak.',
-    heading: 'Obsługa barmańska w Piasecznie, w sali i na przyjęciu prywatnym',
+    intro: 'Drink bar na wesele, barman na urodziny czy koktajle podczas firmowej kolacji? W Piasecznie przyjedziemy w miejsce Twojej imprezy i zajmiemy się barem. Ty spędzasz czas z gośćmi, a my przygotowujemy drinki, podpowiadamy smaki i dbamy o ich podanie.',
+    heading: 'Koktajle w sali, w domu i na przyjęciu w ogrodzie',
     paragraphs: [
-      'Planujesz wydarzenie w Piasecznie, Józefosławiu, Zalesiu Górnym lub Konstancinie-Jeziornie? Zapytaj o dojazd do konkretnego adresu. Miejsce ustawienia baru warto omówić z gospodarzem obiektu, zwłaszcza gdy część spotkania odbywa się w ogrodzie, a część we wnętrzu.',
-      'Przed przyjęciem ustalamy, w której przestrzeni będzie prowadzony serwis. Dzięki temu goście wiedzą, gdzie zamówić koktajl, a organizator nie musi w trakcie imprezy szukać miejsca na sprzęt. Jeśli plan przewiduje zmianę sali lub przenoszenie baru, trzeba uwzględnić to w ofercie.'
+      'Dojeżdżamy do Piaseczna, Józefosławia, Zalesia Górnego i Konstancina-Jeziorny. Mobilny bar pozwala zaprosić barmana tam, gdzie organizujesz spotkanie — nie tylko do dużej sali weselnej.',
+      'Menu dobierzemy do okazji oraz gustów gości. Możesz postawić na znane koktajle, lekkie owocowe smaki lub kartę z dodatkowymi propozycjami. Drinki bez alkoholu są częścią naszej oferty, więc niepijący goście też mają wybór.'
     ],
-    wedding: 'Na weselu w Piasecznie karta drinków może nawiązywać do Waszych gustów i stylu przyjęcia. Nie musicie znać receptur ani układać menu samodzielnie. Pokażemy dostępne warianty i omówimy dodatkowe pakiety, a Wy zdecydujecie, które smaki chcecie zaproponować gościom.',
-    business: 'Barman na imprezę firmową w Piasecznie sprawdzi się przy integracji zespołu, wigilii i jubileuszu. Gdy w spotkaniu uczestniczą osoby wracające samochodem, od początku uwzględnijmy koktajle bezalkoholowe. Możemy też omówić wydarzenie oparte wyłącznie na takiej karcie.',
-    private: 'Na urodziny w domu lub ogrodzie proponujemy najpierw krótką rozmowę o przestrzeni i liczbie osób. W przypadku osiemnastki warto określić wiek uczestników, żeby odpowiednio ustalić menu. Oferta ma pasować do Twojego wieczoru, dlatego pytamy również o godziny i plan spotkania.',
-    travel: 'Do Piaseczna i okolic przyjeżdżamy z Warszawy. Podaj adres sali oraz informację, jak blisko stanowiska można rozładować wyposażenie. Jeśli do ogrodu prowadzi wyłącznie wąskie przejście, warto sprawdzić możliwość wniesienia baru przed rezerwacją.',
-    faq: ['Czy przygotujecie koktajle bezalkoholowe na imprezę w Piasecznie?', 'Tak. Uzgadniamy propozycje bez alkoholu zarówno jako część karty, jak i podstawę całego wydarzenia. Powiedz, ilu gości zapraszasz i jaki charakter ma mieć spotkanie.']
+    wedding: 'Na wesele w Piasecznie wybierzecie biały lub drewniany bar i kartę drinków. Jeśli macie ulubiony koktajl, powiedzcie nam o nim. Sprawdzimy, jak włączyć go do menu, żeby przy barze nie zabrakło również Waszych smaków.',
+    business: 'Na integracji, wigilii i jubileuszu firmy koktajle mogą towarzyszyć kolacji oraz rozmowom po pracy. Menu może obejmować drinki alkoholowe i bezalkoholowe albo wyłącznie propozycje bez alkoholu. Ofertę przygotujemy według planu spotkania.',
+    private: 'Urodziny w domu lub ogrodzie mogą mieć własną kartę koktajli. Opowiedz nam, jaki wieczór planujesz i ilu gości zapraszasz. Na osiemnastce uwzględnimy również napoje bezalkoholowe dla niepełnoletnich uczestników.',
+    travel: 'Przyjeżdżamy do Piaseczna i okolic z Warszawy. W zapytaniu wystarczy miejscowość; jeśli masz już wybrane miejsce przyjęcia, dopisz nazwę sali. Przygotowanie baru omówimy z wyprzedzeniem.',
+    faqs: [
+      ['Czy przygotujecie bar na urodziny w domu pod Piasecznem?', 'Tak, przyjmujemy zapytania o domowe przyjęcia i imprezy w ogrodzie. Podaj liczbę gości i planowane miejsce. Pomożemy dobrać menu oraz omówimy przestrzeń potrzebną na bar.'],
+      ['Czy cała impreza może mieć menu bez alkoholu?', 'Tak. Możemy przygotować kartę opartą na koktajlach bezalkoholowych. To propozycja zarówno na prywatne spotkanie, jak i firmową imprezę. Zaznacz taką preferencję podczas kontaktu.']
+    ]
   },
   {
     slug: 'legionowo', city: 'Legionowo', inCity: 'w Legionowie', region: 'mazowieckie',
-    intro: 'Przyjęcie w Legionowie może mieć swój własny bar z koktajlami. Pyk Łyk zapewnia mobilne stanowisko i obsługę barmańską na wesela, urodziny oraz wydarzenia firmowe. Wspólnie ustalimy menu i sposób pracy baru, żeby pasował do miejsca i rytmu imprezy.',
-    heading: 'Drink bar w Legionowie i na północ od Warszawy',
+    intro: 'Przyjęcie w Legionowie z własnym barem koktajlowym? Przywieziemy biały lub drewniany drink bar i zadbamy o obsługę gości. Przygotowujemy koktajle na wesela, imprezy firmowe, urodziny i jubileusze. Wybierz menu, które pasuje do Twojego wieczoru, a przygotowania zostaw nam.',
+    heading: 'Spotkajmy się przy drinku w Legionowie i okolicach',
     paragraphs: [
-      'O obsługę możesz zapytać także wtedy, gdy organizujesz przyjęcie w Jabłonnie, Nieporęcie lub Serocku. Dojazd ustalamy do konkretnego miejsca wydarzenia. Przy spotkaniu poza miastem warto od razu podać nazwę obiektu i adres, a przy prywatnej posesji wskazówki dotyczące dostawy.',
-      'Jeśli wybierasz teren rekreacyjny lub plener w okolicy Zalewu Zegrzyńskiego, sprawdź z organizatorem możliwość ustawienia zadaszonego stanowiska. Sama atrakcyjna lokalizacja nie rozwiązuje kwestii dostępu do miejsca pracy. Warunki transportu, podłoże i osłonę przed pogodą ustalamy przed potwierdzeniem obsługi.'
+      'Obsługujemy przyjęcia w Legionowie, Jabłonnie, Nieporęcie i Serocku. Możesz zaprosić nas do sali weselnej, na firmową kolację albo na prywatne spotkanie w okolicy Zegrza.',
+      'Przy barze jedni wracają po ulubionego drinka, inni proszą za każdym razem o inny smak. Chętnie podpowiadamy, czego spróbować. W menu uwzględniamy także koktajle bez alkoholu, przygotowane z taką samą dbałością o podanie.'
     ],
-    wedding: 'Na weselu w Legionowie bar może być miejscem spotkań gości między posiłkami i tańcami. Uzgodnimy początek obsługi z planem przyjęcia oraz wybierzemy kartę, w której znajdą się różne profile smakowe. Koktajle bez alkoholu pozwolą dołączyć do wspólnego toastu również tym, którzy nie piją.',
-    business: 'Przy firmowej integracji w Legionowie lub okolicy dobrze wcześniej określić, czy bar ma towarzyszyć całemu wydarzeniu, czy jego wieczornej części. Na tej podstawie przygotowujemy ofertę. Dotyczy to również jubileuszy, spotkań po konferencji oraz wigilii firmowych.',
-    private: 'Osiemnastka, okrągłe urodziny albo rocznica ślubu to różne okazje, ale przy każdej liczy się wygoda gości. Omówimy miejsce ustawienia baru i menu, które pasuje do zaproszonych osób. Jeśli organizujesz przyjęcie tematyczne, możemy nawiązać do niego nazwami i wyglądem koktajli.',
-    travel: 'Nasza siedziba znajduje się w Warszawie. Na wydarzenie w Legionowie lub pobliskiej miejscowości przyjeżdżamy z wyposażeniem uzgodnionym w ofercie. Termin i transport potwierdzamy przed rezerwacją, po poznaniu adresu i godzin imprezy.',
-    faq: ['Czy dojeżdżacie na przyjęcia w okolicy Zegrza?', 'Możesz zapytać o obsługę w tej okolicy. Potrzebujemy dokładnej lokalizacji, terminu i liczby gości. Przy plenerze dodatkowo ustalimy zadaszenie oraz warunki ustawienia i dostarczenia baru.']
+    wedding: 'Drink bar na wesele w Legionowie daje gościom miejsce na chwilę rozmowy między tańcami. Pomożemy wybrać kartę i wygląd baru. Wy możecie cieszyć się przyjęciem, a my zajmiemy się przygotowaniem koktajli dla Waszych bliskich.',
+    business: 'Firmowa integracja, wieczór po konferencji lub świąteczna kolacja? Dobierzemy menu i godziny pracy baru do Twojego planu. Jeśli uczestnicy wolą spotkanie bez alkoholu, przygotujemy dla nich odpowiednią kartę koktajli.',
+    private: 'Osiemnastka, okrągłe urodziny i rocznica ślubu mają różny charakter. Dlatego pytamy o smaki, które lubicie, i pomysł na wieczór. Możemy też nawiązać nazwami lub wyglądem drinków do motywu imprezy.',
+    travel: 'Do Legionowa i pobliskich miejscowości dojeżdżamy z Warszawy. Podaj miejsce imprezy, a uwzględnimy transport w ofercie. Przyjęcie w plenerze również jest możliwe — warunki ustawienia baru omówimy wcześniej.',
+    faqs: [
+      ['Czy dojeżdżacie na przyjęcia w okolicy Zegrza?', 'Tak, możesz zapytać o bar w Nieporęcie, Serocku i pobliskich miejscowościach. Podaj datę oraz liczbę gości, a sprawdzimy dostępność. Przy plenerze wcześniej ustalimy miejsce na zadaszony bar.'],
+      ['Czy można zamówić koktajle na samą wieczorną część integracji?', 'Tak, godziny obsługi imprezy firmowej dopasowujemy do planu wydarzenia. Napisz, kiedy kończy się część oficjalna i jak długo ma działać bar. Na tej podstawie przygotujemy propozycję.']
+    ]
   },
   {
     slug: 'otwock', city: 'Otwock', inCity: 'w Otwocku', region: 'mazowieckie',
-    intro: 'Szukasz barmana na wesele lub urodziny w Otwocku? Przywieziemy mobilny drink bar i zadbamy o koktajle dla Twoich gości. Możesz wybrać biały albo drewniany bar, ustalić kartę napojów i powierzyć nam obsługę stanowiska podczas przyjęcia.',
-    heading: 'Mobilny drink bar w Otwocku i pobliskich miejscowościach',
+    intro: 'Szukasz barmana na wesele lub urodziny w Otwocku? Przywieziemy mobilny drink bar i przygotujemy koktajle dla Twoich gości. Możesz wybrać biały albo drewniany bar oraz menu z drinkami alkoholowymi i bezalkoholowymi. O obsługę i podanie zadba nasz zespół.',
+    heading: 'Ulubione smaki na Waszym przyjęciu',
     paragraphs: [
-      'Zapytania o wydarzenia w Otwocku, Józefowie i Karczewie przygotowujemy według tych samych zasad: poznajemy termin, miejsce i liczbę gości, a następnie omawiamy zakres obsługi. Jeśli sala znajduje się poza miastem, użyj jej rzeczywistego adresu przy wycenie.',
-      'Wybierając między barem w sali a stanowiskiem na zewnątrz, pomyśl o przebiegu całego przyjęcia. Goście powinni mieć do niego wygodny dostęp także po zmroku. Przy ogrodzie lub namiocie ustalimy wcześniej zadaszenie, stabilne miejsce pracy i plan na wypadek zmiany pogody.'
+      'Obsługujemy Otwock, Józefów, Karczew i pobliskie miejscowości. Przyjeżdżamy do sal weselnych, na imprezy firmowe oraz rodzinne spotkania. Możesz zapytać o bar także wtedy, gdy organizujesz przyjęcie w domu lub ogrodzie.',
+      'W karcie znajdą się klasyczne drinki i propozycje dla tych, którzy chcą spróbować czegoś nowego. Nie trzeba znać nazw wszystkich koktajli. Wystarczy powiedzieć barmanowi, czy wolisz coś owocowego, orzeźwiającego czy bardziej wytrawnego.'
     ],
-    wedding: 'Drink bar na wesele w Otwocku dopasujemy do stylu uroczystości oraz potrzeb gości. Przed podpisaniem umowy omówimy menu, godziny i miejsce stanowiska. Jeżeli macie ulubionego drinka, powiedzcie nam o nim przy ustaleniach, żebyśmy mogli sprawdzić możliwość dodania go do karty.',
-    business: 'Na imprezę firmową w Otwocku przygotowujemy ofertę indywidualną. Bar może uzupełnić kolację, integrację lub jubileusz. Ważne są czas serwisu i liczba uczestników, dlatego prosimy o te dane zamiast wyceniać każde wydarzenie według jednego schematu.',
-    private: 'Przy rodzinnych urodzinach lub rocznicy ślubu nie wszyscy wybierają te same smaki. Wspólnie ustalimy kartę, która uwzględni koktajle owocowe, bardziej wytrawne propozycje i napoje bez alkoholu. Na osiemnastce dobierzemy opcje również z myślą o niepełnoletnich uczestnikach.',
-    travel: 'Przyjeżdżamy z Warszawy do Otwocka i okolic. Napisz, czy wyposażenie można rozładować przy sali, czy trzeba je przenieść przez ogród lub schody. Pozwala nam to zaplanować przygotowania przed rozpoczęciem przyjęcia.',
-    faq: ['Czy możemy wybrać drewniany bar na wesele pod Otwockiem?', 'Tak, w ofercie mamy bar drewniany oraz biały. Wybrany wariant i jego dostępność potwierdzimy podczas ustalania terminu. Przed rezerwacją omówimy też miejsce ustawienia stanowiska.']
+    wedding: 'Na wesele w Otwocku pomożemy Wam dobrać kartę, która połączy różne upodobania gości. Jeśli chcecie rozszerzyć menu, pokażemy dostępne pakiety. Osoby niepijące mogą zamówić koktajle bez alkoholu i wspólnie wznieść toast przy barze.',
+    business: 'Kolacja dla zespołu, integracja lub jubileusz firmy mogą mieć własne menu koktajlowe. Dopasujemy godziny obsługi do przebiegu spotkania. Ty wybierasz okazję, my przygotowujemy propozycję baru na firmowy wieczór.',
+    private: 'Na urodzinach i rodzinnych rocznicach lubimy nawiązywać do smaków gospodarzy. Jeśli masz pomysł na ulubiony drink solenizanta, porozmawiajmy o nim. Przy osiemnastce uwzględnimy również bezalkoholowe propozycje dla niepełnoletnich gości.',
+    travel: 'Do Otwocka i okolic przyjeżdżamy z Warszawy. Przygotujemy bar przed rozpoczęciem obsługi. Miejsce ustawienia i pozostałe szczegóły omówimy wcześniej, żeby w dniu imprezy wszystko było gotowe.',
+    faqs: [
+      ['Czy możecie obsłużyć wesele w Józefowie lub Karczewie?', 'Tak, dojeżdżamy również do tych miejscowości i okolic Otwocka. W zapytaniu podaj planowany termin, miejscowość i orientacyjną liczbę gości. Potwierdzimy dostępność i przygotujemy ofertę.'],
+      ['Czy pomożecie nam wybrać drinki na wesele?', 'Tak. Możecie zacząć od karty Standard lub sprawdzić rozszerzenia menu. Powiedzcie, jakie smaki lubicie i czy macie swój ulubiony koktajl. Pomożemy dobrać propozycje dla Waszych gości.']
+    ]
   },
   {
     slug: 'minsk-mazowiecki', city: 'Mińsk Mazowiecki', inCity: 'w Mińsku Mazowieckim', region: 'mazowieckie',
-    intro: 'Wesele w Mińsku Mazowieckim, jubileusz firmy czy urodziny w gronie znajomych? Mobilny bar Pyk Łyk przyjedzie w miejsce Waszego wydarzenia. Przygotujemy stanowisko i uzgodnioną kartę drinków, a podczas imprezy zajmiemy się serwowaniem koktajli.',
-    heading: 'Bar z obsługą w Mińsku Mazowieckim i okolicy',
+    intro: 'Wesele w Mińsku Mazowieckim, jubileusz firmy czy urodziny w gronie znajomych? Przyjedziemy z mobilnym drink barem i zajmiemy się koktajlami. Wspólnie wybierzemy menu, a podczas imprezy pomożemy gościom znaleźć ich ulubione smaki — także bez alkoholu.',
+    heading: 'Drinki dla gości, spokojny wieczór dla gospodarzy',
     paragraphs: [
-      'Obsługę ustalamy dla konkretnej sali lub posesji, także gdy znajduje się w okolicach Mińska Mazowieckiego, Sulejówka czy Halinowa. Podajcie lokalizację wydarzenia już na początku rozmowy. Pozwala to od razu uwzględnić transport i godziny przygotowania stanowiska.',
-      'Jeśli wesele odbywa się poza miastem, warto wcześniej połączyć ustalenia dotyczące baru z harmonogramem obiektu. Pytamy, o której można rozpocząć rozładunek i gdzie najlepiej ustawić stanowisko. Dzięki temu przygotowania baru nie wchodzą w drogę dostawom cateringu ani pozostałym usługodawcom.'
+      'Dojeżdżamy do Mińska Mazowieckiego i okolic, a także do Sulejówka i Halinowa. Bar przywozimy do miejsca przyjęcia, niezależnie od tego, czy spotykacie się w sali, siedzibie firmy czy na prywatnej imprezie.',
+      'Pokażemy Wam karty drinków i dwa style baru. Możecie wybrać gotowe menu albo porozmawiać z nami o ulubionych koktajlach i dodatkowych smakach. Za przygotowanie napojów oraz obsługę przy barze odpowiada nasz zespół.'
     ],
-    wedding: 'Barman na wesele w Mińsku Mazowieckim to także pomoc przy wyborze smaków. Możecie zacząć od dostępnych kart, a później zdecydować o rozszerzeniu menu. Zadbamy o propozycje bezalkoholowe, żeby bar był dostępny również dla gości, którzy prowadzą samochód lub nie piją alkoholu.',
-    business: 'Firmowa wigilia, integracja i rocznica działalności wymagają innego planu niż wesele. Podaj godziny wydarzenia i przewidywany przebieg spotkania. Przygotujemy propozycję baru na event w Mińsku Mazowieckim, uwzględniając czas serwisu oraz preferencje uczestników.',
-    private: 'Na urodzinach, osiemnastce lub jubileuszu rodzinnym menu może nawiązywać do gustu solenizanta. Daj znać, czy zależy Ci na konkretnych koktajlach albo motywie przewodnim. Sprawdzimy możliwości przygotowania karty i ustalimy zakres obsługi dla Twojej liczby gości.',
-    travel: 'Z mobilnym drink barem dojeżdżamy z Warszawy. Do wyceny przyjęcia w okolicy Mińska Mazowieckiego potrzebujemy miejscowości i dokładnego miejsca imprezy. Jeśli lokalizacja dopiero się rozstrzyga, możemy omówić ofertę, a transport potwierdzić po wyborze sali.',
-    faq: ['Czy można zapytać o bar przed wyborem sali w okolicy Mińska?', 'Tak. Podaj wstępny termin, liczbę gości i planowaną okolicę. Omówimy ofertę, a ostateczne warunki dojazdu oraz ustawienia baru potwierdzimy, kiedy będzie znana lokalizacja.']
+    wedding: 'Barman na wesele w Mińsku Mazowieckim podpowie gościom, czego spróbować, i przygotuje wybrane koktajle. Wy nie musicie zastanawiać się nad recepturami i podaniem. Wybierzecie kartę oraz wygląd baru, a my pomożemy dopracować szczegóły.',
+    business: 'Firmowa wigilia, integracja albo rocznica działalności? Przygotujemy propozycję koktajli i obsługi dopasowaną do wydarzenia. Jeśli bar ma działać po kolacji lub przemówieniach, uwzględnimy to w planie spotkania.',
+    private: 'Na urodzinach, osiemnastce i rodzinnym jubileuszu menu może nawiązywać do gustu solenizanta. Daj znać, co lubicie, i ilu gości zapraszasz. Zaproponujemy kartę oraz godziny pracy barmana, żeby gospodarz też mógł cieszyć się wieczorem.',
+    travel: 'Do Mińska Mazowieckiego i pobliskich miejscowości przyjeżdżamy z Warszawy. Na początek wystarczy planowany termin, miejscowość i liczba gości. Nie musisz mieć jeszcze wybranej sali.',
+    faqs: [
+      ['Czy można zapytać o termin przed wyborem sali pod Mińskiem?', 'Tak. Podaj wstępną datę, orientacyjną liczbę gości i planowaną okolicę. Sprawdzimy dostępność oraz omówimy ofertę. Szczegóły przygotowania baru dopracujemy, kiedy wybierzecie miejsce.'],
+      ['Czy obsługujecie także poprawiny?', 'Tak, możesz zapytać o drink bar na poprawiny w Mińsku Mazowieckim i okolicy. Podaj datę, liczbę osób oraz planowane godziny spotkania. Przygotujemy propozycję dla tego przyjęcia.']
+    ]
   },
   {
     slug: 'garwolin', city: 'Garwolin', inCity: 'w Garwolinie', region: 'mazowieckie',
-    intro: 'Planujecie wesele w Garwolinie lub okolicy? Przyjedziemy z mobilnym drink barem i zajmiemy się przygotowaniem oraz obsługą koktajli dla Waszych gości. Wybierzcie biały lub drewniany bar, dopasujcie kartę drinków i sprawdźcie cenę wesela w kalkulatorze.',
-    heading: 'Drink bar w Garwolinie, także na przyjęcia poza miastem',
+    intro: 'Planujecie wesele w Garwolinie lub okolicy? Przyjedziemy z mobilnym barem i przygotujemy drinki dla Waszych gości. Jedni wybiorą ulubiony koktajl, inni poproszą barmana o podpowiedź — w karcie znajdą się również propozycje bez alkoholu. Wybierzcie styl baru i sprawdźcie cenę obsługi Waszego przyjęcia.',
+    heading: 'Wasze wesele, Wasze ulubione koktajle',
     paragraphs: [
-      'Zapytaj nas o wesele lub inną imprezę w Garwolinie, Pilawie, Łaskarzewie czy Żelechowie. Nie musisz przenosić przyjęcia do Warszawy, żeby skorzystać z naszej obsługi. Potrzebujemy daty, adresu i liczby gości, aby potwierdzić możliwości dojazdu oraz dostępność zespołu.',
-      'Jeżeli sala weselna stoi w pobliskiej wsi, wpisz jej miejscowość zamiast samego Garwolina. To szczegół, który ułatwia wycenę transportu i planowanie przyjazdu. Z gospodarzem obiektu warto też ustalić miejsce dla baru oraz możliwość rozpoczęcia przygotowań przed przybyciem gości.'
+      'Obsługujemy wesela i inne imprezy w Garwolinie, Pilawie, Łaskarzewie, Żelechowie oraz okolicznych miejscowościach. Mobilny bar przywozimy do Waszej sali lub miejsca przyjęcia.',
+      'Biały bar do eleganckiego wnętrza czy drewniany do naturalnych dekoracji? Pokażemy Wam oba warianty i dostępne karty drinków. Możecie zacząć od gotowego menu, a później dobrać dodatkowe propozycje według swoich upodobań.'
     ],
-    wedding: 'Na weselu w Garwolinie drink bar może uzupełnić tradycyjne napoje i dać gościom okazję do spróbowania nowych smaków. Jedni wybiorą klasyczny koktajl, inni poproszą o coś owocowego albo bez alkoholu. Pomożemy Wam wybrać menu bez konieczności samodzielnego planowania receptur i zakupów do karty.',
-    business: 'Barman na imprezę firmową w Garwolinie może obsługiwać integrację, spotkanie świąteczne lub jubileusz przedsiębiorstwa. Opowiedz nam, czy planujesz kolację w restauracji, wydarzenie w siedzibie czy plener. Do tego dobierzemy zakres pracy stanowiska i przygotujemy indywidualną ofertę.',
-    private: 'Mobilny bar możemy omówić również na osiemnastkę, urodziny i rocznicę ślubu. Przy mniejszym przyjęciu najpierw sprawdzamy miejsce oraz planowane godziny obsługi. Jeśli impreza ma motyw przewodni, warto od razu powiedzieć o kolorach i ulubionych smakach gospodarza.',
-    travel: 'Do Garwolina i okolic dojeżdżamy z Warszawy. Koszt transportu zależy od rzeczywistej lokalizacji wydarzenia i jest częścią ustaleń oferty. Przy weselu podaj miejsce w kalkulatorze, a przy innym przyjęciu prześlij je w zapytaniu.',
-    faq: ['Czy przyjeżdżacie na wesela w mniejszych miejscowościach koło Garwolina?', 'Tak, możesz zapytać o obsługę także poza miastem. Podaj adres sali lub posesji, datę i liczbę gości. Sprawdzimy dojazd, warunki przygotowania stanowiska i dostępność terminu.']
+    wedding: 'Drink bar na wesele w Garwolinie daje gościom okazję do spróbowania nowych smaków. Barmani doradzają i przygotowują koktajle, a przy barze jest też czas na rozmowę. W menu uwzględniamy osoby, które nie piją alkoholu.',
+    business: 'Na firmową integrację, spotkanie świąteczne lub jubileusz przygotujemy indywidualną ofertę. Możemy przyjechać do restauracji, siedziby firmy albo na wydarzenie w plenerze. Napisz, ilu uczestników planujesz zaprosić i jak ma wyglądać wieczór.',
+    private: 'Mobilny bar możesz zamówić również na osiemnastkę, urodziny i rocznicę ślubu. Dobierzemy drinki do charakteru przyjęcia oraz gustów gospodarza. Jeśli impreza ma motyw przewodni, opowiedz nam o swoim pomyśle.',
+    travel: 'Do Garwolina i okolic dojeżdżamy z Warszawy. Transport uwzględniamy w ofercie dla miejsca imprezy. Przy weselu cenę drink baru sprawdzicie w kalkulatorze; na inne wydarzenia przygotujemy indywidualną propozycję.',
+    faqs: [
+      ['Czy dojeżdżacie do sal weselnych poza Garwolinem?', 'Tak. Obsługujemy także przyjęcia w mniejszych miejscowościach w okolicy. Nie musisz wybierać sali w centrum miasta. Podaj miejsce wesela lub planowaną okolicę, a przygotujemy ofertę z dojazdem.'],
+      ['Czy możemy wybrać drinki inne niż w podstawowej karcie?', 'Tak, możecie rozszerzyć menu o dostępne pakiety lub porozmawiać o konkretnym koktajlu. Sprawdzimy możliwość przygotowania go na Waszym weselu. Dajcie znać o swoich preferencjach przed przyjęciem.']
+    ]
   },
   {
     slug: 'wyszkow', city: 'Wyszków', inCity: 'w Wyszkowie', region: 'mazowieckie',
-    intro: 'Dobry koktajl może być częścią wesela, urodzin albo spotkania firmowego w Wyszkowie. Pyk Łyk przywozi mobilny bar i organizuje jego obsługę. Wspólnie wybierzemy menu, ustalimy szczegóły dojazdu i przygotujemy stanowisko dopasowane do Twojego wydarzenia.',
-    heading: 'Barman na przyjęcie w Wyszkowie i nad Bugiem',
+    intro: 'Szukasz drink baru na wesele w Wyszkowie albo barmana na urodziny? Przyjedziemy z mobilnym barem i zajmiemy się koktajlami dla Twoich gości. Możesz wybrać jasne lub drewniane stanowisko oraz kartę drinków dopasowaną do okazji. Przygotowanie i obsługę zostaw nam.',
+    heading: 'Koktajle na wesele i spotkanie ze znajomymi',
     paragraphs: [
-      'Przyjmujemy zapytania o imprezy w Wyszkowie, Rybienku Leśnym, Brańszczyku i pobliskich miejscowościach. Jeśli planujesz wydarzenie na prywatnej działce lub w obiekcie poza miastem, podaj dokładną lokalizację. Ułatwi nam to ustalenie możliwości dostawy wyposażenia.',
-      'Przyjęcie w okolicy rzeki lub w ogrodzie wymaga tak samo dobrego przygotowania stanowiska jak impreza w sali. Bar potrzebuje stabilnego podłoża, zadaszenia i bezpiecznego dostępu dla obsługi oraz gości. Najlepiej ustalić te kwestie wcześniej i mieć przygotowany wariant na gorszą pogodę.'
+      'Obsługujemy Wyszków, Rybienko Leśne, Brańszczyk i pobliskie miejscowości. Przyjeżdżamy na wesela, firmowe wieczory oraz prywatne przyjęcia. Bar może stanąć w sali lub towarzyszyć spotkaniu na zewnątrz.',
+      'Nie każdy gość zna nazwy drinków i nie musi ich znać. Wystarczy opowiedzieć barmanowi o ulubionych smakach. Pomożemy wybrać koktajl z karty, od znanej klasyki po owocowe propozycje bez alkoholu.'
     ],
-    wedding: 'Na wesele w Wyszkowie możecie wybrać biały lub drewniany drink bar oraz kartę pasującą do Waszych gustów. Pomożemy uporządkować wybór: od wariantu menu po dodatkowe smaki. Godziny przygotowania i serwisu ustalimy z uwzględnieniem przyjazdu gości oraz planu uroczystości.',
-    business: 'Na integracji firmy w Wyszkowie bar może towarzyszyć wieczornej kolacji lub swobodnemu spotkaniu zespołu. Napisz, czy wydarzenie odbywa się wewnątrz czy na zewnątrz i jak długo ma trwać. Koktajle bezalkoholowe możemy uwzględnić w karcie dla uczestników, którzy wybierają taką formę spotkania.',
-    private: 'Urodziny na działce, osiemnastka i rodzinny jubileusz mają inne potrzeby niż duże wesele. Dlatego pytamy o miejsce, liczbę osób i godziny, a dopiero później proponujemy zakres obsługi. Dzięki temu wiesz, co dokładnie obejmuje oferta dla Twojej imprezy.',
-    travel: 'Przyjeżdżamy z Warszawy do Wyszkowa i okolic. W przypadku obiektu poza główną drogą daj znać o warunkach dojazdu i rozładunku. Transport oraz dostępność ekipy potwierdzamy przy uzgadnianiu oferty.',
-    faq: ['Czy drink bar może działać na działce koło Wyszkowa?', 'Możemy przygotować taką obsługę po poznaniu warunków miejsca. Przed rezerwacją ustalimy dojazd, podłoże, zadaszenie i przestrzeń na stanowisko. Warto od razu przesłać zdjęcie planowanego ustawienia baru.']
+    wedding: 'Na wesele w Wyszkowie wybierzecie kartę drinków i bar pasujący do Waszej sali. Pomożemy połączyć różne smaki, żeby goście chętnie próbowali nowych propozycji. Obsługą zajmą się barmani, a Wy będziecie mogli wrócić do zabawy.',
+    business: 'Firmowa integracja, kolacja zespołu lub jubileusz mogą mieć własny bar koktajlowy. Napisz, jak planujesz wydarzenie i ilu uczestników zapraszasz. Dopasujemy menu oraz godziny obsługi, w tym propozycje dla osób niepijących alkoholu.',
+    private: 'Na urodzinach, osiemnastce i rodzinnej rocznicy barman może przygotować koktajle w miejscu Waszego spotkania. Menu dobierzemy do preferencji gospodarza i gości. Jeśli lubisz konkretny drink, wspomnij o nim podczas kontaktu.',
+    travel: 'Do Wyszkowa i okolic przyjeżdżamy z Warszawy. Szczegóły przygotowania baru ustalimy przed imprezą. Jeśli dopiero planujesz przyjęcie, zacznij od daty, miejscowości i orientacyjnej liczby osób.',
+    faqs: [
+      ['Czy obsługujecie również przyjęcia w Rybienku Leśnym?', 'Tak, dojeżdżamy do Rybienka Leśnego oraz innych miejscowości w okolicy Wyszkowa. W zapytaniu podaj termin i planowaną liczbę gości. Przedstawimy propozycję obsługi w wybranym miejscu.'],
+      ['Czy bar może działać na działce lub w ogrodzie?', 'Tak, po wcześniejszym omówieniu miejsca. Na zewnątrz potrzebujemy stabilnego podłoża oraz zadaszenia. Pozostałe szczegóły ustalimy przed spotkaniem, żeby bar był gotowy na przyjazd gości.']
+    ]
   },
   {
     slug: 'siedlce', city: 'Siedlce', inCity: 'w Siedlcach', region: 'mazowieckie',
-    intro: 'Szukasz drink baru na wesele w Siedlcach? A może organizujesz urodziny albo event dla pracowników? Przyjedziemy z Warszawy z mobilnym stanowiskiem i przygotujemy koktajle według ustalonej karty. Zakres obsługi dopasujemy do liczby gości i charakteru przyjęcia.',
-    heading: 'Obsługa barmańska w Siedlcach i na wschodnim Mazowszu',
+    intro: 'Szukasz barmana na wesele w Siedlcach? A może planujesz urodziny albo spotkanie dla pracowników? Przywieziemy mobilny drink bar, przygotujemy wybrane menu i zajmiemy się gośćmi. Ty możesz skupić się na przyjęciu, a my podpowiemy smaki i podamy koktajle.',
+    heading: 'Bar na Wasze spotkanie w Siedlcach i okolicy',
     paragraphs: [
-      'Jeśli Wasze przyjęcie odbywa się w Siedlcach lub okolicach, podajcie nam dokładny adres obiektu. Możecie zapytać także o wydarzenie w rejonie Mordów lub Zbuczyna. Przy planowaniu transportu kierujemy się rzeczywistym miejscem imprezy, a nie najbliższym większym miastem.',
-      'Gdy organizujecie wesele zdalnie albo mieszkacie w Warszawie, większość szczegółów możemy omówić przed przyjazdem na salę. Przydadzą się informacje o godzinach udostępnienia obiektu, miejscu baru i możliwości rozładunku. Wątpliwości dotyczące ustawienia stanowiska najlepiej rozstrzygnąć wspólnie z obsługą sali.'
+      'Obsługujemy przyjęcia w Siedlcach oraz pobliskich miejscowościach, także w rejonie Mordów i Zbuczyna. Do wyboru macie biały i drewniany bar, karty drinków oraz dodatkowe pakiety smaków.',
+      'Jeśli organizujecie wesele zdalnie, szczegóły możemy omówić telefonicznie i mailowo. Prześlecie nam pomysł na przyjęcie, a my pomożemy wybrać menu oraz bar. Nie musicie przyjeżdżać do nas, żeby rozpocząć rozmowę o ofercie.'
     ],
-    wedding: 'Barman na wesele w Siedlcach zadba o przygotowanie drinków i pomoże gościom wybierać spośród dostępnych smaków. Wy decydujecie o stylu baru oraz wariancie karty. W menu uwzględniamy również koktajle bezalkoholowe, żeby każdy mógł zamówić coś dla siebie.',
-    business: 'Obsługę barmańską imprezy firmowej w Siedlcach ustalamy na podstawie planu spotkania. Przy integracji, jubileuszu i wigilii ważne są godziny serwisu oraz liczba uczestników. Jeżeli bar ma rozpocząć pracę dopiero po przemówieniach lub kolacji, uwzględnimy to w propozycji.',
-    private: 'Przy jubileuszu rodzinnym lub urodzinach można zacząć od ulubionych smaków solenizanta. Na osiemnastce pamiętamy także o opcjach bez alkoholu dla niepełnoletnich. Opisz miejsce i charakter przyjęcia, a omówimy menu oraz wyposażenie potrzebne do obsługi.',
-    travel: 'Z Warszawy dojeżdżamy do miejsca wydarzenia w Siedlcach i okolicy. Transport jest ustalany dla wybranego adresu. Jeśli rozważacie kilka sal w różnych miejscowościach, napiszcie o tym, abyśmy mogli potwierdzić warunki po podjęciu decyzji.',
-    faq: ['Czy ustalimy organizację baru w Siedlcach bez osobistego spotkania?', 'Tak, szczegóły możemy omówić telefonicznie i mailowo. Podajcie adres sali, plan wesela oraz informacje o miejscu ustawienia baru. Jeśli pojawią się pytania techniczne, wyjaśnimy je przed potwierdzeniem obsługi.']
+    wedding: 'Na weselu w Siedlcach zadbamy o drinki dla gości, którzy lubią klasykę, i tych, którzy chcą spróbować czegoś nowego. W karcie uwzględniamy również koktajle bezalkoholowe. Wy wybieracie smaki, a przygotowanie i podanie zostawiacie barmanom.',
+    business: 'Integracja, firmowa wigilia lub jubileusz to okazja do rozmów poza codziennymi obowiązkami. Bar może towarzyszyć kolacji i późniejszej części spotkania. Przygotujemy ofertę według liczby uczestników i planowanych godzin wydarzenia.',
+    private: 'Przy urodzinach i rodzinnej rocznicy warto zacząć od gustu solenizanta. Lubicie owocowe drinki, klasyczne połączenia czy coś bardziej wytrawnego? Opowiedz nam o swoim pomyśle, a zaproponujemy menu na Wasz wieczór.',
+    travel: 'Przyjeżdżamy z mobilnym barem do Siedlec i okolic. Koszt dojazdu uwzględniamy w ofercie. Jeśli nie znacie jeszcze dokładnego miejsca przyjęcia, podajcie planowaną miejscowość — szczegóły dopracujemy później.',
+    faqs: [
+      ['Czy ustalimy obsługę wesela w Siedlcach bez osobistego spotkania?', 'Tak. Możemy omówić ofertę, menu i formalności telefonicznie oraz mailowo. Na początek podajcie termin, miejscowość i liczbę gości. Pomożemy przejść przez kolejne ustalenia.'],
+      ['Czy bar będzie odpowiedni dla gości, którzy nie piją alkoholu?', 'Tak. W karcie Standard jest sześć propozycji bezalkoholowych. Możemy też porozmawiać o Waszych preferencjach i dopasowaniu menu, żeby osoby niepijące miały własny wybór koktajli.']
+    ]
   },
   {
     slug: 'radom', city: 'Radom', inCity: 'w Radomiu', region: 'mazowieckie',
-    intro: 'Mobilny drink bar w Radomiu to sposób na koktajle przygotowywane na miejscu przez barmanów. Pyk Łyk obsługuje wesela, imprezy firmowe i przyjęcia prywatne. Przywieziemy uzgodnione wyposażenie, przygotujemy stanowisko i zadbamy o serwis podczas Twojej uroczystości.',
-    heading: 'Drink bar w Radomiu na wesele, jubileusz i firmowy wieczór',
+    intro: 'Mobilny drink bar w Radomiu to koktajle przygotowywane na miejscu i barmani, którzy pomogą gościom wybrać smak. Obsługujemy wesela, imprezy firmowe, urodziny i jubileusze. Wybierz styl baru i opowiedz nam o swoim przyjęciu — zajmiemy się przygotowaniem oraz obsługą.',
+    heading: 'Dobierzcie bar do okazji, drinki do swoich gustów',
     paragraphs: [
-      'Planując przyjęcie w Radomiu albo w okolicach Jedlni-Letniska, Skaryszewa czy Wolanowa, możesz zapytać o dojazd naszej ekipy. W pierwszej wiadomości podaj konkretną miejscowość i adres. Dzięki temu od początku rozmawiamy o warunkach obsługi Twojego wydarzenia.',
-      'Przy większym przyjęciu warto omówić z salą, gdzie goście będą podchodzić po koktajle. Bar powinien mieć wygodny dostęp i nie blokować przejścia między stołami a parkietem. Przed rezerwacją ustalamy liczbę uczestników oraz godziny pracy, żeby zaplanować organizację stanowiska.'
+      'Dojeżdżamy do Radomia oraz okolic Jedlni-Letniska, Skaryszewa i Wolanowa. Przywozimy bar do miejsca przyjęcia, a wcześniej pomagamy wybrać kartę koktajli oraz pasujące wykończenie: białe lub drewniane.',
+      'Goście nie muszą ograniczać się do jednego ulubionego drinka. Mogą spróbować różnych propozycji i poprosić barmana o radę. Osobom, które nie piją, przygotujemy koktajle bezalkoholowe z dbałością o smak i wygląd.'
     ],
-    wedding: 'Na weselu w Radomiu menu może łączyć znane drinki z propozycjami, których goście dopiero spróbują. Pokażemy dostępne karty i dodatki, a Wy wybierzecie wariant odpowiadający Waszym upodobaniom. Osobom, które nie piją, przygotujemy koktajle bezalkoholowe zamiast ograniczać wybór do zwykłego soku.',
-    business: 'Barman na imprezę firmową w Radomiu może towarzyszyć integracji, jubileuszowi przedsiębiorstwa lub spotkaniu z partnerami. Wyceniamy takie wydarzenia indywidualnie. Napisz, czy bar ma działać podczas kolacji, po części oficjalnej czy przez cały uzgodniony wieczór.',
-    private: 'Na urodzinach, osiemnastce i rocznicy ślubu bar dobieramy do planu przyjęcia. Jeśli chcesz konkretne smaki lub koktajl kojarzący się z solenizantem, zgłoś to przy ustalaniu menu. Przy wydarzeniu w domu wcześniej sprawdzimy przestrzeń i możliwość wniesienia wyposażenia.',
-    travel: 'Nasza baza jest w Warszawie, a do Radomia przyjeżdżamy na ustaloną obsługę z mobilnym barem. Przy dalszym dojeździe szczególnie przydaje się dokładny harmonogram udostępnienia sali. Koszt transportu potwierdzamy w wycenie dla miejsca imprezy.',
-    faq: ['Jak przygotować zapytanie o barmana na imprezę w Radomiu?', 'Wystarczą data, lokalizacja, liczba gości, rodzaj przyjęcia i planowane godziny baru. Dopisz preferencje dotyczące koktajli, jeśli je masz. Wesele możesz wstępnie skonfigurować w kalkulatorze, a inne wydarzenia wyceniamy indywidualnie.']
+    wedding: 'Drink bar na wesele w Radomiu może połączyć znane koktajle z nowymi smakami. Pokażemy dostępne karty i rozszerzenia menu. Powiedzcie nam też o swoich ulubionych drinkach — sprawdzimy, jak uwzględnić je na Waszym przyjęciu.',
+    business: 'Integracja, jubileusz przedsiębiorstwa lub spotkanie z partnerami? Menu oraz godziny pracy baru dobierzemy do charakteru wydarzenia. Możemy zaproponować koktajle z alkoholem i bez niego albo kartę całkowicie bezalkoholową.',
+    private: 'Na urodzinach i osiemnastce bar może nawiązywać do smaków solenizanta lub motywu imprezy. Przy rocznicy ślubu przygotujemy propozycję na rodzinne spotkanie. Napisz, ilu gości zapraszasz i jaki wieczór planujesz.',
+    travel: 'Z mobilnym barem przyjeżdżamy do Radomia i okolic z Warszawy. Dojazd uwzględniamy w wycenie dla miejsca przyjęcia. Przed imprezą uzgodnimy przygotowania, żeby bar był gotowy do obsługi gości.',
+    faqs: [
+      ['Czy obsługujecie też wesela w okolicach Radomia?', 'Tak, możesz zapytać o przyjęcie również w Jedlni-Letnisku, Skaryszewie, Wolanowie i pobliskich miejscowościach. Podaj termin, liczbę gości i miejsce wesela. Sprawdzimy dostępność i przedstawimy ofertę.'],
+      ['Jak zamówić bar na imprezę firmową w Radomiu?', 'Wyślij zapytanie z datą, miejscowością i orientacyjną liczbą uczestników. Dopisz preferowane godziny obsługi lub opowiedz nam o nich podczas rozmowy. Eventy firmowe wyceniamy indywidualnie.']
+    ]
   },
   {
     slug: 'plock', city: 'Płock', inCity: 'w Płocku', region: 'mazowieckie',
-    intro: 'Planujesz wesele, jubileusz albo firmowe spotkanie w Płocku? Pyk Łyk przyjedzie z mobilnym drink barem i przygotuje koktajle dla Twoich gości. Ustalimy menu, wygląd stanowiska i godziny obsługi, a ofertę dopasujemy do konkretnego miejsca wydarzenia.',
-    heading: 'Mobilny bar w Płocku i okolicy, z organizacją dojazdu',
+    intro: 'Planujesz wesele, jubileusz albo firmowe spotkanie w Płocku? Przyjedziemy z mobilnym drink barem i przygotujemy koktajle dla Twoich gości. Ty wybierasz styl baru oraz menu, a my zajmujemy się przygotowaniem i obsługą. W karcie znajdą się też drinki bez alkoholu.',
+    heading: 'Miejsce na rozmowę i dobrego drinka',
     paragraphs: [
-      'Przyjmujemy zapytania o imprezy w Płocku oraz w okolicach Słupna, Bielska i Łącka. Gdy sala znajduje się poza granicami miasta, podaj jej właściwy adres. Lokalizacja ma znaczenie dla transportu i planowanej godziny rozpoczęcia przygotowań.',
-      'Jeśli dopiero wybierasz obiekt, zapytaj gospodarza o miejsce na stanowisko barmańskie i możliwość dostarczenia wyposażenia. W zabytkowym wnętrzu, na piętrze lub na tarasie szczególnie warto wcześniej sprawdzić drogę wniesienia baru. Możesz przesłać nam zdjęcie przestrzeni, żeby łatwiej omówić ustawienie.'
+      'Obsługujemy Płock i pobliskie miejscowości, w tym okolice Słupna, Bielska i Łącka. Bar przywozimy na wesela, przyjęcia rodzinne oraz firmowe wydarzenia. Wybierz miejsce spotkania, a my pomożemy dopasować do niego ofertę.',
+      'Biały bar może uzupełnić elegancką salę, a drewniany pasować do naturalnych dekoracji. Ważne są też smaki: od klasycznych po bardziej owocowe. Goście mogą korzystać z karty lub poprosić barmana o podpowiedź.'
     ],
-    wedding: 'Drink bar na wesele w Płocku może pasować zarówno do jasnej, eleganckiej sali, jak i przyjęcia z naturalnymi dekoracjami. Do wyboru jest biały i drewniany wariant stanowiska. W karcie połączymy różne smaki, a opcje bez alkoholu pozwolą korzystać z baru także osobom, które nie piją.',
-    business: 'Na jubileusz firmy, wigilię lub integrację w Płocku przygotowujemy indywidualną ofertę. Podaj godziny i liczbę uczestników oraz informację, czy goście korzystają z baru podczas całego spotkania, czy po części oficjalnej. Jeżeli wydarzenie ma motyw przewodni, porozmawiajmy o dopasowaniu menu.',
-    private: 'Barman na urodziny lub rodzinną rocznicę pomoże zamienić zwykłą kartę napojów w koktajle dobierane do gustu gości. Przy prywatnym przyjęciu zaczynamy od miejsca i liczby osób. Ustalamy także propozycje bezalkoholowe, zwłaszcza gdy część uczestników planuje wrócić samochodem.',
-    travel: 'Do Płocka i pobliskich miejscowości dojeżdżamy z Warszawy. W ofercie uwzględniamy transport do rzeczywistego adresu uroczystości. Daj znać, o której obiekt może przyjąć ekipę i czy rozładunek jest możliwy blisko sali.',
-    faq: ['Czy potrzebujecie zdjęcia miejsca na bar w Płocku?', 'Nie zawsze, ale zdjęcie bywa pomocne przy tarasie, piętrze lub nietypowym ustawieniu sali. Najważniejsze są warunki wniesienia wyposażenia, przestrzeń dla stanowiska i dostęp gości. Szczegóły omówimy przed rezerwacją.']
+    wedding: 'Na wesele w Płocku pomożemy Wam wybrać menu i bar pasujący do stylu przyjęcia. Jeśli chcecie więcej propozycji z prosecco lub whisky, pokażemy odpowiednie pakiety. Barmani zadbają o przygotowanie koktajli i obsługę Waszych bliskich.',
+    business: 'Na jubileuszu, wigilii i integracji firmy bar może towarzyszyć rozmowom po części oficjalnej. Podaj liczbę uczestników i opowiedz o planie wydarzenia. Zaproponujemy menu, godziny pracy oraz warianty bezalkoholowe.',
+    private: 'Barman na urodzinach lub rodzinnej rocznicy pozwala gospodarzowi spędzić więcej czasu z gośćmi. Zajmiemy się drinkami, a kartę dobierzemy do okazji. Masz ulubiony koktajl? Daj znać, sprawdzimy możliwość przygotowania go na przyjęciu.',
+    travel: 'Do Płocka i okolic dojeżdżamy z Warszawy. Transport uwzględniamy w ofercie dla miejsca imprezy. Na początek wystarczy miejscowość — nazwę sali możesz podać, gdy ją wybierzesz.',
+    faqs: [
+      ['Jak wybrać menu na wesele w Płocku?', 'Zacznijcie od karty Standard i sprawdźcie, które smaki najbardziej Wam odpowiadają. Możecie dodać pakiety z kolejnymi propozycjami lub porozmawiać o ulubionym koktajlu. Chętnie pomożemy w wyborze.'],
+      ['Kiedy zapytać o dostępność baru w Płocku?', 'Możesz odezwać się, gdy znasz planowany termin i orientacyjną liczbę gości. Nie musisz czekać na zamknięcie wszystkich przygotowań. Dostępność konkretnej daty potwierdzimy po otrzymaniu zapytania.']
+    ]
   },
   {
     slug: 'lodz', city: 'Łódź', inCity: 'w Łodzi', region: 'łódzkie',
-    intro: 'Szukasz barmana na wesele w Łodzi albo drink baru na firmowy event? Przyjedziemy z Warszawy, przywieziemy mobilne stanowisko i zajmiemy się koktajlami. Kartę oraz zakres obsługi dopasujemy do miejsca, liczby uczestników i planu Twojej imprezy.',
-    heading: 'Drink bar w Łodzi: wesela, eventy i prywatne przyjęcia',
+    intro: 'Szukasz barmana na wesele w Łodzi albo drink baru na firmowy event? Przyjedziemy z mobilnym barem i zajmiemy się koktajlami dla Twoich gości. Wybierz jasne lub drewniane wykończenie i opowiedz nam o swoich ulubionych smakach. Pomożemy dobrać menu do tego wieczoru.',
+    heading: 'Drink bar na Waszą imprezę w Łodzi i okolicach',
     paragraphs: [
-      'Łódź uwzględniamy jako osobny kierunek dojazdu w województwie łódzkim. Możesz zapytać również o wydarzenie w Zgierzu, Pabianicach lub Aleksandrowie Łódzkim. Przy każdej lokalizacji potwierdzamy warunki transportu indywidualnie, na podstawie adresu obiektu.',
-      'W przestrzeni pofabrycznej, hotelu czy sali eventowej warto wcześniej ustalić drogę dostawy wyposażenia. Daj znać o schodach, windzie i godzinach rozładunku. Jeśli obiekt ma kilka pomieszczeń, wybierzmy miejsce baru według tego, gdzie uczestnicy będą spędzać mniej formalną część spotkania.'
+      'Obsługujemy wesela, wydarzenia firmowe i prywatne przyjęcia w Łodzi, a także w Zgierzu, Pabianicach i Aleksandrowie Łódzkim. Mobilny bar przywozimy do wybranego miejsca spotkania.',
+      'Elegancka sala, hotel czy przestrzeń w industrialnym stylu? Wygląd baru możecie dopasować do wnętrza, a menu do swoich gustów. Pokażemy dostępne karty i pomożemy wybrać propozycje z alkoholem oraz bez niego.'
     ],
-    wedding: 'Na wesele w Łodzi możecie wybrać drewniany drink bar albo jasne, białe stanowisko. Do industrialnego wnętrza i eleganckiej sali można podejść inaczej wizualnie, zachowując tę samą dbałość o koktajle. Uzgodnimy menu, przygotowania i godziny serwisu, żeby bar wpisał się w plan Waszego dnia.',
-    business: 'Impreza firmowa w Łodzi może wymagać krótkiego serwisu po konferencji lub baru podczas całej wieczornej integracji. Opisz plan wydarzenia, a dopasujemy ofertę. Obsługujemy także jubileusze i wigilie firmowe; kartę możemy uzupełnić koktajlami bezalkoholowymi albo oprzeć spotkanie na takiej formule.',
-    private: 'Jeśli organizujesz urodziny, osiemnastkę lub rocznicę w Łodzi, podaj miejsce i liczbę gości. Przy dalszym dojeździe zakres oraz godziny pracy ustalamy przed rezerwacją. Możemy porozmawiać o menu inspirowanym Twoimi ulubionymi smakami albo motywem całego wieczoru.',
-    travel: 'Do Łodzi dojeżdżamy z naszej warszawskiej siedziby. Odległość drogowa zależy od wybranej trasy i obiektu, dlatego warunki transportu potwierdzamy dla konkretnego adresu. Przy zapytaniu podaj godzinę rozpoczęcia wydarzenia i najwcześniejszą możliwość wejścia na salę.',
-    faq: ['Czy macie siedzibę w Łodzi?', 'Nasza siedziba jest w Warszawie. Do Łodzi przyjeżdżamy z mobilnym barem na uzgodnione wydarzenia. Dostępność ekipy, transport i godziny przygotowań potwierdzamy w ofercie dla konkretnego miejsca.']
+    wedding: 'Na weselu w Łodzi barmani zadbają o koktajle dla Waszych bliskich. Goście mogą wybrać drinka z karty lub poprosić o podpowiedź. Wy decydujecie o menu i stylu baru, a przygotowania oraz obsługę powierzacie nam.',
+    business: 'Bar po konferencji, podczas integracji czy na firmowej wigilii? Godziny pracy i kartę koktajli dopasujemy do planu wydarzenia. Możemy też przygotować spotkanie z menu całkowicie bezalkoholowym. Napisz, ilu uczestników zapraszasz i gdzie się spotykacie.',
+    private: 'Na urodzinach, osiemnastce lub rocznicy bar może mieć kartę dopasowaną do ulubionych smaków gospodarza. Jeśli impreza ma motyw przewodni, możemy nawiązać do niego koktajlami. Powiedz nam, jak wyobrażasz sobie wieczór.',
+    travel: 'Do Łodzi i okolic przyjeżdżamy z naszej siedziby w Warszawie. Transport uwzględniamy w ofercie dla wybranego miejsca imprezy. Jeśli sali jeszcze nie ma, podaj planowaną miejscowość — szczegóły dopracujemy później.',
+    faqs: [
+      ['Czy przyjedziecie także do Zgierza lub Pabianic?', 'Tak, dojeżdżamy również do tych miejscowości oraz Aleksandrowa Łódzkiego. W zapytaniu podaj datę, liczbę gości i planowane miejsce spotkania. Potwierdzimy dostępność oraz przygotujemy ofertę z dojazdem.'],
+      ['Czy bar sprawdzi się na spotkaniu po konferencji w Łodzi?', 'Tak. Możemy dopasować godziny obsługi do zakończenia konferencji lub kolacji. Napisz, ile osób bierze udział i jak planujesz wieczorną część. Zaproponujemy kartę drinków oraz obsługę wydarzenia.']
+    ]
   }
 ];

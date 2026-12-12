@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { locations } from './locations.mjs';
+import { locations, testimonial } from './locations.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => readFileSync(resolve(root, p), 'utf8');
@@ -12,7 +12,7 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&
 const json = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const pathFor = l => `/drink-bar-${l.slug}/`;
 const urlFor = l => `https://pyklyk.pl${pathFor(l)}`;
-const css = '<link rel="stylesheet" href="/shared/locations.css?v=20261212">';
+const css = '<link rel="stylesheet" href="/shared/locations.css?v=20261212-copy2">';
 const start = '<!-- location-footer:start -->';
 const end = '<!-- location-footer:end -->';
 function footerLinks(wrapper, current = '') {
@@ -52,14 +52,15 @@ for (const l of locations) {
   const localForm = form
     .replaceAll('https://pyklyk.pl/barman-na-wesele/', url)
     .replace('min="2026-12-07"', 'min="2026-12-12"')
-    .replace('placeholder="Miejscowość lub nazwa sali"', `placeholder="${esc(l.city)} lub dokładna miejscowość przyjęcia"`)
+    .replace('Liczba gości *', 'Orientacyjna liczba gości *')
+    .replace('Lokalizacja *', 'Miejscowość lub okolica *')
+    .replace('placeholder="Miejscowość lub nazwa sali"', `placeholder="np. ${esc(l.city)} lub miejscowość w okolicy"`)
     .replace('<option value="Poprawiny">Poprawiny</option>', '<option value="Poprawiny">Poprawiny</option><option value="Impreza firmowa">Impreza firmowa</option><option value="Urodziny lub osiemnastka">Urodziny lub osiemnastka</option><option value="Jubileusz">Jubileusz</option><option value="Inna impreza">Inna impreza</option>')
     .replace('Zapytaj o termin wesela', 'Zapytaj o ofertę i termin');
   const questions = [
-    l.faq,
-    [`Jak sprawdzić cenę drink baru na wesele ${l.inCity}?`, 'Skorzystaj z kalkulatora weselnego: podaj termin, liczbę gości i lokalizację oraz wybierz bar i menu. Warunki dla niestandardowego przyjęcia omówimy indywidualnie. Imprezy firmowe, urodziny i inne wydarzenia wyceniamy na podstawie zapytania.'],
-    ['Co zapewniacie w ramach obsługi barmańskiej?', 'Przywozimy uzgodniony mobilny bar, sprzęt, szkło, lód i zaopatrzenie do wybranej karty. Zapewniamy przygotowanie stanowiska oraz obsługę gości. Dokładny zakres dostaw i godziny pracy potwierdzamy w ofercie.'],
-    ['Ile miejsca trzeba przygotować na stanowisko?', 'Na bar i pracę obsługi warto przeznaczyć około 2 × 3 m. Potrzebujemy wygodnego dostępu dla gości i możliwości wniesienia wyposażenia. W plenerze konieczne jest zadaszenie; szczegóły ustawienia omówimy z Tobą lub obsługą obiektu.']
+    ...l.faqs,
+    [`Jak sprawdzić cenę drink baru na wesele ${l.inCity}?`, 'W kalkulatorze wybierz termin, liczbę gości, miejsce wesela oraz bar i menu. Zobaczysz wycenę dla swojej konfiguracji. Imprezy firmowe, urodziny i pozostałe wydarzenia wyceniamy indywidualnie — napisz do nas przez formularz poniżej.'],
+    ['Co jest potrzebne, żeby zapytać o ofertę?', 'Na początek wystarczą termin, miejscowość i orientacyjna liczba gości. Nie musisz mieć jeszcze wybranej sali ani gotowej karty drinków. Dostępność terminu potwierdzimy po otrzymaniu zapytania.']
   ];
   const schema = {
     '@context':'https://schema.org', '@graph': [
@@ -85,25 +86,27 @@ ${header}
     <p class="of-script">Spotkajmy się przy barze.</p>
     <h1>Drink bar ${esc(l.inCity)} na wesele i imprezę</h1>
     <p class="of-intro">${esc(l.intro)}</p>
-    <div class="of-actions"><a class="of-btn" href="/kalkulator/">Sprawdź cenę na wesele</a><a class="of-btn of-btn-outline" href="#kontakt">Zapytaj o inną imprezę</a></div>
+    <div class="of-actions"><a class="of-btn" href="/kalkulator/">Sprawdź cenę drink baru</a><a class="of-btn of-btn-outline" href="#kontakt">Zapytaj o ofertę na swoją imprezę</a></div>
+    <p class="of-small loc-calculator-note">Kalkulator wycenia wesela. Na pozostałe imprezy przygotujemy indywidualną ofertę.</p>
     <p class="of-hero-note">${esc(l.city)} i okolice · Dojeżdżamy z Warszawy</p>
   </div>${photo('para-mloda-przy-drewnianym-drink-barze','Para młoda przy drewnianym drink barze Pyk Łyk',{hero:true,responsive:true})}</section>
   <div class="of-proof"><span><strong>12 lat</strong> doświadczenia za barem</span><span><strong>1000+</strong> zrealizowanych imprez</span><span><strong>150+</strong> opinii na Facebooku i Wesele z Klasą</span></div>
+  <figure class="loc-review"><figcaption>Tak oceniają nas klienci</figcaption><blockquote cite="${esc(testimonial.url)}"><p>„${esc(testimonial.text)}”</p></blockquote><p class="loc-review-source">${esc(testimonial.author)} · opinia o Pyk Łyk · ${esc(testimonial.date)}<br><a href="${esc(testimonial.url)}" target="_blank" rel="noopener">Źródło: ${esc(testimonial.source)}</a></p></figure>
 </div>
 ${section(l.heading,`<div class="of-prose">${l.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`)}
-${section(`Barman na wesele, imprezę firmową i urodziny ${l.inCity}`,`<div class="of-cards">
+${section('Na jaką okazję szukasz barmana?',`<div class="of-cards">
   <article class="of-card"><h3>Barman na wesele</h3><p>${esc(l.wedding)}</p><a href="/barman-na-wesele/">Poznaj ofertę weselną</a></article>
-  <article class="of-card"><h3>Imprezy firmowe i integracje</h3><p>${esc(l.business)}</p><a href="/barman-na-impreze-firmowa/">Zobacz obsługę eventów firmowych</a></article>
-  <article class="of-card"><h3>Urodziny, osiemnastki i jubileusze</h3><p>${esc(l.private)}</p><a href="/barman-na-impreze-okolicznosciowa/">Sprawdź ofertę na prywatne przyjęcie</a></article>
+  <article class="of-card"><h3>Barman na imprezę firmową</h3><p>${esc(l.business)}</p><a href="/barman-na-impreze-firmowa/">Zobacz obsługę eventów firmowych</a></article>
+  <article class="of-card"><h3>Barman na urodziny i osiemnastkę</h3><p>${esc(l.private)}</p><a href="/barman-na-impreze-okolicznosciowa/">Sprawdź ofertę na prywatne przyjęcie</a></article>
 </div>`,true)}
-${section('Mobilny bar z wyposażeniem i obsługą',`<div class="of-two"><div class="of-prose"><p>Wynajem drink baru w Pyk Łyk obejmuje uzgodnioną obsługę barmańską. Przygotowujemy stanowisko i serwujemy koktajle, pomagając gościom wybrać smaki. Zakres dostaw oraz godziny pracy zapisujemy w ofercie, żeby przed imprezą wszystko było jasne.</p><p>Za nami 12 lat i ponad 1000 wydarzeń. Zdjęcia naszej pracy znajdziesz poniżej, a <a href="/#opinie">opinie klientów na stronie głównej</a>. Możesz też zajrzeć do <a href="/assets/pdf/oferta-weselna-pyk-lyk.pdf">oferty weselnej w PDF</a>.</p></div>
-<aside class="of-panel"><h3>Co przygotowujemy?</h3><ul class="of-check"><li>Biały lub drewniany bar.</li><li>Zespół barmanów i przygotowanie stanowiska.</li><li>Szkło, sprzęt barmański i lód.</li><li>Zaopatrzenie zgodne z wybranym menu i zakresem oferty.</li><li>Dekoracje koktajli i uzgodnioną kartę drinków.</li></ul></aside></div>`)}
-${section('Biały czy drewniany drink bar?',`<div class="of-two of-bars"><article>${photo('bialy-pikowany-bar-na-wesele','Biały pikowany drink bar Pyk Łyk',{responsive:true})}<h3>Jasny i elegancki</h3><p>Biały bar z pikowanym wykończeniem pasuje do jasnych sal i eleganckich przyjęć. Jego dostępność ustalamy przy rezerwacji.</p></article><article>${photo('drewniany-mobilny-drink-bar','Drewniany mobilny bar Pyk Łyk',{responsive:true})}<h3>Naturalne drewno</h3><p>Drewniany wariant możesz połączyć z dekoracjami w stylu rustykalnym, boho lub industrialnym. Wybierz ten, który pasuje do miejsca imprezy.</p></article></div>`,true)}
-${section('Karta drinków, koktajle bezalkoholowe i ulubione smaki',`<div class="of-prose"><p>Zacznij od karty Standard lub sprawdź dostępne rozszerzenia: Dolce Vita, Gentlemen’s Club, Meister’s Selection i Fruit Star Selection. Osobną propozycją jest All The Best, które nie łączy się z pakietami dodatkowymi. Aktualne warianty sprawdzisz w menu i kalkulatorze weselnym.</p><p>W karcie są też drinki bezalkoholowe. Jeżeli zależy Ci na konkretnym koktajlu lub menu na <a href="/barman-na-impreze-tematyczna/">imprezę tematyczną</a>, powiedz nam o tym przed rezerwacją. Sprawdzimy możliwości dopasowania propozycji.</p></div><div class="of-actions"><a class="of-btn of-btn-outline" href="/#menu">Zobacz karty drinków</a></div>`)}
-${section('Tak wygląda bar Pyk Łyk na przyjęciach',`<p>Zdjęcia z naszych realizacji pokazują bar, obsługę i koktajle. Więcej znajdziesz w <a href="/#galeria">galerii Pyk Łyk</a>.</p><div class="loc-gallery">${images.map(p=>`<figure class="loc-photo">${photo(p.file,p.alt,{responsive:!!p.responsive})}<figcaption>${esc(p.caption)}</figcaption></figure>`).join('')}</div>`,true)}
-${section(`Dojazd i rezerwacja baru ${l.inCity}`,`<div class="of-prose"><p>${esc(l.travel)}</p><p>W przypadku wesela sprawdź konfigurację w kalkulatorze i prześlij zapytanie o dostępność. Przy evencie firmowym lub prywatnym podaj datę, liczbę gości i planowane godziny serwisu. Po ustaleniu szczegółów potwierdzimy ofertę oraz warunki rezerwacji.</p></div><div class="of-actions"><a class="of-btn" href="/kalkulator/">Przejdź do kalkulatora weselnego</a><a class="of-btn of-btn-outline" href="#kontakt">Zapytaj o termin</a></div>`)}
+${section('Mobilny bar z obsługą barmańską',`<div class="of-two"><div class="of-prose"><p>Przywozimy mobilny bar, przygotowujemy go do pracy i zajmujemy się obsługą. Barmani doradzają gościom i podają koktajle z wybranej karty. Dokładne menu, zaopatrzenie i godziny zapisujemy w ofercie.</p><p>Na bar warto przeznaczyć około 2 × 3 m. W plenerze potrzebujemy zadaszenia. Pozostałe szczegóły omówimy przed imprezą.</p><a href="/assets/pdf/oferta-weselna-pyk-lyk.pdf">Zobacz pełną ofertę weselną w PDF</a></div>
+<aside class="of-panel"><h3>Co przywozimy?</h3><ul class="of-check"><li>Biały lub drewniany bar.</li><li>Szkło, sprzęt barmański i lód.</li><li>Składniki i dekoracje do wybranego menu, zgodnie z ofertą.</li><li>Kartę drinków dla gości.</li></ul></aside></div>`)}
+${section('Biały czy drewniany drink bar?',`<div class="of-two of-bars"><article>${photo('bialy-pikowany-bar-na-wesele','Biały pikowany drink bar Pyk Łyk',{responsive:true})}<h3>Jasny i elegancki</h3><p>Biały bar z pikowanym wykończeniem do jasnych sal i eleganckich przyjęć.</p></article><article>${photo('drewniany-mobilny-drink-bar','Drewniany mobilny bar Pyk Łyk',{responsive:true})}<h3>Naturalne drewno</h3><p>Drewniany bar do naturalnych dekoracji, przyjęć boho i rustykalnych wnętrz.</p></article></div>`,true)}
+${section('Co podać gościom? Zobacz kartę drinków',`<div class="of-prose"><p>Karta Standard obejmuje 21 pozycji: 12 drinków alkoholowych, 6 bezalkoholowych i 3 shoty. Możesz rozszerzyć menu o pakiety z dodatkowymi propozycjami, np. z prosecco lub whisky. Osobną kartą jest All The Best, która nie łączy się z pakietami dodatkowymi.</p><p>Masz ulubiony koktajl lub pomysł na <a href="/barman-na-impreze-tematyczna/">imprezę tematyczną</a>? Porozmawiajmy o dopasowaniu menu.</p></div><div class="of-actions"><a class="of-btn of-btn-outline" href="/#menu">Zobacz drinki i pakiety</a></div>`)}
+${section('Tak wygląda bar Pyk Łyk na przyjęciach',`<p>Zdjęcia z naszych realizacji. Więcej znajdziesz w <a href="/#galeria">galerii Pyk Łyk</a>.</p><div class="loc-gallery">${images.map(p=>`<figure class="loc-photo">${photo(p.file,p.alt,{responsive:!!p.responsive})}<figcaption>${esc(p.caption)}</figcaption></figure>`).join('')}</div>`,true)}
+${section(`Jak zamówić bar ${l.inCity}?`,`<div class="of-prose"><p>${esc(l.travel)}</p></div><div class="of-actions"><a class="of-btn" href="/kalkulator/">Sprawdź cenę na wesele</a><a class="of-btn of-btn-outline" href="#kontakt">Zapytaj o ofertę i termin</a></div>`)}
 ${section(`Pytania o drink bar ${l.inCity}`,`<div class="of-faq">${questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`,true)}
-<section class="of-contact" id="kontakt"><div class="of-wrap of-two"><div><p class="of-script">Ustalmy szczegóły Twojej imprezy.</p><h2>Zapytaj o barmana ${esc(l.inCity)}</h2><p>Podaj datę, liczbę gości i dokładną lokalizację. Dopisz w polu lokalizacji nazwę sali, jeśli jest już wybrana. Odezwiemy się w sprawie oferty i dostępności terminu.</p><div class="of-contact-links"><a href="tel:+48513595540">513 595 540</a><a href="mailto:kontakt@pyklyk.pl">kontakt@pyklyk.pl</a></div><p>Planujecie wesele? <a href="/kalkulator/">Sprawdźcie cenę w kalkulatorze</a>.</p></div>${localForm}</div></section>
+<section class="of-contact" id="kontakt"><div class="of-wrap of-two"><div><p class="of-script">Opowiedz nam o swojej imprezie.</p><h2>Zapytaj o barmana ${esc(l.inCity)}</h2><p>Podaj termin, miejscowość i orientacyjną liczbę gości. Nie masz jeszcze wybranej sali? To nie przeszkadza — szczegóły ustalimy później.</p><p>Odezwiemy się z informacją o dostępności i propozycją obsługi.</p><div class="of-contact-links"><a href="tel:+48513595540">513 595 540</a><a href="mailto:kontakt@pyklyk.pl">kontakt@pyklyk.pl</a></div></div>${localForm}</div></section>
 </main>
 ${footer}
 <script src="/shared/oferta.js?v=20261207" defer></script>
