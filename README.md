@@ -54,3 +54,10 @@ potwierdzeniu. Obecne zdjęcia są ogólnymi przykładami pracy Pyk Łyk.
 Siedziba we wszystkich danych firmy pozostaje w Warszawie; miasto docelowe
 jest obszarem obsługi. Formularze przesyłają adres podstrony w polu
 `strona_zapytania` i korzystają z istniejącego mechanizmu wysyłki.
+
+Podstrony miast mają dodatkowo ten sam moduł rozmowy co strona główna:
+`#pyk-conversation`, `shared/content.js` i `shared/conversation.js`.
+Opis, pytania, wygląd i wysyłka pozostają wspólne, bez wariantów dla miast.
+Oba skrypty są ładowane z `defer`, w kolejności konfiguracja → rozmowa.
+Klasyczny formularz w `#kontakt` pozostaje bez zmian. Zgłoszenie z kafelków
+zawiera istniejące pole `pageUrl`, wskazujące stronę, z której pochodzi kontakt.

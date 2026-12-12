@@ -93,6 +93,7 @@ ${header}
   <div class="of-proof"><span><strong>12 lat</strong> doświadczenia za barem</span><span><strong>1000+</strong> zrealizowanych imprez</span><span><strong>150+</strong> opinii na Facebooku i Wesele z Klasą</span></div>
   <figure class="loc-review"><figcaption>Tak oceniają nas klienci</figcaption><blockquote cite="${esc(testimonial.url)}"><p>„${esc(testimonial.text)}”</p></blockquote><p class="loc-review-source">${esc(testimonial.author)} · opinia o Pyk Łyk · ${esc(testimonial.date)}<br><a href="${esc(testimonial.url)}" target="_blank" rel="noopener">Źródło: ${esc(testimonial.source)}</a></p></figure>
 </div>
+<section id="pyk-conversation" aria-label="Zaplanujmy bar na Twoją imprezę"></section>
 ${section(l.heading,`<div class="of-prose">${l.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`)}
 ${section('Na jaką okazję szukasz barmana?',`<div class="of-cards">
   <article class="of-card"><h3>Barman na wesele</h3><p>${esc(l.wedding)}</p><a href="/barman-na-wesele/">Poznaj ofertę weselną</a></article>
@@ -110,6 +111,8 @@ ${section(`Pytania o drink bar ${l.inCity}`,`<div class="of-faq">${questions.map
 </main>
 ${footer}
 <script src="/shared/oferta.js?v=20261207" defer></script>
+<script src="/shared/content.js?v=20261212-page-topics" defer></script>
+<script src="/shared/conversation.js?v=20261206-mobile-animation" defer></script>
 `;
   const head = `<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
