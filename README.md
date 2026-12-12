@@ -36,3 +36,21 @@ Formularz kontaktowy na końcu strony przywrócono z wersji sprzed zmiany nr 5. 
 Po zmianie FAQ lub zdjęć galerii w `shared/content.js` uruchom `node scripts/build-seo.mjs` i dodaj wynikowy `index.html` do tego samego commita. Skrypt korzysta z rendererów strony i zapisuje pełne FAQ, zgodne dane strukturalne oraz wszystkie zdjęcia w HTML. Przycisk galerii zmienia jedynie widoczność istniejących zdjęć.
 
 Daty `lastmod` w `sitemap.xml` aktualizuj zgodnie z rzeczywistą datą istotnej zmiany danej strony.
+
+## Podstrony lokalne i sekcja „Gdzie działamy”
+
+Treści 13 podstron `drink-bar-{miasto}/` znajdują się w `scripts/locations.mjs`.
+Po zmianach uruchom `node scripts/build-locations.mjs` i dodaj wynikowe pliki HTML
+do commita. Skrypt tworzy pełny HTML, metadane, dane Service/BreadcrumbList/FAQPage,
+mapę witryny i statyczne linki w stopkach strony głównej oraz podstron ofertowych.
+Korzysta z nagłówka, stopki i formularza istniejącej oferty weselnej; jeśli ich
+struktura się zmieni, przed generowaniem sprawdź wynik. Style są w
+`shared/locations.css`.
+
+Każdemu miastu można dodać tablicę `photos` z obiektami `file` (nazwa WebP bez
+rozszerzenia z `assets/img/`), `alt` i `caption`. Dla zdjęć z wersjami 480/800/1200
+ustaw `responsive: true`. Przypisuj lokalizację realizacji dopiero po jej
+potwierdzeniu. Obecne zdjęcia są ogólnymi przykładami pracy Pyk Łyk.
+Siedziba we wszystkich danych firmy pozostaje w Warszawie; miasto docelowe
+jest obszarem obsługi. Formularze przesyłają adres podstrony w polu
+`strona_zapytania` i korzystają z istniejącego mechanizmu wysyłki.
