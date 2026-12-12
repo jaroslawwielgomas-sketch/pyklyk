@@ -202,8 +202,8 @@ export const locations = [
     private: 'Barman na urodzinach lub rodzinnej rocznicy pozwala gospodarzowi spędzić więcej czasu z gośćmi. Zajmiemy się drinkami, a kartę dobierzemy do okazji. Masz ulubiony koktajl? Daj znać, sprawdzimy możliwość przygotowania go na przyjęciu.',
     travel: 'Do Płocka i okolic dojeżdżamy z Warszawy. Transport uwzględniamy w ofercie dla miejsca imprezy. Na początek wystarczy miejscowość — nazwę sali możesz podać, gdy ją wybierzesz.',
     faqs: [
-      ['Jak wybrać menu na wesele w Płocku?', 'Zacznijcie od karty Standard i sprawdźcie, które smaki najbardziej Wam odpowiadają. Możecie dodać pakiety z kolejnymi propozycjami lub porozmawiać o ulubionym koktajlu. Chętnie pomożemy w wyborze.'],
-      ['Kiedy zapytać o dostępność baru w Płocku?', 'Możesz odezwać się, gdy znasz planowany termin i orientacyjną liczbę gości. Nie musisz czekać na zamknięcie wszystkich przygotowań. Dostępność konkretnej daty potwierdzimy po otrzymaniu zapytania.']
+      ['Czy dojeżdżacie z drink barem do Słupna, Bielska i Łącka?', 'Tak, obsługujemy przyjęcia w tych miejscowościach oraz w okolicach Płocka. Podajcie adres sali, termin i orientacyjną liczbę gości. Na tej podstawie przygotujemy ofertę z kosztem transportu, który poznacie przed rezerwacją.'],
+      ['Co ustalić z salą pod Płockiem przed zamówieniem mobilnego baru?', 'Warto zapytać o miejsce na stanowisko barmańskie i możliwość wniesienia wyposażenia przed przyjazdem gości. Prześlijcie nam nazwę lub adres sali, na przykład w Słupnie, Bielsku albo Łącku. Uzgodnimy ustawienie baru i godzinę przygotowania, a menu oraz pozostałe szczegóły możecie omówić z nami telefonicznie lub mailowo.']
     ]
   },
   {
