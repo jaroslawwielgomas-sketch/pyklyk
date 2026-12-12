@@ -1,14 +1,14 @@
-// Verified review summaries; these are not quotations or invented testimonials.
+// Verbatim excerpts from verified original reviews; no invented testimonials.
 // City labels reproduce the locations shown beside the original reviews,
 // not the city targeted by the landing page. Checked 2026-12-12.
 const reviewSource = 'https://www.weselezklasa.pl/ogloszenia-weselne/barman-na-wesele,25243/';
 const reviews = {
-  milena: {author:'Milena', city:'Sękocin Stary', date:'25.10.2026', text:'Milena doceniła smak koktajli i to, że barmani uwzględniali upodobania gości.', url:'https://www.weselezklasa.pl/pary-mlode/id/799355/'},
-  karolina: {author:'Karolina', city:'Warszawa', date:'19.10.2026', text:'Karolina poleca drinki oraz miłą obsługę, z którą przy barze było wesoło.', url:'https://www.weselezklasa.pl/pary-mlode/id/731831/'},
-  julia: {author:'Julia', city:'Warszawa', date:'08.09.2026', text:'Julia podkreśla zadowolenie gości, dobry wybór drinków i realizację zgodną z ustaleniami.', url:'https://www.weselezklasa.pl/pary-mlode/id/606217/'},
-  anna: {author:'Anna', city:'Otwock', date:'01.09.2026', text:'Anna chwali różnorodne koktajle, ich wygląd i pozytywną energię barmanów.', url:reviewSource},
-  wojciech: {author:'Wojciech', city:'Warszawa', date:'01.09.2026', text:'Wojciech wyróżnia organizację i podejście obsługi; goście chętnie spędzali czas przy barze.', url:reviewSource},
-  lukasz: {author:'Łukasz', city:'Gostynin', date:'01.09.2026', text:'Łukasz docenił kontakt, smak drinków i bar, który był również ozdobą przyjęcia.', url:reviewSource}
+  milena: {author:'Milena', city:'Sękocin Stary', date:'25.10.2026', text:'Dziękujemy za profesjonalną obsługę 🩷', url:'https://www.weselezklasa.pl/pary-mlode/id/799355/'},
+  karolina: {author:'Karolina', city:'Warszawa', date:'19.10.2026', text:'bardzo miła, zabawna obsługa.', url:'https://www.weselezklasa.pl/pary-mlode/id/731831/'},
+  julia: {author:'Julia', city:'Warszawa', date:'08.09.2026', text:'Zdecydowanie polecam!', url:'https://www.weselezklasa.pl/pary-mlode/id/606217/'},
+  anna: {author:'Anna', city:'Otwock', date:'01.09.2026', text:'Obiektywnie najlepsza atrakcja na weselu!', url:reviewSource},
+  wojciech: {author:'Wojciech', city:'Warszawa', date:'01.09.2026', text:'Organizacja na najwyższym poziomie!', url:reviewSource},
+  lukasz: {author:'Łukasz', city:'Gostynin', date:'01.09.2026', text:'Goście byli zachwyceni', url:reviewSource}
 };
 
 export const regionalDetails = {

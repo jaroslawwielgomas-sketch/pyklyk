@@ -64,7 +64,7 @@ zawiera istniejące pole `pageUrl`, wskazujące stronę, z której pochodzi kont
 
 `scripts/location-details.mjs` zawiera miejscowości do `areaServed`, kontekstowe
 linki do innych miast, wybór prawdziwych opinii i pulę 15 zdjęć do galerii.
-Podsumowania opinii są oznaczone jako podsumowania i odsyłają do pełnych wpisów;
+Dosłowne fragmenty opinii są oznaczone jako cytaty i odsyłają do pełnych wpisów;
 ich autorzy, miejscowości oraz daty pochodzą ze źródeł, bez przypisywania
 recenzji do miasta podstrony. Alt opisuje widoczne zdjęcie, a nie niepotwierdzoną
 lokalizację realizacji. Sekcja „Gdzie działamy” jest natywną, zwijaną listą
