@@ -254,28 +254,55 @@
   }
 
   /* ---------------------------------------------------------------------------
-     LICZNIKI - stałe wartości, wyłącznie wizualna animacja wejścia
+     LICZNIKI - odliczanie wizualne, docelowa wartość zawsze w treści
      --------------------------------------------------------------------------- */
   PL.initCounters = function () {
     var els = document.querySelectorAll("[data-counter]");
-    if (!els.length) return;
-    // Never replace the factual text with animation frames (including zero).
-    // The final values remain readable without JavaScript and during rendering.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    if (!els.length ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
         !("IntersectionObserver" in window)) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         io.unobserve(en.target);
-        if (typeof en.target.animate === "function") {
-          en.target.animate([
-            { opacity: 0.6 },
-            { opacity: 1 }
-          ], { duration: 700, easing: "ease-out" });
-        }
+        animate(en.target);
       });
     }, { threshold: 0.4 });
     els.forEach(function (el) { io.observe(el); });
+
+    function animate(el) {
+      var target = Number(el.getAttribute("data-counter"));
+      if (!Number.isFinite(target) || target <= 0) return;
+      var finalText = el.textContent;
+      var previousPosition = el.style.position;
+      // Keep the factual value in the document and accessibility tree.
+      var stable = document.createElement("span");
+      stable.textContent = finalText;
+      stable.style.opacity = "0";
+      // Only this temporary visual layer counts up. Exclude its intermediate
+      // values from Google snippets and from screen-reader announcements.
+      var visual = document.createElement("span");
+      visual.setAttribute("aria-hidden", "true");
+      visual.setAttribute("data-nosnippet", "");
+      visual.style.cssText = "position:absolute;inset:0;pointer-events:none;";
+      visual.textContent = "0";
+      el.style.position = "relative";
+      el.replaceChildren(stable, visual);
+      var dur = 1600, start = null;
+      function finish() {
+        el.replaceChildren(document.createTextNode(finalText));
+        el.style.position = previousPosition;
+      }
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        visual.textContent = Math.round(target * eased).toLocaleString("pl-PL");
+        if (p < 1) requestAnimationFrame(step);
+        else finish();
+      }
+      requestAnimationFrame(step);
+    }
   };
 
   /* ---------------------------------------------------------------------------
