@@ -48,6 +48,15 @@
     var busy = false;
     var sent = false;
     var lastPayload = "";
+    var dateField = form.querySelector('input[type="date"]');
+    function updateDateMinimum() {
+      var now = new Date();
+      if (dateField) dateField.min = now.getFullYear() + "-" +
+        String(now.getMonth() + 1).padStart(2, "0") + "-" +
+        String(now.getDate()).padStart(2, "0");
+    }
+    updateDateMinimum();
+    if (dateField) dateField.addEventListener("focus", updateDateMinimum);
     function show(message, state) {
       status.textContent = message;
       status.setAttribute("data-state", state);
@@ -56,6 +65,7 @@
       if (!busy && sent) { sent = false; show("", ""); }
     });
     form.addEventListener("submit", async function (event) {
+      updateDateMinimum();
       /* Native POST remains available when this browser lacks fetch. */
       if (!window.fetch || !window.FormData || !window.AbortController) return;
       event.preventDefault();

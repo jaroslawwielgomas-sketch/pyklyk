@@ -388,7 +388,23 @@ window.PYKLYK = {
       "toast-kolorowymi-koktajlami-przy-barze": "Toast kolorowymi koktajlami z dekoracjami ze świeżych owoców",
       "barman-shakery-koktajle": "Barman Pyk Łyk z shakerami za barem pełnym kolorowych koktajli",
       "koktajle-mojito-i-sour": "Mojito z miętą i limonką oraz koktajle z pianką i karambolą",
-      "warstwowy-koktajl-z-dekoracja-owocowa": "Warstwowy koktajl z dekoracją z arbuza, pitai i cytrusów"
+      "warstwowy-koktajl-z-dekoracja-owocowa": "Warstwowy koktajl z dekoracją z arbuza, pitai i cytrusów",
+      "kolorowe-koktajle-z-owocowymi-dekoracjami": "Dwa kolorowe koktajle z dekoracjami z owoców na białym barze",
+      "barmanka-prezentujaca-owocowe-koktajle": "Uśmiechnięta barmanka prezentuje koktajl z dekoracją z owoców",
+      "niebieski-koktajl-z-dekoracja-owocowa": "Niebieski koktajl z dekoracją z cytrusów i owoców przy sali weselnej",
+      "barman-z-dwoma-kolorowymi-koktajlami": "Barman trzyma dwa warstwowe koktajle ozdobione owocami",
+      "owocowe-drinki-z-pitaja-i-cytrusami": "Dwa pomarańczowe koktajle z dekoracjami z pitai i cytrusów",
+      "barmanka-z-duzym-kolorowym-drinkiem": "Barmanka w okularach przeciwsłonecznych przy dużym warstwowym koktajlu",
+      "kolorowe-koktajle-na-blacie-baru": "Rząd koktajli w kielichach ozdobionych kwiatami i owocami",
+      "koktajle-na-przyjeciu-w-plenerze": "Kolorowe koktajle na barze podczas przyjęcia pod namiotem",
+      "koktajle-z-pianka-i-dekoracjami": "Dwa koktajle z pianką i dekoracjami z owoców",
+      "kolorowe-shoty-przy-barze": "Kolorowe drinki w kieliszkach koktajlowych ustawione na barze",
+      "mojito-z-mieta-limonka-i-lodem": "Mojito z miętą, limonką i kruszonym lodem w wysokich szklankach",
+      "koktajl-z-whisky-i-suszonym-cytrusem": "Koktajl z whisky, kruszonym lodem i suszonym cytrusem",
+      "barman-przygotowujacy-plonace-koktajle": "Barman przygotowuje koktajle przy efektownym płomieniu nad barem",
+      "kolorowy-koktajl-przy-mobilnym-barze": "Turkusowy koktajl z ozdobą z owoców na drewnianym blacie",
+      "para-mloda-z-barmanem-na-weselu": "Para młoda z koktajlami pozuje z barmanem na tle kwiatowej dekoracji",
+      "koktajle-na-tle-dekoracji-weselnej": "Dwa koktajle z cytrusami na tle podświetlonej dekoracji weselnej"
     }
   }
 };

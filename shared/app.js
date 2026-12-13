@@ -154,9 +154,13 @@
     if (!form) return;
     var status = form.querySelector("[data-form-status]");
     var cfg = C.config;
+    var busy = false;
+    var lastPayload = "";
+    var submit = form.querySelector('button[type="submit"]');
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (busy) return;
       status.className = "pl-form__status";
       status.textContent = "";
 
@@ -170,6 +174,11 @@
       if (form.botcheck && form.botcheck.checked) return; // bot
 
       var d = collect(form);
+      var snapshot = JSON.stringify(d);
+      if (snapshot === lastPayload) {
+        setStatus("To zapytanie zostało już wysłane. Aby wysłać kolejne, zmień dane formularza.", "success");
+        return;
+      }
       var mode = (cfg.form && cfg.form.mode) || "mailto";
 
       if (mode === "web3forms" && cfg.form.accessKey) {
@@ -218,33 +227,47 @@
     }
 
     function sendWeb3Forms(d) {
-      setStatus("Wysyłam…", "info");
       var payload = Object.assign({
         access_key: cfg.form.accessKey,
         subject: cfg.formSubject,
         from_name: "Formularz PYK ŁYK - " + d.imie
       }, d);
-      fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload)
-      }).then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (j.success) { form.reset(); setStatus("Dziękujemy! Zapytanie zostało wysłane - odezwiemy się wkrótce.", "success"); }
-          else setStatus("Nie udało się wysłać. Zadzwoń: " + cfg.phone, "error");
-        })
-        .catch(function () { setStatus("Błąd połączenia. Zadzwoń: " + cfg.phone, "error"); });
+      return sendRequest("https://api.web3forms.com/submit", JSON.stringify(payload), {
+        "Content-Type": "application/json", Accept: "application/json"
+      }, d, true);
     }
 
     function sendFormspree(d) {
-      setStatus("Wysyłam…", "info");
       var fd = new FormData();
       Object.keys(d).forEach(function (k) { fd.append(k, d[k]); });
       fd.append("_subject", cfg.formSubject);
-      fetch(cfg.form.accessKey, { method: "POST", headers: { Accept: "application/json" }, body: fd })
-        .then(function (r) { return r.json(); })
-        .then(function () { form.reset(); setStatus("Dziękujemy! Zapytanie zostało wysłane.", "success"); })
-        .catch(function () { setStatus("Błąd połączenia. Zadzwoń: " + cfg.phone, "error"); });
+      return sendRequest(cfg.form.accessKey, fd, { Accept: "application/json" }, d, false);
+    }
+
+    async function sendRequest(url, body, headers, data, web3forms) {
+      busy = true;
+      submit.disabled = true;
+      form.setAttribute("aria-busy", "true");
+      setStatus("Wysyłam…", "info");
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, 25000);
+      try {
+        var response = await fetch(url, { method: "POST", headers: headers, body: body, signal: controller.signal });
+        var result = await response.json();
+        if (!response.ok || (web3forms && result.success !== true)) throw new Error("Unconfirmed submission");
+        lastPayload = JSON.stringify(data);
+        form.reset();
+        setStatus("Dziękujemy! Zapytanie zostało wysłane - odezwiemy się wkrótce.", "success");
+      } catch (error) {
+        setStatus(error.name === "AbortError"
+          ? "Nie otrzymaliśmy potwierdzenia wysyłki. Dane pozostały w formularzu. Zadzwoń: " + cfg.phone + ", aby sprawdzić, czy wiadomość dotarła."
+          : "Nie udało się potwierdzić wysyłki. Dane pozostały w formularzu. Spróbuj ponownie lub zadzwoń: " + cfg.phone, "error");
+      } finally {
+        clearTimeout(timer);
+        busy = false;
+        submit.disabled = false;
+        form.removeAttribute("aria-busy");
+      }
     }
 
     function setStatus(msg, type) {

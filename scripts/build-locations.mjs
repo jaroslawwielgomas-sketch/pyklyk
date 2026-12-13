@@ -28,7 +28,7 @@ function addFooter(source, wrapper, current) {
   if (!source.includes('</footer>')) throw new Error('Missing footer');
   if (wrapper === 'pl-container') {
     const links = footerLinks(wrapper, current).replace('<details>', '<details open>');
-    source = source.replace('  <div class="pl-container footer__bar">', `${links}\n  <div class="pl-container footer__bar">`);
+    source = source.replace('<div class="pl-container footer__bar">', `${links}\n  <div class="pl-container footer__bar">`);
   } else source = source.replace('</footer>', `${footerLinks(wrapper, current)}\n</footer>`);
   if (source.includes('href="/shared/locations.css')) source = source.replace(/<link rel="stylesheet" href="\/shared\/locations\.css[^\"]*">/, css);
   else source = source.replace('</head>', `${css}\n</head>`);
@@ -64,7 +64,6 @@ for (const [locationIndex, l] of locations.entries()) {
   const url = urlFor(l);
   const localForm = form
     .replaceAll('https://pyklyk.pl/barman-na-wesele/', url)
-    .replace('min="2026-12-07"', 'min="2026-12-12"')
     .replace('Liczba gości *', 'Orientacyjna liczba gości *')
     .replace('Lokalizacja *', 'Miejscowość lub okolica *')
     .replace('placeholder="Miejscowość lub nazwa sali"', `placeholder="np. ${esc(l.city)} lub miejscowość w okolicy"`)
@@ -127,8 +126,8 @@ ${section(`Pytania o drink bar ${l.inCity}`,`<div class="of-faq">${questions.map
 <section class="of-contact" id="kontakt"><div class="of-wrap of-two"><div><p class="of-script">Opowiedz nam o swojej imprezie.</p><h2>Zapytaj o barmana ${esc(l.inCity)}</h2><p>Podaj termin, miejscowość i orientacyjną liczbę gości. Nie masz jeszcze wybranej sali? To nie przeszkadza — szczegóły ustalimy później.</p><p>Odezwiemy się z informacją o dostępności i propozycją obsługi.</p><div class="of-contact-links"><a href="tel:+48513595540">513 595 540</a><a href="mailto:kontakt@pyklyk.pl">kontakt@pyklyk.pl</a></div></div>${localForm}</div></section>
 </main>
 ${footer}
-<script src="/shared/oferta.js?v=20261207" defer></script>
-<script src="/shared/content.js?v=20261212-page-topics" defer></script>
+<script src="/shared/oferta.js?v=20261213-audit" defer></script>
+<script src="/shared/content.js?v=20261213-gallery-alt" defer></script>
 <script src="/shared/conversation.js?v=20261206-mobile-animation" defer></script>
 `;
   const head = `<!doctype html>
