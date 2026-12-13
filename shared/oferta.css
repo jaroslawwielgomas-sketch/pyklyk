@@ -11,6 +11,8 @@
 
 /* Keep quick contact beside the calculator at every viewport width. */
 .of-header-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
-.of-header-actions .of-phone{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;border:1px solid #9c8060;border-radius:50%;color:var(--wood)}
-.of-header-actions .of-phone:hover{background:#EFE7D6}
+.of-header-actions .of-phone{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:.45rem;flex-shrink:0;border:1.5px solid var(--line);border-radius:999px;background:rgba(255,255,255,.5);color:var(--wood);transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
+.of-header-actions .of-phone:hover{border-color:var(--brass);background:#fff;transform:translateY(-1px);box-shadow:0 8px 20px rgba(107,78,55,.14)}
+.of-phone-ico{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;flex:0 0 auto}
+@media(max-width:760px){.of-phone-ico{width:36px;height:36px}}
 @media(max-width:480px){.of-header-inner{width:calc(100% - 24px);gap:6px}.of-header-actions{gap:8px}.of-logo img{width:54px;height:44px}.of-header-cta{max-width:110px;min-height:44px;padding:5px 10px;font-size:14px;line-height:1.2}.of-mobile-toggle{min-height:44px;padding:8px;font-size:14px}}
