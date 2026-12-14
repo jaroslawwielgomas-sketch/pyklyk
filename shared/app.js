@@ -258,6 +258,7 @@
         lastPayload = JSON.stringify(data);
         form.reset();
         setStatus("Dziękujemy! Zapytanie zostało wysłane - odezwiemy się wkrótce.", "success");
+        window.PykConfirmation?.show();
       } catch (error) {
         setStatus(error.name === "AbortError"
           ? "Nie otrzymaliśmy potwierdzenia wysyłki. Dane pozostały w formularzu. Zadzwoń: " + cfg.phone + ", aby sprawdzić, czy wiadomość dotarła."
@@ -923,3 +924,6 @@
   else boot();
 
 })();
+
+/* Load the shared success presentation without changing form endpoints. */
+(function(){if(window.PykConfirmation||document.querySelector('script[data-pyk-confirmation-loader]'))return;var s=document.createElement('script');s.src='/shared/confirmation.js?v=20261214';s.setAttribute('data-pyk-confirmation-loader','');document.head.append(s);})();

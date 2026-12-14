@@ -71,7 +71,7 @@ function addControls(active,i){
  }
  active.append(f);
 }
-function finish(){const s=node('div','success');s.append(node('div','tick','✓'),node('h2','','Dziękujemy za wiadomość!'),node('p','','Otrzymaliśmy prośbę o kontakt. Oddzwonimy w ciągu 24 godzin, żeby omówić Waszą imprezę.'),node('div','summary',answers.map(a=>a.display).join('\n')));const b=node('button','primary','Zaplanuj inną imprezę');b.style.marginTop='20px';b.onclick=reset;s.append(b);chat.append(s);focusLatest(s)}
+function finish(){const s=node('div','success');s.append(node('div','tick','✓'),node('h2','','Dziękujemy za wiadomość!'),node('p','','Otrzymaliśmy prośbę o kontakt. Oddzwonimy w ciągu 24 godzin, żeby omówić Waszą imprezę.'),node('div','summary',answers.map(a=>a.display).join('\n')));const b=node('button','primary','Zaplanuj inną imprezę');b.style.marginTop='20px';b.onclick=reset;s.append(b);chat.append(s);window.PykConfirmation?.inline(s);focusLatest(s)}
 function reset(){if(sending)return;sent=false;clearTimers();answers=[];stage=0;busy=false;turns=[];chat.replaceChildren();bar.style.width='0%';appendQuestion(0,true)}
  const startObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){startObserver.disconnect();reset()}},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
 startObserver.observe(chat);

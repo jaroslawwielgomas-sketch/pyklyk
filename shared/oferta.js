@@ -103,6 +103,7 @@
         lastPayload = snapshot;
         show("Dziękujemy! Twoje zapytanie zostało wysłane. Skontaktujemy się w sprawie oferty.", "success");
         status.focus();
+        window.PykConfirmation?.show();
       } catch (error) {
         show(error.name === "AbortError"
           ? "Nie otrzymaliśmy potwierdzenia wysyłki. Dane pozostały w formularzu. Zadzwoń: 513 595 540 lub napisz na kontakt@pyklyk.pl, aby sprawdzić, czy wiadomość dotarła."
@@ -117,3 +118,6 @@
     });
   });
 })();
+
+/* Load the shared success presentation without changing form endpoints. */
+(function(){if(window.PykConfirmation||document.querySelector('script[data-pyk-confirmation-loader]'))return;var s=document.createElement('script');s.src='/shared/confirmation.js?v=20261214';s.setAttribute('data-pyk-confirmation-loader','');document.head.append(s);})();
