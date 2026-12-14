@@ -92,6 +92,9 @@ for (const [locationIndex, l] of locations.entries()) {
   };
   // Later: append verified city-specific images here in locations.mjs.
   const images = l.photos || galleryFor(locationIndex);
+  const photoUpdates = {"lodz": {"index": 0, "photo": {"file": "barman-na-wesele-z-goscmi", "alt": "Barman Pyk Łyk z parą gości trzymających koktajle na przyjęciu", "caption": "Chwile przy koktajlach podczas przyjęcia.", "width": 1050, "height": 1400}}, "garwolin": {"index": 0, "photo": {"file": "drinki-na-wesele-mojito", "alt": "Mojito z miętą i kruszonym lodem oraz kolorowe koktajle na barze", "caption": "Mojito i kolorowe koktajle przygotowane przy barze.", "width": 647, "height": 1400}}, "plock": {"index": 2, "photo": {"file": "owocowe-drinki-na-wesele", "alt": "Trzy owocowe koktajle z ozdobami z owoców", "caption": "Owocowe koktajle z dekoracjami.", "width": 749, "height": 1400}}, "pruszkow": {"index": 0, "photo": {"file": "koktajl-weselny-z-dekoracja", "alt": "Kremowy koktajl z dekoracją z cytrusów na tle sali weselnej", "caption": "Koktajl z dekoracją z cytrusów.", "width": 799, "height": 1400}}};
+  const update = photoUpdates[l.slug];
+  if (update) images[update.index] = update.photo;
   const selectedReviews = reviewsFor(l.slug);
   const body = `
 ${header}
