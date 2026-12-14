@@ -44,7 +44,6 @@ function choose(i,value){
 }
 function appendQuestion(i,withDots){
  busy=true;const active=node('div','turn');active.dataset.step=i;turns[i]=active;chat.append(active);
- if(i===0){active.append(node('div','bubble',question(i)));busy=false;addControls(active,i);return;}
  const messages=[...responseMessages(i),question(i)];let n=0;
  function writeNext(){
   const message=node('div','bubble');if(i===3&&n===1)message.classList.add('summary-bubble');active.append(message);
@@ -54,12 +53,17 @@ function appendQuestion(i,withDots){
    const type=()=>{count++;visible.textContent=letters.slice(0,count).join('');if(count<letters.length&&!reduced()){typingTimer=setTimeout(type,/[,.!?]/.test(letters[count-1])?85:19)}else{message.classList.remove('writing');message.textContent=full;n++;if(n<messages.length){timer=setTimeout(writeNext,reduced()?0:280)}else{busy=false;addControls(active,i);focusLatest(active.lastElementChild)}}};
    if(reduced())count=letters.length-1;type();
   };
-  if(withDots&&!reduced()&&n===0){message.classList.add('typing');message.setAttribute('aria-label','Pyk Łyk pisze');for(let j=0;j<3;j++)message.append(node('i'));focusLatest(message);timer=setTimeout(begin,800)}else begin();
+  if(withDots&&!reduced()&&n===0){message.classList.add('typing');message.setAttribute('aria-label','Pyk Łyk pisze');for(let j=0;j<3;j++)message.append(node('i'));focusLatest(message);timer=setTimeout(begin,i===0?150:800)}else begin();
  }
  writeNext();
 }
 function addControls(active,i){
- if(i<2){const opts=node('div',i===1?'options guests':'options initial-options');choices[i].forEach(([icon,text],index)=>{const b=node('button','option');b.style.setProperty('--tile-delay',(index*120)+'ms');if(icon)b.append(node('b','',icon));b.append(node('span','',text));b.dataset.value=text;b.setAttribute('aria-pressed','false');b.onclick=()=>{opts.classList.remove('invite');choose(i,{display:text})};opts.append(b)});active.append(opts);return}
+ if(i<2){const opts=node('div',i===1?'options guests':'options initial-options');choices[i].forEach(([icon,text],index)=>{const b=node('button','option');b.style.setProperty('--tile-delay',(index*120)+'ms');if(icon)b.append(node('b','',icon));b.append(node('span','',text));b.dataset.value=text;b.setAttribute('aria-pressed','false');b.onclick=()=>{opts.classList.remove('invite');choose(i,{display:text})};opts.append(b)});active.append(opts);
+ if(i===0&&typeof IntersectionObserver!=='undefined'){
+  const inviteObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){inviteObserver.disconnect();if(!engaged&&!reduced())opts.classList.add('invite')}},{threshold:0.35});
+  inviteObserver.observe(opts);
+ }
+ return}
  const f=node('form','fields');f.autocomplete='on';
  if(i===2){
  f.innerHTML='<label>Data imprezy<input type="date" name="date" required></label><label class="check"><input type="checkbox" name="unknown">Nie znam jeszcze terminu</label><label>Miejscowość<input name="city" placeholder="np. Warszawa" maxlength="100" required autocomplete="address-level2"></label><button class="primary">Dalej</button>';
@@ -75,11 +79,7 @@ function addControls(active,i){
 function finish(){const s=node('div','success');s.append(node('div','tick','✓'),node('h2','','Dziękujemy za wiadomość!'),node('p','','Otrzymaliśmy prośbę o kontakt. Oddzwonimy w ciągu 24 godzin, żeby omówić Waszą imprezę.'),node('div','summary',answers.map(a=>a.display).join('\n')));const b=node('button','primary','Zaplanuj inną imprezę');b.style.marginTop='20px';b.onclick=reset;s.append(b);chat.append(s);window.PykConfirmation?.inline(s);focusLatest(s)}
 function reset(){if(sending)return;sent=false;clearTimers();answers=[];stage=0;busy=false;turns=[];chat.replaceChildren();bar.style.width='0%';appendQuestion(0,true)}
  reset();
-const initialOptions=chat.querySelector('.initial-options');
-if(initialOptions&&typeof IntersectionObserver!=='undefined'){
- const inviteObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){inviteObserver.disconnect();if(!engaged&&!reduced())initialOptions.classList.add('invite')}},{threshold:0.35});
- inviteObserver.observe(initialOptions);
-}
+
 
 async function sendContact(form,phone){
  if(busy||sending||sent||form.elements.website.value||!form.reportValidity())return;
