@@ -53,11 +53,12 @@ function appendQuestion(i,withDots){
    const type=()=>{count++;visible.textContent=letters.slice(0,count).join('');if(count<letters.length&&!reduced()){typingTimer=setTimeout(type,/[,.!?]/.test(letters[count-1])?85:19)}else{message.classList.remove('writing');message.textContent=full;n++;if(n<messages.length){timer=setTimeout(writeNext,reduced()?0:280)}else{busy=false;addControls(active,i);focusLatest(active.lastElementChild)}}};
    if(reduced())count=letters.length-1;type();
   };
-  if(withDots&&!reduced()&&n===0){message.classList.add('typing');message.setAttribute('aria-label','Pyk Łyk pisze');for(let j=0;j<3;j++)message.append(node('i'));focusLatest(message);timer=setTimeout(begin,i===0?150:800)}else begin();
+  if(withDots&&!reduced()&&n===0){message.classList.add('typing');message.setAttribute('aria-label','Pyk Łyk pisze');for(let j=0;j<3;j++)message.append(node('i'));focusLatest(message);timer=setTimeout(begin,800)}else begin();
  }
  writeNext();
 }
 function addControls(active,i){
+ if(i===0)chat.style.minHeight='';
  if(i<2){const opts=node('div',i===1?'options guests':'options initial-options');choices[i].forEach(([icon,text],index)=>{const b=node('button','option');b.style.setProperty('--tile-delay',(index*120)+'ms');if(icon)b.append(node('b','',icon));b.append(node('span','',text));b.dataset.value=text;b.setAttribute('aria-pressed','false');b.onclick=()=>{opts.classList.remove('invite');choose(i,{display:text})};opts.append(b)});active.append(opts);
  if(i===0&&typeof IntersectionObserver!=='undefined'){
   const inviteObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){inviteObserver.disconnect();if(!engaged&&!reduced())opts.classList.add('invite')}},{threshold:0.35});
@@ -78,7 +79,17 @@ function addControls(active,i){
 }
 function finish(){const s=node('div','success');s.append(node('div','tick','✓'),node('h2','','Dziękujemy za wiadomość!'),node('p','','Otrzymaliśmy prośbę o kontakt. Oddzwonimy w ciągu 24 godzin, żeby omówić Waszą imprezę.'),node('div','summary',answers.map(a=>a.display).join('\n')));const b=node('button','primary','Zaplanuj inną imprezę');b.style.marginTop='20px';b.onclick=reset;s.append(b);chat.append(s);window.PykConfirmation?.inline(s);focusLatest(s)}
 function reset(){if(sending)return;sent=false;clearTimers();answers=[];stage=0;busy=false;turns=[];chat.replaceChildren();bar.style.width='0%';appendQuestion(0,true)}
- reset();
+ // Reserve visible space so the chat can be observed before any typing begins.
+ chat.style.minHeight=matchMedia('(max-width:760px)').matches?'420px':'240px';
+ if(typeof IntersectionObserver!=='undefined'){
+  const startObserver=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){
+    startObserver.disconnect();
+    reset();
+   }
+  },{threshold:0.2,rootMargin:'0px 0px -60px 0px'});
+  startObserver.observe(chat);
+ }else reset();
 
 
 async function sendContact(form,phone){
