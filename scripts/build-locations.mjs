@@ -139,7 +139,7 @@ ${footer}
 <link rel="canonical" href="${url}"><link rel="icon" href="/favicon.ico">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta property="og:site_name" content="Pyk Łyk"><meta property="og:image" content="https://pyklyk.pl/assets/img/para-mloda-przy-drewnianym-drink-barze-1200.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/shared/oferta.css?v=20261207-shortforms">${css}
+<link rel="stylesheet" href="/shared/oferta.css?v=20261214-full-photos-2">${css}
 <script type="application/ld+json">${json(schema)}</script>
 <noscript><style>@media(max-width:760px){.of-nav{display:flex}.of-mobile-toggle{display:none}}</style></noscript>
 </head><body class="loc-page">`;
