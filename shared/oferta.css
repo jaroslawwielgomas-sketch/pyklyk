@@ -16,3 +16,21 @@
 .of-phone-ico{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;flex:0 0 auto}
 @media(max-width:760px){.of-phone-ico{width:36px;height:36px}}
 @media(max-width:480px){.of-header-inner{width:calc(100% - 24px);gap:6px}.of-header-actions{gap:8px}.of-logo img{width:54px;height:44px}.of-header-cta{max-width:110px;min-height:44px;padding:5px 10px;font-size:14px;line-height:1.2}.of-mobile-toggle{min-height:44px;padding:8px;font-size:14px}}
+
+/* Show complete frames for the new event photos, including portrait images. */
+img[src="/assets/img/barman-na-impreze-meksykanska.webp"],
+img[src="/assets/img/barman-na-osiemnastke.webp"],
+img[src="/assets/img/barman-na-wesele-z-goscmi.webp"],
+img[src="/assets/img/drinki-na-wesele-mojito.webp"],
+img[src="/assets/img/owocowe-drinki-na-wesele.webp"],
+img[src="/assets/img/koktajl-weselny-z-dekoracja.webp"],
+img[src="/assets/img/drink-bar-na-wigilie-firmowa.webp"],
+img[src="/assets/img/drink-bar-na-halloween.webp"]{
+  display:block;
+  width:100%;
+  height:auto!important;
+  max-height:none;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  border-radius:20px;
+}
