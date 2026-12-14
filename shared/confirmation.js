@@ -38,14 +38,5 @@
     else dialog.remove();
   }
   window.PykConfirmation = { show: show, inline: inline };
-  ["offerSuccessMessage", "individualSuccessMessage"].forEach(function (id) {
-    var target = document.getElementById(id);
-    if (!target) return;
-    var shown = false;
-    new MutationObserver(function () {
-      var visible = !target.hidden && target.classList.contains("is-visible");
-      if (visible && !shown) { shown = true; inline(target); }
-      if (!visible) shown = false;
-    }).observe(target, { attributes: true, attributeFilter: ["hidden", "class"] });
-  });
+
 })();

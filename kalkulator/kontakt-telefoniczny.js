@@ -140,7 +140,6 @@
       window.dispatchEvent(new CustomEvent("pyk:offer-contact",{detail:{method:"callback"}}));
       successful=true;form.hidden=true;decline.textContent="Zamknij";
       message.textContent="Dziękujemy! Otrzymaliśmy prośbę o telefon. Oddzwonimy, aby omówić Twoje przyjęcie.";
-      window.PykConfirmation?.inline(message);
       trigger.textContent="Prośba o telefon wysłana";decline.focus();
     } else {
       message.textContent="Nie udało się potwierdzić zapisu. Spróbuj ponownie lub zadzwoń: 513 595 540.";
@@ -160,5 +159,3 @@
   };
 })();
 
-/* Load the shared success presentation without changing form endpoints. */
-(function(){if(window.PykConfirmation||document.querySelector('script[data-pyk-confirmation-loader]'))return;var s=document.createElement('script');s.src='/shared/confirmation.js?v=20261214';s.setAttribute('data-pyk-confirmation-loader','');document.head.append(s);})();
