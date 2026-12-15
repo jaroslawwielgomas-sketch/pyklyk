@@ -84,6 +84,7 @@
     // Do not focus the phone: avoid opening the mobile keyboard automatically.
     modal.querySelector("#callbackClose").focus({preventScroll:true});
     void send("callback_shown", openedContext);
+    window.PykAnalytics?.track("phone_prompt_view", "calculator");
   }
   function close(eventName) {
     if (!open || pending) return;
@@ -91,7 +92,10 @@
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     if (!document.querySelector(".pyk-modal.is-open")) document.body.classList.remove("pyk-modal-open");
-    if (!successful) void send(eventName, openedContext);
+    if (!successful) {
+      void send(eventName, openedContext);
+      window.PykAnalytics?.track(eventName, "calculator");
+    }
     if (previousFocus?.isConnected) previousFocus.focus({preventScroll:true});
   }
   async function send(event, ctx, phone = "") {
@@ -138,6 +142,7 @@
     message.hidden=false;message.classList.toggle("is-error",!saved);
     if (saved) {
       window.dispatchEvent(new CustomEvent("pyk:offer-contact",{detail:{method:"callback"}}));
+      window.PykAnalytics?.track("generate_lead", "calculator");
       successful=true;form.hidden=true;decline.textContent="Zamknij";
       message.textContent="Dziękujemy! Otrzymaliśmy prośbę o telefon. Oddzwonimy, aby omówić Twoje przyjęcie.";
       trigger.textContent="Prośba o telefon wysłana";decline.focus();
@@ -159,3 +164,6 @@
   };
 })();
 
+
+/* Shared statistics loader; analytics.js handles consent before contacting Google. */
+(function(){if(window.PykAnalytics||document.querySelector('script[data-pyk-analytics-loader]'))return;var s=document.createElement('script');s.src='/shared/analytics.js?v=20261215';s.setAttribute('data-pyk-analytics-loader','');document.head.append(s);})();

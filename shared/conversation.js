@@ -72,6 +72,7 @@ function addControls(active,i){
  f.onsubmit=e=>{e.preventDefault();const raw=f.elements.phone.value.trim(),digits=raw.replace(/\D/g,'');if(!/^[+\d\s()-]+$/.test(raw)||digits.length<9||digits.length>15){const err=f.querySelector('.error');err.hidden=false;err.textContent='Wpisz numer zawierający od 9 do 15 cyfr.';return}sendContact(f,raw)};
  }
  active.append(f);
+ if(i===3)window.PykAnalytics?.track("phone_prompt_view","conversation");
 }
 function finish(){const s=node('div','success');s.append(node('div','tick','✓'),node('h2','','Dziękujemy za wiadomość!'),node('p','','Otrzymaliśmy prośbę o kontakt. Oddzwonimy w ciągu 24 godzin, żeby omówić Waszą imprezę.'),node('div','summary',answers.map(a=>a.display).join('\n')));const b=node('button','primary','Zaplanuj inną imprezę');b.style.marginTop='20px';b.onclick=reset;s.append(b);chat.append(s);window.PykConfirmation?.inline(s);focusLatest(s)}
 function reset(){if(sending)return;sent=false;clearTimers();answers=[];stage=0;busy=false;turns=[];chat.replaceChildren();bar.style.width='0%';appendQuestion(0,true)}
@@ -104,6 +105,7 @@ async function sendContact(form,phone){
   })});
   const result=await response.json();if(!response.ok||result.success!==true)throw Error('Niepotwierdzona wysyłka');
   sending=false;next({display:phone});sent=true;
+  window.PykAnalytics?.track("generate_lead","conversation");
  }catch(e){
   error.hidden=false;error.textContent='Nie udało się potwierdzić wysyłki. Spróbuj ponownie albo zadzwoń: 513 595 540.';
   controls.forEach((element,index)=>element.disabled=previousDisabled[index]);button.textContent='Poproś o kontakt';
