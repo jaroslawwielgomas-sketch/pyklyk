@@ -1,0 +1,1 @@
+{"name":"pyklyk-site","private":true,"scripts":{"build:assets":"node scripts/build-assets.mjs"},"devDependencies":{"clean-css":"5.3.3","terser":"5.51.4"}}

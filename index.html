@@ -43,8 +43,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="shared/base.css">
-  <link rel="stylesheet" href="styles.css?v=20261213-heading-spacing">
+  <link rel="stylesheet" href="shared/base.min.css?v=48318a1232a9">
+  <link rel="stylesheet" href="styles.min.css?v=9766502d09fe">
 
   <script type="application/ld+json">
 {
@@ -235,8 +235,8 @@
   ]
 }</script>
   <noscript><style>[data-reveal] { opacity: 1; transform: none; } #faq .pl-faq__a { max-height: none; } #faq .pl-faq__icon { display: none; } .gal-grid { display: block; } .gal-grid[hidden] { display: block; } .gallery__actions { display: none; }</style></noscript>
-<link rel="stylesheet" href="/shared/oferta-menu.css?v=20261207">
-<link rel="stylesheet" href="/shared/locations.css?v=20261212-region3">
+<link rel="stylesheet" href="/shared/oferta-menu.min.css?v=da0267a7c6bc">
+<link rel="stylesheet" href="/shared/locations.min.css?v=ef14d6b86726">
 </head>
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -505,8 +505,8 @@
       </ul>
 
       <div class="socials">
-        <a href="https://www.facebook.com/pyklyk" target="_blank" rel="noopener" aria-label="Facebook" class="social" data-ico="facebook"></a>
-        <a href="https://www.instagram.com/pyk_lyk/" target="_blank" rel="noopener" aria-label="Instagram" class="social" data-ico="instagram"></a>
+        <a href="https://www.facebook.com/pyklyk" target="_blank" rel="noopener" aria-label="Facebook" class="social" data-ico="facebook"><span class="social-label">Pyk Łyk na Facebooku</span></a>
+        <a href="https://www.instagram.com/pyk_lyk/" target="_blank" rel="noopener" aria-label="Instagram" class="social" data-ico="instagram"><span class="social-label">Pyk Łyk na Instagramie</span></a>
         <a href="https://www.weselezklasa.pl/ogloszenia-weselne/barman-na-wesele,25243/" target="_blank" rel="nofollow noopener" title="PYK ŁYK drink bar" aria-label="Wesele z klasą" class="social social--wzk">
           <img src="https://www.weselezklasa.pl//banery/Weselezklasa/logo64x64bialetloszarewypelnienie.png" alt="PYK ŁYK drink bar">
         </a>
@@ -539,8 +539,8 @@
       <a class="footer__phone" href="tel:+48513595540">513 595 540</a>
       <a href="mailto:kontakt@pyklyk.pl">kontakt@pyklyk.pl</a>
       <div class="socials">
-        <a href="https://www.facebook.com/pyklyk" target="_blank" rel="noopener" aria-label="Facebook" class="social" data-ico="facebook"></a>
-        <a href="https://www.instagram.com/pyk_lyk/" target="_blank" rel="noopener" aria-label="Instagram" class="social" data-ico="instagram"></a>
+        <a href="https://www.facebook.com/pyklyk" target="_blank" rel="noopener" aria-label="Facebook" class="social" data-ico="facebook"><span class="social-label">Pyk Łyk na Facebooku</span></a>
+        <a href="https://www.instagram.com/pyk_lyk/" target="_blank" rel="noopener" aria-label="Instagram" class="social" data-ico="instagram"><span class="social-label">Pyk Łyk na Instagramie</span></a>
       </div>
     </div>
   </div>
@@ -574,9 +574,9 @@
   <a class="mobilebar__ask" href="/kalkulator/">Kalkulator</a>
 </div>
 
-<script src="shared/content.js?v=20261213-gallery-alt"></script>
-<script src="shared/app.js?v=20261216-events"></script>
-<script src="shared/conversation.js?v=20261216-events"></script>
+<script src="shared/content.min.js?v=1e98a4735bf2"></script>
+<script src="shared/app.min.js?v=5880f7d9cfa7"></script>
+<script src="shared/conversation.min.js?v=009dca1c2162"></script>
 <script src="https://widgets.4wzk.pl/dist/js/widget.js" defer></script>
 <script>
   var widget = document.querySelector('.wzk-widget');
@@ -590,11 +590,11 @@
     labelWidget();
   }
   // uzupełnij ikony społecznościowe i telefonu (spójne z zestawem SVG)
-  document.querySelectorAll('.social[data-ico]').forEach(function(a){ a.innerHTML = PL.icon(a.getAttribute('data-ico'), {size:20}); });
+  document.querySelectorAll('.social[data-ico]').forEach(function(a){ a.insertAdjacentHTML('afterbegin', PL.icon(a.getAttribute('data-ico'), {size:20})); });
   document.querySelectorAll('.phone__ico, .mobilebar__call .phone__ico').forEach(function(s){ s.innerHTML = PL.icon('phone', {size:18}); });
 
 
 </script>
-<script src="/shared/oferta.js?v=20261216-events" defer></script>
+<script src="/shared/oferta.min.js?v=b04cad173e5b" defer></script>
 </body>
 </html>

@@ -69,3 +69,12 @@ ich autorzy, miejscowości oraz daty pochodzą ze źródeł, bez przypisywania
 recenzji do miasta podstrony. Alt opisuje widoczne zdjęcie, a nie niepotwierdzoną
 lokalizację realizacji. Sekcja „Gdzie działamy” jest natywną, zwijaną listą
 `details`; wszystkie 13 odnośników znajduje się w HTML także bez JavaScript.
+
+## Minifikacja zasobów
+
+Edytuj czytelne pliki `.js` i `.css`, a następnie uruchom `npm ci` i
+`npm run build:assets` (również po generatorach SEO/lokalizacji). Dodaj wynikowe
+pliki `.min.js`, `.min.css` oraz HTML do tego samego commita. Skrypt zachowuje
+nazwy zmiennych i logikę JS, usuwa formatowanie oraz nadaje odnośnikom hash
+zawartości, aby przeglądarki pobrały aktualne pliki. CSS pozostaje w tym samym
+katalogu, więc ścieżki obrazów i fontów zachowują znaczenie.
