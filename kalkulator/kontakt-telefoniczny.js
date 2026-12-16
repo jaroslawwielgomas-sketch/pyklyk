@@ -86,7 +86,7 @@
     void send("callback_shown", openedContext);
     window.PykAnalytics?.track("phone_prompt_view", "calculator");
   }
-  function close(eventName) {
+  function close(eventName, dismissMethod = "close_button") {
     if (!open || pending) return;
     open = false;
     modal.classList.remove("is-open");
@@ -94,7 +94,7 @@
     if (!document.querySelector(".pyk-modal.is-open")) document.body.classList.remove("pyk-modal-open");
     if (!successful) {
       void send(eventName, openedContext);
-      window.PykAnalytics?.track(eventName, "calculator");
+      window.PykAnalytics?.track("phone_prompt_dismiss", "calculator", {dismiss_method: eventName === "callback_declined" ? "decline" : dismissMethod});
     }
     if (previousFocus?.isConnected) previousFocus.focus({preventScroll:true});
   }
@@ -115,7 +115,7 @@
   trigger.addEventListener("click",show);
   // Backdrop clicks are intentionally ignored; Esc remains available.
   modal.addEventListener("keydown", event => {
-    if (event.key === "Escape") { event.preventDefault(); close("callback_closed"); }
+    if (event.key === "Escape") { event.preventDefault(); close("callback_closed", "escape"); }
     if (event.key !== "Tab") return;
     const controls = [...modal.querySelectorAll("button,input,a")].filter(el=>!el.disabled && el.getClientRects().length);
     const first=controls[0], last=controls[controls.length-1];
@@ -142,7 +142,7 @@
     message.hidden=false;message.classList.toggle("is-error",!saved);
     if (saved) {
       window.dispatchEvent(new CustomEvent("pyk:offer-contact",{detail:{method:"callback"}}));
-      window.PykAnalytics?.track("generate_lead", "calculator");
+      window.PykAnalytics?.track("phone_submit", "calculator");
       successful=true;form.hidden=true;decline.textContent="Zamknij";
       message.textContent="Dziękujemy! Otrzymaliśmy prośbę o telefon. Oddzwonimy, aby omówić Twoje przyjęcie.";
       trigger.textContent="Prośba o telefon wysłana";decline.focus();
@@ -166,4 +166,4 @@
 
 
 /* Shared statistics loader; analytics.js handles consent before contacting Google. */
-(function(){if(window.PykAnalytics||document.querySelector('script[data-pyk-analytics-loader]'))return;var s=document.createElement('script');s.src='/shared/analytics.js?v=20261215';s.setAttribute('data-pyk-analytics-loader','');document.head.append(s);})();
+(function(){if(window.PykAnalytics||document.querySelector('script[data-pyk-analytics-loader]'))return;var s=document.createElement('script');s.src='/shared/analytics.js?v=20261216-events';s.setAttribute('data-pyk-analytics-loader','');document.head.append(s);})();

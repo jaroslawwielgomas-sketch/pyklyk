@@ -1363,8 +1363,8 @@
   </div>
 
   <script src="/czarna-lista-konkurencji.js"></script>
-  <script src="/kalkulator/kontakt-telefoniczny.js?v=20261206-progress"></script>
-  <script src="/kalkulator/przebieg-wyceny.js?v=20261206"></script>
+  <script src="/kalkulator/kontakt-telefoniczny.js?v=20261216-events"></script>
+  <script src="/kalkulator/przebieg-wyceny.js?v=20261216-events"></script>
   <script>
     (() => {
       "use strict";
@@ -2188,6 +2188,7 @@
         capture.pending = postLead({ event: eventName, quote, leadId: capture.leadId, callbackToken: capture.callbackToken });
         try {
           capture.saved = await capture.pending;
+          if (capture.saved && ["quote_unlocked", "custom_quote_requested"].includes(eventName)) window.PykAnalytics?.track("generate_lead", "calculator");
           return capture.saved;
         } finally {
           capture.pending = null;

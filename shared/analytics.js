@@ -6,7 +6,7 @@
   const key = 'pyk-analytics-consent-v1';
   const lifetime = 180 * 86400000;
   let allowed = false, loaded = false, panel, settings;
-  const events = new Set(['phone_prompt_view', 'generate_lead', 'callback_declined', 'callback_closed', 'phone_click']);
+  const events = new Set(['phone_prompt_view', 'generate_lead', 'callback_declined', 'callback_closed', 'phone_click', 'email_click', 'calculator_start', 'calculator_step', 'quote_view', 'phone_submit', 'phone_prompt_dismiss']);
   const sources = new Set(['conversation', 'calculator', 'website']);
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -42,9 +42,10 @@
       if (!loaded) {
         loaded = true;
         window.gtag('js', new Date());
+        window.gtag('config', id, {page_location: location.origin + location.pathname});
         const script = document.createElement('script');
         script.async = true;
-        script.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
         document.head.append(script);
       }
     } else {
@@ -61,10 +62,13 @@
     apply(value);
   }
   window.PykAnalytics = {
-    track(name, source) {
+    track(name, source, details = {}) {
       if (!allowed || !events.has(name) || !sources.has(source)) return;
       // Fixed event names and source only; never form values or contact details.
-      window.gtag('event', name, {form_source: source});
+      const params = {form_source: source, page_location: location.origin + location.pathname};
+      if (Number.isInteger(details.step) && details.step >= 1 && details.step <= 6) params.step = details.step;
+      if (['decline', 'close_button', 'escape'].includes(details.dismiss_method)) params.dismiss_method = details.dismiss_method;
+      window.gtag('event', name, params);
     }
   };
   function mount() {
@@ -96,6 +100,7 @@
     apply(saved === true);
     document.addEventListener('click', event => {
       const link = event.composedPath().find(el => el?.matches?.('a[href^="tel:"]'));
+      if (event.composedPath().some(el => el?.matches?.('a[href^="mailto:"]'))) window.PykAnalytics.track('email_click', 'website');
       if (link) window.PykAnalytics.track('phone_click', location.pathname.startsWith('/kalkulator') ? 'calculator' : 'website');
     });
     window.addEventListener('storage', event => {

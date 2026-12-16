@@ -106,6 +106,7 @@ async function sendContact(form,phone){
   const result=await response.json();if(!response.ok||result.success!==true)throw Error('Niepotwierdzona wysyłka');
   sending=false;next({display:phone});sent=true;
   window.PykAnalytics?.track("generate_lead","conversation");
+  window.PykAnalytics?.track("phone_submit","conversation");
  }catch(e){
   error.hidden=false;error.textContent='Nie udało się potwierdzić wysyłki. Spróbuj ponownie albo zadzwoń: 513 595 540.';
   controls.forEach((element,index)=>element.disabled=previousDisabled[index]);button.textContent='Poproś o kontakt';

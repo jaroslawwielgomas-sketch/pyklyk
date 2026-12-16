@@ -255,6 +255,7 @@
         var response = await fetch(url, { method: "POST", headers: headers, body: body, signal: controller.signal });
         var result = await response.json();
         if (!response.ok || (web3forms && result.success !== true)) throw new Error("Unconfirmed submission");
+        window.PykAnalytics?.track("generate_lead", "website");
         lastPayload = JSON.stringify(data);
         form.reset();
         setStatus("Dziękujemy! Zapytanie zostało wysłane - odezwiemy się wkrótce.", "success");

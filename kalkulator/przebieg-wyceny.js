@@ -11,6 +11,20 @@
   const next = document.getElementById('quoteProgressNext');
   if (!form || !ready || !bar || steps.length !== 6) return;
 
+  let started = false;
+  const measuredSteps = new Set();
+  function measureProgress() {
+    if (!started) { started = true; window.PykAnalytics?.track("calculator_start", "calculator"); }
+    const c = configuration();
+    const done = [c.eventReady, c.locationReady, c.menuReady, c.emailReady];
+    done.forEach((complete, i) => {
+      if (complete && done.slice(0, i).every(Boolean) && !measuredSteps.has(i)) {
+        measuredSteps.add(i); window.PykAnalytics?.track("calculator_step", "calculator", {step:i+1});
+      }
+    });
+  }
+  form.addEventListener("input", measureProgress);
+  form.addEventListener("change", measureProgress);
   let quoteShown = false, contacted = false, individualSent = false;
   function configuration() {
     const value = name => form.elements.namedItem(name)?.value.trim() || '';
@@ -68,7 +82,7 @@
   window.PykQuoteFlow = {
     update: render,
     hideQuote() { quoteShown = false; contacted = false; individualSent = false; render(); },
-    showQuote() { quoteShown = true; contacted = false; individualSent = false; render(); },
+    showQuote() { if (!quoteShown) window.PykAnalytics?.track("quote_view", "calculator"); quoteShown = true; contacted = false; individualSent = false; render(); },
     contactConfirmed(individual = false) {
       if (!quoteShown && !individual) return;
       if (individual) individualSent = true;
