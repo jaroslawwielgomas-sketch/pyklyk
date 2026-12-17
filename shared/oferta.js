@@ -1,46 +1,60 @@
 /* Interactions only. Offer text, navigation and forms are authored in HTML. */
 (function () {
   "use strict";
-  var toggle = document.querySelector(".of-mobile-toggle");
-  var menu = document.querySelector(".of-nav");
-  var dropdowns = document.querySelectorAll(".of-offer, .offer-dropdown");
-  function closeDropdowns() {
-    dropdowns.forEach(function (details) { details.open = false; });
+  var header = document.querySelector('.of-header');
+  var toggle = document.querySelector('.of-mobile-toggle');
+  var nav = document.querySelector('.of-nav');
+  if (toggle) toggle.innerHTML = '<span></span><span></span><span></span>';
+  if (nav) {
+    var calculator = document.createElement('a');
+    calculator.className = 'mobile-nav-cta'; calculator.href = '/kalkulator/'; calculator.textContent = 'Kalkulator wyceny'; nav.appendChild(calculator);
   }
-  function closeMenu() {
-    if (toggle && menu) {
-      toggle.setAttribute("aria-expanded", "false");
-      menu.classList.remove("is-open");
+
+    var mobileNav = window.matchMedia('(max-width: 760px)');
+    function closeDropdowns() { if (nav) nav.querySelectorAll('details').forEach(function(d) { d.open = false; }); }
+    function setNav(open, returnFocus) {
+      open = Boolean(open && mobileNav.matches && toggle && nav);
+      if (open && header) nav.style.setProperty('--menu-top', Math.ceil(header.getBoundingClientRect().bottom + 8) + 'px');
+      document.body.classList.toggle('of-nav-open', open);
+      if (toggle) { toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu'); }
+      if (nav) {
+        nav.classList.toggle('is-open', open);
+        nav.inert = mobileNav.matches && !open;
+        if (mobileNav.matches) nav.setAttribute('aria-hidden', String(!open)); else nav.removeAttribute('aria-hidden');
+      }
+      if (!open && (!mobileNav.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches)) closeDropdowns();
+      if (returnFocus && toggle) toggle.focus({preventScroll:true});
     }
-  }
-  if (toggle && menu) {
-    toggle.addEventListener("click", function () {
-      var open = toggle.getAttribute("aria-expanded") !== "true";
-      toggle.setAttribute("aria-expanded", String(open));
-      menu.classList.toggle("is-open", open);
+    function closeNav(returnFocus) { setNav(false, returnFocus === true); }
+    if (toggle && nav) {
+      toggle.addEventListener('click', function() { setNav(toggle.getAttribute('aria-expanded') !== 'true'); });
+      nav.querySelectorAll('a').forEach(function(link) { link.addEventListener('click', function() { closeNav(); }); });
+      var onNavBreakpoint = function() { closeNav(); };
+      if (mobileNav.addEventListener) mobileNav.addEventListener('change', onNavBreakpoint); else mobileNav.addListener(onNavBreakpoint);
+      nav.addEventListener('transitionend', function(e) { if (e.target === nav && e.propertyName === 'transform' && !document.body.classList.contains('of-nav-open')) closeDropdowns(); });
+      setNav(false);
+    }
+    document.addEventListener('click', function(e) {
+      if (document.body.classList.contains('of-nav-open') && !nav.contains(e.target) && !toggle.contains(e.target)) closeNav();
+      if (mobileNav.matches) return;
+      if (nav) nav.querySelectorAll('details[open]').forEach(function(d) { if (!d.contains(e.target)) d.open = false; });
     });
-    menu.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () { closeMenu(); closeDropdowns(); });
-    });
-  }
-  document.addEventListener("click", function (event) {
-    dropdowns.forEach(function (details) {
-      if (!details.contains(event.target)) details.open = false;
-    });
-  });
-  document.addEventListener("keydown", function (event) {
-    if (event.key !== "Escape") return;
-    dropdowns.forEach(function (details) {
-      if (details.open) {
-        details.open = false;
-        details.querySelector("summary").focus();
+    document.addEventListener('keydown', function(e) {
+      if (!document.body.classList.contains('of-nav-open')) {
+        if (e.key === 'Escape' && nav) nav.querySelectorAll('details[open]').forEach(function(d) { d.open = false; d.querySelector('summary').focus(); });
+        return;
+      }
+      if (e.key === 'Escape') { e.preventDefault(); closeNav(true); }
+      if (e.key === 'Tab') {
+        var items = [toggle].concat(Array.from(nav.querySelectorAll('a,summary,button'))).filter(function(el) { return el.getClientRects().length > 0; });
+        var index = items.indexOf(document.activeElement);
+        if (items.length) {
+          e.preventDefault();
+          var nextIndex = index < 0 ? (e.shiftKey ? items.length - 1 : 0) : (index + (e.shiftKey ? -1 : 1) + items.length) % items.length;
+          items[nextIndex].focus();
+        }
       }
     });
-    closeMenu();
-  });
-  document.querySelectorAll(".of-offer a, .offer-dropdown a").forEach(function (link) {
-    link.addEventListener("click", closeDropdowns);
-  });
 
   document.querySelectorAll("form.of-form").forEach(function (form) {
     var status = form.querySelector("[role=status]");

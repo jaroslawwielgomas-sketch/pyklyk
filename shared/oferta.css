@@ -34,3 +34,29 @@ img[src="/assets/img/drink-bar-na-halloween.webp"]{
   object-fit:contain!important;
   border-radius:20px;
 }
+
+/* Mobile navigation: a fixed, softly rounded panel, animated on the compositor. */
+ .mobile-nav-cta{display:none}
+@media(max-width:760px){
+body.of-nav-open{overflow:hidden}body::before{content:"";position:fixed;inset:0;z-index:19;background:rgba(25,20,16,.48);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility 0s .28s}body.of-nav-open::before{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
+.of-header{-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .25s ease,box-shadow .25s ease}
+.of-nav{position:fixed;inset:var(--menu-top,90px) 12px auto auto;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:min(380px,calc(100% - 24px));max-height:calc(100dvh - var(--menu-top,90px) - 12px - env(safe-area-inset-bottom,0px));height:auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;gap:4px;padding:20px 14px;background:#FCF8F0;color:#2A241C;border:1px solid #E1D4BC;border-radius:24px;box-shadow:0 20px 55px rgba(32,23,16,.2);transform:translate3d(22px,-8px,0);opacity:0;visibility:hidden;pointer-events:none;transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .24s ease,visibility 0s .32s;}
+.of-nav::before{content:'MENU PYK ŁYK';display:block;padding:2px 14px 12px;color:#7A6F5C;font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.15em;}
+body.of-nav-open .of-nav{transform:translate3d(0,0,0);opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s;}
+.of-nav>a,.of-offer>summary{display:flex;align-items:center;min-height:48px;padding:11px 14px;border-radius:12px;color:#2A241C;font:600 16px/1.4 'Nunito Sans',system-ui,sans-serif;letter-spacing:0;text-decoration:none;transition:background .18s ease,color .18s ease;}
+.of-nav a:hover,.of-nav a:focus-visible,.of-offer>summary:hover{background:#EFE7D6;color:#6B4E37;}
+.of-offer>summary{list-style:none;justify-content:space-between;}
+.of-offer>summary::-webkit-details-marker{display:none;}
+.of-offer>summary::after{content:'+';font:400 22px/1 system-ui,sans-serif;margin-left:auto;}
+.of-offer[open]>summary::after{content:'−';}
+.of-subnav{position:static;width:auto;max-height:none;overflow:visible;margin:3px 4px 8px;padding:5px 8px;background:#F3EDE2;color:#2A241C;border:0;border-radius:14px;box-shadow:none;}
+.of-subnav a{display:flex;align-items:center;min-height:48px;padding:10px;font:500 14px/1.45 'Nunito Sans',system-ui,sans-serif;color:#554534;}
+.of-mobile-toggle{position:relative;display:block;flex-shrink:0;width:46px;height:46px;padding:0;border-radius:15px;background:#FCF8F0;border:1px solid #E1D4BC;color:#6B4E37;}
+.of-mobile-toggle span{position:absolute;left:13px;right:13px;height:2px;border-radius:2px;background:#6B4E37;transition:transform .25s ease,opacity .2s ease;}
+.of-mobile-toggle span:nth-child(1){top:16px;}.of-mobile-toggle span:nth-child(2){top:22px;}.of-mobile-toggle span:nth-child(3){top:28px;}
+body.of-nav-open .of-mobile-toggle span:nth-child(1){transform:translateY(6px) rotate(45deg);background:#6B4E37;}
+body.of-nav-open .of-mobile-toggle span:nth-child(2){opacity:0;}
+body.of-nav-open .of-mobile-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg);background:#6B4E37;}
+ .of-nav>.mobile-nav-cta{display:flex;background:#E81A41;color:#fff;justify-content:center;margin-top:8px;font-weight:700}
+}
+@media(prefers-reduced-motion:reduce){.of-nav,.of-mobile-toggle span,body::before{transition:none!important}}

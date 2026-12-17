@@ -355,27 +355,52 @@
     var toggle = document.querySelector("[data-nav-toggle]");
     var nav = document.querySelector("[data-nav]");
 
+
+    var mobileNav = window.matchMedia('(max-width: 880px)');
+    function closeDropdowns() { if (nav) nav.querySelectorAll('details').forEach(function(d) { d.open = false; }); }
+    function setNav(open, returnFocus) {
+      open = Boolean(open && mobileNav.matches && toggle && nav);
+      if (open && header) nav.style.setProperty('--menu-top', Math.ceil(header.getBoundingClientRect().bottom + 8) + 'px');
+      document.body.classList.toggle('nav-open', open);
+      if (toggle) { toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu'); }
+      if (nav) {
+        nav.classList.toggle('is-open', open);
+        nav.inert = mobileNav.matches && !open;
+        if (mobileNav.matches) nav.setAttribute('aria-hidden', String(!open)); else nav.removeAttribute('aria-hidden');
+      }
+      if (!open && (!mobileNav.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches)) closeDropdowns();
+      if (returnFocus && toggle) toggle.focus({preventScroll:true});
+    }
+    function closeNav(returnFocus) { setNav(false, returnFocus === true); }
     if (toggle && nav) {
-      toggle.addEventListener("click", function () {
-        var open = document.body.classList.toggle("nav-open");
-        toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      });
+      toggle.addEventListener('click', function() { setNav(toggle.getAttribute('aria-expanded') !== 'true'); });
+      nav.querySelectorAll('a').forEach(function(link) { link.addEventListener('click', function() { closeNav(); }); });
+      var onNavBreakpoint = function() { closeNav(); };
+      if (mobileNav.addEventListener) mobileNav.addEventListener('change', onNavBreakpoint); else mobileNav.addListener(onNavBreakpoint);
+      nav.addEventListener('transitionend', function(e) { if (e.target === nav && e.propertyName === 'transform' && !document.body.classList.contains('nav-open')) closeDropdowns(); });
+      setNav(false);
     }
-
-    // zamknięcie menu: klawisz Escape oraz klik w przyciemnione tło (poza panelem)
-    function closeNav() {
-      document.body.classList.remove("nav-open");
-      if (toggle) toggle.setAttribute("aria-expanded", "false");
-    }
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && document.body.classList.contains("nav-open")) closeNav();
+    document.addEventListener('click', function(e) {
+      if (document.body.classList.contains('nav-open') && !nav.contains(e.target) && !toggle.contains(e.target)) closeNav();
+      if (mobileNav.matches) return;
+      if (nav) nav.querySelectorAll('details[open]').forEach(function(d) { if (!d.contains(e.target)) d.open = false; });
     });
-    document.addEventListener("click", function (e) {
-      if (!document.body.classList.contains("nav-open")) return;
-      if ((nav && nav.contains(e.target)) || (toggle && toggle.contains(e.target))) return;
-      closeNav();
+    document.addEventListener('keydown', function(e) {
+      if (!document.body.classList.contains('nav-open')) {
+        if (e.key === 'Escape' && nav) nav.querySelectorAll('details[open]').forEach(function(d) { d.open = false; d.querySelector('summary').focus(); });
+        return;
+      }
+      if (e.key === 'Escape') { e.preventDefault(); closeNav(true); }
+      if (e.key === 'Tab') {
+        var items = [toggle].concat(Array.from(nav.querySelectorAll('a,summary,button'))).filter(function(el) { return el.getClientRects().length > 0; });
+        var index = items.indexOf(document.activeElement);
+        if (items.length) {
+          e.preventDefault();
+          var nextIndex = index < 0 ? (e.shiftKey ? items.length - 1 : 0) : (index + (e.shiftKey ? -1 : 1) + items.length) % items.length;
+          items[nextIndex].focus();
+        }
+      }
     });
-
     // Smooth-scroll kotwic ODPORNY na zmiany układu.
     // Zwykłe „policz cel raz i przewiń" zawodzi, gdy w trakcie przewijania doładują
     // się zdjęcia/fonty i strona urośnie (cel ucieka w dół → lądujemy za wysoko).
@@ -451,8 +476,7 @@
         var t = document.querySelector(id);
         if (!t) return;
         e.preventDefault();
-        document.body.classList.remove("nav-open");
-        if (toggle) toggle.setAttribute("aria-expanded", "false");
+        closeNav();
         goToAnchor(t);
       });
     });
