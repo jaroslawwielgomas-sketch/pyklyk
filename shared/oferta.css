@@ -60,3 +60,11 @@ body.of-nav-open .of-mobile-toggle span:nth-child(3){transform:translateY(-6px) 
  .of-nav>.mobile-nav-cta{display:flex;background:#E81A41;color:#fff;justify-content:center;margin-top:8px;font-weight:700}
 }
 @media(prefers-reduced-motion:reduce){.of-nav,.of-mobile-toggle span,body::before{transition:none!important}}
+
+/* Fit Blog alongside the existing contact and calculator actions on tablets. */
+@media(min-width:761px) and (max-width:930px){
+  .of-header-inner,.of-header-actions{gap:10px}
+  .of-nav{gap:12px;font-size:14px;white-space:nowrap}
+  .of-header-cta{padding:10px 12px;font-size:14px}
+  .of-logo img{width:72px;height:50px}
+}

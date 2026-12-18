@@ -42,3 +42,24 @@ body.nav-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg
   .offer-dropdown>summary{display:flex;}
   .offer-dropdown>summary::after{display:block;position:static;width:auto;height:auto;background:none;transform:none;border-radius:0;}
 }
+
+/* Keep all nine menu items, phone and pricing action on one line. */
+@media(min-width:881px){
+  .hdr__inner{gap:1rem}
+  .hdr__actions,.nav__link{white-space:nowrap}
+  .nav__link{padding-inline:clamp(.36rem,calc(2.4vw - 1.28rem),.72rem)}
+  .nav__link::after{left:.45rem;right:.45rem}
+}
+@media(min-width:881px) and (max-width:980px){
+  .hdr__inner{gap:.65rem}
+  .nav__link{padding-inline:.26rem;font-size:.88rem}
+}
+@media(min-width:1121px) and (max-width:1240px){
+  .hdr__inner,.hdr__actions{gap:.7rem}
+  .hdr__cta{padding-inline:.9rem}
+  .nav__link{padding-inline:.4rem;font-size:.91rem}
+}
+
+/* Kotwica pod stałym nagłówkiem strony głównej. */
+#style-baru{scroll-margin-top:106px}
+@media(max-width:1120px){.section[id]{scroll-margin-top:44px}}
