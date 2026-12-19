@@ -1282,20 +1282,21 @@
 
           <div class="pyk-breakdown" id="priceBreakdown"></div>
 
-          <div class="pyk-contact-next"><h3>Sprawdź dostępność terminu</h3><p>Zapytaj o swój termin lub zadzwoń — omówimy szczegóły oferty.</p></div>
+          <div class="pyk-contact-next"><h3>Sprawdź dostępność terminu</h3><p>Wyślij niezobowiązujące zapytanie. Odpowiemy na podany adres e-mail.</p></div>
           <div class="pyk-field pyk-lead-description">
             <label for="leadEventDescription">Opisz krótko swoje wydarzenie <span class="pyk-muted">(opcjonalnie)</span></label>
             <textarea class="pyk-input" id="leadEventDescription" rows="4" placeholder="Np. wesele w plenerze, przyjazd gości około 18:00, zależy nam na bezalkoholowych drinkach dla dzieci..."></textarea>
           </div>
 
           <div class="pyk-actions pyk-summary-actions">
-            <button class="pyk-button pyk-button-primary" type="button" id="likeOfferBtn">Wyślij zapytanie o dostępność terminu</button>
+            <button class="pyk-button pyk-button-primary" type="button" id="likeOfferBtn">TAK, sprawdź dostępność</button>
+            <a id="fullOfferPdf" style="grid-column:1/-1;text-align:center;padding:12px;color:var(--pyk-gold-dark);text-decoration:underline" href="/assets/pdf/oferta-weselna-pyk-lyk.pdf?v=20261207-oferta" download="Oferta-weselna-Pyk-Lyk.pdf">Pobierz pełną ofertę weselną (PDF)</a>
             <div class="pyk-summary-contact-actions">
               <a class="pyk-button pyk-button-call" href="tel:+48513595540" aria-label="Zadzwoń pod numer 513 595 540">
                 <span class="pyk-call-label">Zadzwoń</span>
                 <span class="pyk-call-number">513 595 540</span>
               </a>
-              <button class="pyk-button pyk-button-quiet" type="button" id="pdfOfferBtn">Zapisz PDF</button>
+              <button class="pyk-button pyk-button-quiet" type="button" id="pdfOfferBtn">Zapisz wycenę PDF</button>
             </div>
             <button class="pyk-button pyk-button-secondary pyk-individual-button" type="button" id="individualQuoteBtn">Potrzebujesz innego zakresu? Poproś o wycenę indywidualną</button>
           </div>
@@ -1643,6 +1644,40 @@
         form.addEventListener("input", handleInput);
         form.addEventListener("change", handleInput);
         likeOfferBtn.addEventListener("click", handleLikeOffer);
+        document.querySelector("#fullOfferPdf").addEventListener("click", () => {
+          window.PykAnalytics?.track("wedding_offer_pdf", "calculator");
+        });
+        const callbackForm = document.querySelector("#callbackForm");
+        if (callbackForm) {
+          const title = document.querySelector("#callbackTitle");
+          const copy = document.querySelector(".pyk-callback-copy");
+          const availability = document.createElement("button");
+          availability.type = "button";
+          availability.id = "callbackAvailability";
+          availability.className = "pyk-button pyk-button-primary";
+          availability.style.cssText = "width:100%;margin-bottom:14px";
+          availability.textContent = "TAK, sprawdź dostępność";
+          callbackForm.prepend(availability);
+          const refreshPrompt = () => {
+            const requested = !offerSuccessMessage.hidden || callbackForm.hidden;
+            availability.hidden = requested;
+            title.textContent = requested ? "Kontakt telefoniczny" : "Sprawdzić dostępność terminu?";
+            copy.textContent = callbackForm.hidden ? "" : requested ? "Chcecie omówić wycenę? Zostawcie numer telefonu." : "Odpowiemy e-mailem. Zapytanie jest niezobowiązujące.";
+            callbackForm.querySelector("label").textContent = requested ? "Numer telefonu" : "Wolicie rozmowę? Podajcie numer telefonu";
+          };
+          const observer = new MutationObserver(refreshPrompt);
+          for (const element of [callbackForm, offerSuccessMessage]) {
+            observer.observe(element, {attributes:true, attributeFilter:["hidden"]});
+          }
+          refreshPrompt();
+          availability.addEventListener("click", () => {
+            const close = document.querySelector("#callbackClose");
+            if (document.querySelector("#callbackSubmit").disabled || likeOfferBtn.disabled) return;
+            close.click();
+            likeOfferBtn.focus();
+            likeOfferBtn.click();
+          });
+        }
         individualQuoteBtn.addEventListener("click", openIndividualModal);
         sendIndividualBtn.addEventListener("click", handleIndividualOffer);
         closeIndividualBtn.addEventListener("click", closeIndividualModal);
@@ -2041,7 +2076,7 @@
         offerSuccessMessage.hidden = true;
         offerSuccessMessage.classList.remove("is-visible");
         likeOfferBtn.disabled = false;
-        likeOfferBtn.textContent = "Wyślij zapytanie o dostępność terminu";
+        likeOfferBtn.textContent = "TAK, sprawdź dostępność";
       }
 
       function showOfferSuccess() {
@@ -2293,6 +2328,7 @@
         if (quote !== lastQuote) return;
         if (saved) {
           showOfferSuccess();
+          window.PykCallback.suspend();
         } else {
           resetOfferSuccess();
           window.alert(leadUnconfirmedMessage);
