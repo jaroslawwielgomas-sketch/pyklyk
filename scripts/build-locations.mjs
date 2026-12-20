@@ -1,10 +1,11 @@
+import { reviewSection, reviewStyle } from './facebook-reviews.mjs';
 // Run: node scripts/build-locations.mjs
 // Static HTML keeps the offer, images and footer links available without JavaScript.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { locations } from './locations.mjs';
-import { regionalDetails, fartherCities, travelReassurance, galleryFor, reviewsFor } from './location-details.mjs';
+import { regionalDetails, fartherCities, travelReassurance, galleryFor } from './location-details.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => readFileSync(resolve(root, p), 'utf8');
@@ -95,7 +96,6 @@ for (const [locationIndex, l] of locations.entries()) {
   const photoUpdates = {"lodz": {"index": 0, "photo": {"file": "barman-na-wesele-z-goscmi", "alt": "Barman Pyk Łyk z parą gości trzymających koktajle na przyjęciu", "caption": "Chwile przy koktajlach podczas przyjęcia.", "width": 1050, "height": 1400}}, "garwolin": {"index": 0, "photo": {"file": "drinki-na-wesele-mojito", "alt": "Mojito z miętą i kruszonym lodem oraz kolorowe koktajle na barze", "caption": "Mojito i kolorowe koktajle przygotowane przy barze.", "width": 647, "height": 1400}}, "plock": {"index": 2, "photo": {"file": "owocowe-drinki-na-wesele", "alt": "Trzy owocowe koktajle z ozdobami z owoców", "caption": "Owocowe koktajle z dekoracjami.", "width": 749, "height": 1400}}, "pruszkow": {"index": 0, "photo": {"file": "koktajl-weselny-z-dekoracja", "alt": "Kremowy koktajl z dekoracją z cytrusów na tle sali weselnej", "caption": "Koktajl z dekoracją z cytrusów.", "width": 799, "height": 1400}}};
   const update = photoUpdates[l.slug];
   if (update) images[update.index] = update.photo;
-  const selectedReviews = reviewsFor(l.slug);
   const body = `
 ${header}
 <main id="tresc">
@@ -110,7 +110,7 @@ ${header}
     <p class="of-hero-note">${esc(l.city)} i okolice · Dojeżdżamy z Warszawy</p>
   </div>${photo('para-mloda-przy-drewnianym-drink-barze','Para młoda przy drewnianym drink barze Pyk Łyk',{hero:true,responsive:true})}</section>
   <div class="of-proof"><span><strong>12 lat</strong> doświadczenia za barem</span><span><strong>1000+</strong> zrealizowanych imprez</span><span><strong>150+</strong> opinii na Facebooku i Wesele z Klasą</span></div>
-  <section class="loc-reviews" aria-labelledby="opinie-tytul"><h2 id="opinie-tytul">Opinie klientów o Pyk Łyk</h2><p class="of-small">Fragmenty opinii z serwisu Wesele z Klasą. Pełne wpisy znajdziesz pod linkami.</p><div class="loc-review-list">${selectedReviews.map(review => `<article class="loc-review-card"><h3>${esc(review.author)}</h3><blockquote style="margin:0 0 1rem">„${esc(review.text)}”</blockquote><p class="loc-review-source">${esc(review.city)} · ${esc(review.date)}<br><a href="${esc(review.url)}" target="_blank" rel="noopener">Przeczytaj opinię w Wesele z Klasą</a></p></article>`).join('')}</div></section>
+  ${reviewSection(l.slug, esc)}
 </div>
 <section id="pyk-conversation" aria-label="Zaplanujmy bar na Twoją imprezę"></section>
 ${section(region.heading || l.heading,`<div class="of-prose">${l.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}${relatedText}</div>`)}
@@ -143,7 +143,7 @@ ${footer}
 <script type="application/ld+json">${json(schema)}</script>
 <noscript><style>@media(max-width:760px){.of-nav{display:flex}.of-mobile-toggle{display:none}}</style></noscript>
 <script src="/shared/attribution.js"></script>
-</head><body class="loc-page">`;
+${reviewStyle}</head><body class="loc-page">`;
   const dir = pathFor(l).slice(1);
   mkdirSync(resolve(root, dir), {recursive:true});
   write(`${dir}index.html`, addFooter(head + body + '</body></html>\n', 'of-wrap', l.slug));
