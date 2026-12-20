@@ -1365,7 +1365,8 @@
   </div>
 
   <script src="/czarna-lista-konkurencji.min.js?v=e512e4d2097b"></script>
-  <script src="/kalkulator/kontakt-telefoniczny.min.js?v=2148e1676eb0"></script>
+  <script src="/kalkulator/pomiar-wyceny.min.js?v=93df1c2e096d"></script>
+  <script src="/kalkulator/kontakt-telefoniczny.min.js?v=43918a27fc01"></script>
   <script src="/kalkulator/przebieg-wyceny.min.js?v=0da25ad1659f"></script>
   <script>
     (() => {
@@ -2219,11 +2220,17 @@
           capture = { leadId: buildLeadId(quote, eventName), callbackToken: Array.from(random, byte => byte.toString(16).padStart(2, "0")).join(""), saved: false, pending: null };
           quoteCaptures.set(key, capture);
         }
+        if (eventName === "quote_unlocked") {
+          try { window.PykQuoteTiming?.shown(capture, CONFIG.leadEndpointUrl); } catch (_) {}
+        }
         if (capture.saved) return true;
         if (capture.pending) return capture.pending;
         capture.pending = postLead({ event: eventName, quote, leadId: capture.leadId, callbackToken: capture.callbackToken });
         try {
           capture.saved = await capture.pending;
+          if (capture.saved && eventName === "quote_unlocked") {
+            try { window.PykQuoteTiming?.saved(capture); } catch (_) {}
+          }
           if (capture.saved && ["quote_unlocked", "custom_quote_requested"].includes(eventName)) window.PykAnalytics?.track("generate_lead", "calculator");
           return capture.saved;
         } finally {

@@ -5,6 +5,7 @@
   const id = 'G-DXDJ0NEXCQ';
   const key = 'pyk-analytics-consent-v1';
   const lifetime = 180 * 86400000;
+  let timingBox;
   let allowed = false, loaded = false, panel, settings;
   const events = new Set(['phone_prompt_view', 'generate_lead', 'callback_declined', 'callback_closed', 'phone_click', 'email_click', 'calculator_start', 'calculator_step', 'quote_view', 'phone_submit', 'phone_prompt_dismiss']);
   const sources = new Set(['conversation', 'calculator', 'website']);
@@ -56,7 +57,8 @@
     }
   }
   function choose(value) {
-    try { localStorage.setItem(key, JSON.stringify({allowed: value, at: Date.now()})); } catch (_) {}
+    try { localStorage.setItem(key, JSON.stringify({allowed: value, at: Date.now(), quoteTiming: value && timingBox.checked})); } catch (_) {}
+    window.dispatchEvent(new Event('pyk-consent-change'));
     panel.hidden = true;
     settings.focus({preventScroll: true});
     apply(value);
@@ -77,7 +79,7 @@
     shadow.innerHTML = `<style>
       :host{position:relative;z-index:2147483000;font:14px/1.5 system-ui,sans-serif;color:#2a241c}
       *{box-sizing:border-box}[hidden]{display:none!important}
-      section{position:fixed;bottom:20px;left:16px;right:16px;margin:auto;max-width:640px;padding:20px;background:#fcf8f0;border:1px solid #dac9ac;border-radius:16px;box-shadow:0 6px 36px #0003}
+      section{max-height:90vh;overflow:auto;position:fixed;bottom:20px;left:16px;right:16px;margin:auto;max-width:640px;padding:20px;background:#fcf8f0;border:1px solid #dac9ac;border-radius:16px;box-shadow:0 6px 36px #0003}
       h2{font-size:19px;line-height:1.3;margin:0 0 8px}p{margin:0 0 14px}a{color:inherit}
       .actions{display:flex;gap:12px}button{font:inherit;cursor:pointer;border:1px solid #75542d;border-radius:8px;min-height:44px;background:#fffdf8;color:#2a241c;padding:10px 16px}
       .actions button{flex:1}button:focus-visible,a:focus-visible{outline:3px solid #e81a41;outline-offset:3px}
@@ -88,11 +90,22 @@
     <button id="settings" type="button">Ustawienia statystyk</button>
     <section aria-label="Zgoda na statystyki" hidden><h2>Pomóż nam ulepszać stronę</h2>
     <p>Za Twoją zgodą użyjemy Google Analytics, by sprawdzać odwiedziny i działanie formularzy. Wybór jest dobrowolny i możesz go zmienić. <a href="/polityka-prywatnosci.html">Polityka prywatności</a>.</p>
+    <label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:14px"><input type="checkbox" id="timing" autocomplete="off" style="flex:none;width:18px;height:18px">Dodatkowo zgadzam się, by Pyk Łyk przez 12 godzin mierzył czas w kalkulatorze i liczbę zmian oraz przeliczeń i przypisał te dane do mojego zapytania, aby ocenić zainteresowanie ofertą. Opcjonalne.</label>
     <div class="actions"><button id="decline" type="button">Bez statystyk</button><button id="accept" type="button">Zgadzam się</button></div></section>`;
     document.body.append(host);
     panel = shadow.querySelector('section');
     settings = shadow.getElementById('settings');
-    settings.onclick = () => { panel.hidden = !panel.hidden; if (!panel.hidden) shadow.getElementById('decline').focus(); };
+    timingBox = shadow.getElementById('timing');
+    timingBox.checked = false;
+    settings.onclick = () => {
+      if (panel.hidden) {
+        timingBox.checked = false;
+        try {
+          const saved = JSON.parse(localStorage.getItem(key));
+          timingBox.checked = !!(saved?.allowed && saved.quoteTiming && Date.now()-saved.at < 43200000);
+        } catch (_) {}
+      }
+      panel.hidden = !panel.hidden; if (!panel.hidden) shadow.getElementById('decline').focus(); };
     shadow.getElementById('decline').onclick = () => choose(false);
     shadow.getElementById('accept').onclick = () => choose(true);
     const saved = read();
@@ -104,7 +117,7 @@
       if (link) window.PykAnalytics.track('phone_click', location.pathname.startsWith('/kalkulator') ? 'calculator' : 'website');
     });
     window.addEventListener('storage', event => {
-      if (event.key !== key) return;
+      if (event.key !== key && event.key !== null) return;
       const value = read(); panel.hidden = value !== null; apply(value === true);
     });
   }
