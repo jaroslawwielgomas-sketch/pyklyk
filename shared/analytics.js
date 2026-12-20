@@ -5,7 +5,7 @@
   const id = 'G-DXDJ0NEXCQ';
   const key = 'pyk-analytics-consent-v1';
   const lifetime = 180 * 86400000;
-  let timingBox, gaBox, options, actions;
+  let timingBox, mailBox, gaBox, options, actions;
   let allowed = false, loaded = false, panel, settings;
   const events = new Set(['phone_prompt_view', 'generate_lead', 'callback_declined', 'callback_closed', 'phone_click', 'email_click', 'calculator_start', 'calculator_step', 'quote_view', 'phone_submit', 'phone_prompt_dismiss']);
   const sources = new Set(['conversation', 'calculator', 'website']);
@@ -21,9 +21,16 @@
       const age = Date.now() - c.at;
       if (!Number.isSafeInteger(c.at) || !(age >= 0 && age < lifetime) || typeof c.allowed !== 'boolean') return null;
       const at = c.timingAt ?? c.at;
-      const valid = Number.isSafeInteger(at) && Date.now() >= at && Date.now() - at < 43200000;
-      return {ga:c.allowed, timingAt:c.quoteTiming === true && (c.version === 2 || c.allowed) && valid ? at : 0};
+      const fresh = time => Number.isSafeInteger(time) && Date.now() >= time && Date.now()-time < 2592000000;
+      return {ga:c.allowed, timingAt:c.version===3 && c.quoteTiming===true && fresh(at) ? at : 0,
+        pdfAt:c.version===3 && fresh(c.pdfAt) ? c.pdfAt : 0};
     } catch (_) { return null; }
+  }
+  function cleanRefs(saved) {
+    try {
+      if (!saved?.timingAt) localStorage.removeItem('pyk-last-quote-v3');
+      if (!saved?.pdfAt) localStorage.removeItem('pyk-pdf-v3');
+    } catch (_) {}
   }
   function clearCookies() {
     const host = location.hostname.split('.');
@@ -60,14 +67,17 @@
       if (loaded) location.reload();
     }
   }
-  function choose(value, timing) {
+  function choose(value, timing, mail) {
     const now = Date.now();
-    const timingAt = timing ? (read()?.timingAt || now) : 0;
+    const was = read();
+    const timingAt = timing ? (was?.timingAt || now) : 0;
+    const pdfAt = mail ? (was?.pdfAt || now) : 0;
     try {
-      localStorage.setItem(key, JSON.stringify({version:2,allowed:value,at:now,quoteTiming:timing,timingAt}));
+      localStorage.setItem(key, JSON.stringify({version:3,allowed:value,at:now,quoteTiming:timing,timingAt,pdfAt}));
     } catch (_) {
       try { localStorage.removeItem(key); } catch (_) {}
     }
+    cleanRefs(read());
     window.dispatchEvent(new Event('pyk-consent-change'));
     panel.hidden = true;
     settings.focus({preventScroll: true});
@@ -110,7 +120,7 @@
     </style>
     <button id="settings" type="button">Ustawienia statystyk</button>
     <section aria-label="Zgoda na statystyki" hidden><h2>Pomóż nam ulepszać stronę</h2>
-    <p>Za Twoją zgodą używamy Google Analytics, by ulepszać stronę. Możemy też połączyć czas w kalkulatorze i liczbę zmian wyceny z Twoim zapytaniem, by ocenić zainteresowanie ofertą. Wybór nie wpływa na cenę. <a href="/polityka-prywatnosci.html">Polityka prywatności</a></p>
+    <p>Za Twoją zgodą używamy Google Analytics. Przez 30 dni możemy też łączyć z Twoim zapytaniem czas w kalkulatorze, ceny, zmiany pakietów, powroty i kliknięcia w link do PDF z e-maila, by ocenić zainteresowanie ofertą. Wybór nie wpływa na cenę. <a href="/polityka-prywatnosci.html">Polityka prywatności</a></p>
     <div id="actions" class="actions">
       <button id="accept" type="button">Akceptuję wszystko</button>
       <button id="decline" type="button">Odrzucam wszystko</button>
@@ -118,7 +128,8 @@
     </div>
     <div id="options" hidden>
       <label><input id="ga" type="checkbox" autocomplete="off"><span><strong>Google Analytics</strong><br>Statystyki odwiedzin, źródeł ruchu i działania formularzy.</span></label>
-      <label><input id="timing" type="checkbox" autocomplete="off"><span><strong>Pomiar przy Twoim zapytaniu</strong><br>Przez 12 godzin mierzymy czas przed i po wycenie, widoczność pakietów oraz liczbę zmian i przeliczeń. Wyniki zapisujemy przy Twoim zapytaniu.</span></label>
+      <label><input id="timing" type="checkbox" autocomplete="off"><span><strong>Analiza zainteresowania ofertą</strong><br>Przez 30 dni zapisujemy przy zapytaniu czas, wyświetlone ceny i pakiety, zmiany, przeliczenia oraz powroty z tej przeglądarki.</span></label>
+      <label><input id="mail" type="checkbox" autocomplete="off"><span><strong>Analiza interakcji z ofertą e-mail</strong><br>Przez 30 dni zliczamy przy zapytaniu kliknięcia linku do PDF w tej przeglądarce. Nie mierzymy otwarć wiadomości.</span></label>
       <div class="actions"><button type="button" id="save">Zapisz wybór</button><button type="button" id="back">Wróć</button></div>
     </div></section>`;
     document.body.append(host);
@@ -126,6 +137,7 @@
     settings = shadow.getElementById('settings');
     const byId = id => shadow.getElementById(id);
     timingBox = byId('timing');
+    mailBox = byId('mail');
     gaBox = byId('ga');
     options = byId('options');
     actions = byId('actions');
@@ -136,6 +148,7 @@
         const saved = read();
         gaBox.checked = !!saved?.ga;
         timingBox.checked = !!saved?.timingAt;
+        mailBox.checked = !!saved?.pdfAt;
         gaBox.focus({preventScroll:true});
       }
     }
@@ -146,13 +159,14 @@
         byId('custom').focus({preventScroll:true});
       }
     };
-    byId('decline').onclick = () => choose(false,false);
-    byId('accept').onclick = () => choose(true,true);
+    byId('decline').onclick = () => choose(false,false,false);
+    byId('accept').onclick = () => choose(true,true,true);
     byId('custom').onclick = () => view(true);
     byId('back').onclick = () => { view(false); byId('custom').focus(); };
-    byId('save').onclick = () => choose(gaBox.checked,timingBox.checked);
+    byId('save').onclick = () => choose(gaBox.checked,timingBox.checked,mailBox.checked);
     function refresh() {
       const saved = read();
+      cleanRefs(saved);
       view(false);
       panel.hidden = saved !== null;
       apply(!!saved?.ga);

@@ -1365,8 +1365,8 @@
   </div>
 
   <script src="/czarna-lista-konkurencji.min.js?v=e512e4d2097b"></script>
-  <script src="/kalkulator/pomiar-wyceny.min.js?v=4f3807cb71c5"></script>
-  <script src="/kalkulator/kontakt-telefoniczny.min.js?v=91c90f76cef8"></script>
+  <script src="/kalkulator/pomiar-wyceny.min.js?v=2bffc647088c"></script>
+  <script src="/kalkulator/kontakt-telefoniczny.min.js?v=0eaf2141c3de"></script>
   <script src="/kalkulator/przebieg-wyceny.min.js?v=0da25ad1659f"></script>
   <script>
     (() => {
@@ -2221,11 +2221,14 @@
           quoteCaptures.set(key, capture);
         }
         if (eventName === "quote_unlocked") {
-          try { window.PykQuoteTiming?.shown(capture, CONFIG.leadEndpointUrl); } catch (_) {}
+          try {
+            if (!capture.saved && !capture.pending) window.PykQuoteTiming?.prepare(capture);
+            window.PykQuoteTiming?.shown(capture, CONFIG.leadEndpointUrl, quote);
+          } catch (_) {}
         }
         if (capture.saved) return true;
         if (capture.pending) return capture.pending;
-        capture.pending = postLead({ event: eventName, quote, leadId: capture.leadId, callbackToken: capture.callbackToken });
+        capture.pending = postLead({ event: eventName, quote, measure:capture.measure, leadId: capture.leadId, callbackToken: capture.callbackToken });
         try {
           capture.saved = await capture.pending;
           if (capture.saved && eventName === "quote_unlocked") {
@@ -2242,6 +2245,7 @@
         if (!CONFIG.leadEndpointUrl) return false;
         try {
           const lead = {
+            ...payload.measure,
             createdAt: new Date().toISOString(),
             leadId: payload.leadId || buildLeadId(payload.quote, payload.event),
             callbackToken: payload.callbackToken || "",

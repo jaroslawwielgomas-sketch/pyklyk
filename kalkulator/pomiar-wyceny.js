@@ -1,4 +1,4 @@
-// Aggregate seconds only. Never send these measurements to GA or persist them locally.
+// No contact details in browser storage or GA. Keep only expiring reference IDs.
 (function () {
   'use strict';
   const key = 'pyk-analytics-consent-v1';
@@ -12,9 +12,46 @@
       const c = JSON.parse(localStorage.getItem(key));
       const at = c.timingAt ?? c.at;
       const age = Date.now() - at;
-      const valid = typeof c.allowed === 'boolean' && (c.version === 2 || c.allowed);
-      return valid && Number.isSafeInteger(at) && c.quoteTiming === true && age >= 0 && age < 43200000 ? at : 0;
+      const valid = typeof c.allowed === 'boolean' && (c.version === 3 || c.version === 2 || c.allowed);
+      return valid && Number.isSafeInteger(at) && c.quoteTiming === true && age >= 0 && age < (c.version === 3 ? 2592000000 : 43200000) ? at : 0;
     } catch (_) { return 0; }
+  }
+  const fresh = time => Number.isSafeInteger(time) && Date.now() >= time && Date.now()-time < 2592000000;
+  const makeId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+  function prepare(capture) {
+    try {
+      const c=JSON.parse(localStorage.getItem(key));
+      if (c?.version!==3) return {};
+      const fields={measureVersion:'3'};
+      if (permission()) {
+        fields.visitId=makeId();
+        fields.quoteAt=c.timingAt;
+      }
+      if (fresh(c.pdfAt)) {
+        const ids=JSON.parse(localStorage.getItem('pyk-pdf-v3'));
+        const list=ids?.at===c.pdfAt && Array.isArray(ids.list) ? ids.list.slice(-29) : [];
+        const id=makeId();
+        localStorage.setItem('pyk-pdf-v3',JSON.stringify({at:c.pdfAt,list:[...list,id]}));
+        fields.pdfAt=c.pdfAt;
+        fields.pdfId=id;
+      }
+      capture.measure=fields;
+      return fields;
+    } catch (_) {return {};}
+  }
+  function returnVisit() {
+    try {
+      const c=JSON.parse(localStorage.getItem(key));
+      if (c?.version!==3 || !permission() || document.hidden) return;
+      const prev=JSON.parse(localStorage.getItem('pyk-last-quote-v3'));
+      if (prev?.at!==c.timingAt || !/^[a-f0-9]{32}$/.test(prev.ref) || Date.now()-prev.seen<1800000) return;
+      const body=new URLSearchParams({event:'return_v3',choice:'measure_only',ref:prev.ref,granted:prev.at});
+      fetch('https://script.google.com/macros/s/AKfycby92vAPUN6wxz-xKTmJr7MyxOrtNgO1EZdtyvnlEJYyma8RBZ-1WXul_42qZv7q0LMsqg/exec',{method:'POST',body,credentials:'omit',keepalive:true,referrerPolicy:'no-referrer'})
+        .then(r=>r.json()).then(r=>{
+          if (r.received && permission()===prev.at && JSON.parse(localStorage.getItem('pyk-last-quote-v3'))?.ref===prev.ref)
+            localStorage.setItem('pyk-last-quote-v3',JSON.stringify({...prev,seen:Date.now()}));
+        }).catch(()=>{});
+    } catch (_) {}
   }
   function tick() {
     if (!stamp || stamp !== permission()) return false;
@@ -37,11 +74,13 @@
       packageSec: Math.min(sec(record.pack), sec(record.before)+sec(record.after)),
       rechecks: Math.min(record.rechecks,500), changes: Math.min(record.changes,1000)
     };
+    const extended=record.capture.measure?.quoteAt===stamp;
+    if (extended) metrics.priceHistory=JSON.stringify(record.history);
     const signature = JSON.stringify(metrics);
     if (signature === record.sent) return;
     record.sent = signature;
     const body = new URLSearchParams({
-      event:'quote_timing_v1', choice:'timing_only', timingConsent:'v1', agreedAt:stamp,
+      event:'quote_timing_v1', choice:'timing_only', timingConsent:extended?'v3':'v1', agreedAt:stamp,
       leadId:record.capture.leadId, callbackToken:record.capture.callbackToken, ...metrics
     });
     // The non-action choice makes a previous CRM version ignore this request on rollback.
@@ -109,7 +148,8 @@
   window.addEventListener('storage',sync);
   window.addEventListener('pyk-consent-change',sync);
   window.PykQuoteTiming = {
-    shown(capture,endpoint) {
+    prepare,
+    shown(capture,endpoint,quote) {
       sync();
       if (!tick()) return;
       if (current && current.capture !== capture) detach();
@@ -119,13 +159,25 @@
         current=record;
         changed();
       } else {
-        current={capture,endpoint,stamp,before,after:0,pack:packageBefore,identity:identity(),config:config(),changes:0,rechecks:0};
+        current={history:[],capture,endpoint,stamp,before,after:0,pack:packageBefore,identity:identity(),config:config(),changes:0,rechecks:0};
         records.set(capture,current);
+      }
+      if (capture.measure?.quoteAt===stamp && quote) {
+        current.history.push([Number(quote.total),quote.selectedPackages.map(p=>p.id)]);
+        if(current.history.length>30) current.history.shift();
       }
       before = packageBefore = 0;
       flush(current);
     },
-    saved(capture) { if (tick()) flush(records.get(capture)); }
+    saved(capture) {
+      if (!tick()) return;
+      flush(records.get(capture));
+      if (capture.measure?.quoteAt===stamp) {
+        try {localStorage.setItem('pyk-last-quote-v3',JSON.stringify({at:stamp,ref:capture.measure.visitId,seen:Date.now()}));} catch (_) {}
+      }
+    }
   };
   sync();
+  if (document.hidden) document.addEventListener('visibilitychange',returnVisit,{once:true});
+  else returnVisit();
 })();
