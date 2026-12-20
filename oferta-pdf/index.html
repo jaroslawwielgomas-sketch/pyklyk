@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Oferta weselna PDF | Pyk Łyk</title>
+<style>body{margin:12vh auto;padding:24px;max-width:38rem;color:#392c20;background:#fcf8f0;font:18px/1.6 system-ui}a{color:#176040}</style>
+</head><body><main><h1>Oferta weselna Pyk Łyk</h1>
+<p><a id="pdf" href="https://pyklyk.pl/assets/pdf/oferta-weselna-pyk-lyk.pdf?v=20261207-oferta">Otwórz ofertę w PDF</a></p></main>
+<script>
+(function(){
+  function openOffer(){
+    if (document.visibilityState==='prerender' || document.prerendering) return;
+    try {
+      const c=JSON.parse(localStorage.getItem('pyk-analytics-consent-v1'));
+      const age=Date.now()-c.pdfAt;
+      if(c.version===3 && Number.isSafeInteger(c.pdfAt) && age>=0 && age<2592000000){
+        const ref=location.hash.slice(1);
+        const ids=JSON.parse(localStorage.getItem('pyk-pdf-v3'));
+        if(/^[a-f0-9]{32}$/.test(ref)&&ids.at===c.pdfAt&&ids.list.includes(ref)){
+          const body=new URLSearchParams({event:'offer_pdf_v3',choice:'measure_only',ref,granted:c.pdfAt});
+          fetch('https://script.google.com/macros/s/AKfycby92vAPUN6wxz-xKTmJr7MyxOrtNgO1EZdtyvnlEJYyma8RBZ-1WXul_42qZv7q0LMsqg/exec',{method:'POST',body,credentials:'omit',keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{});
+        }
+      }
+    } catch (_) {}
+    location.replace(document.getElementById('pdf').href);
+  }
+  if(document.prerendering) document.addEventListener('prerenderingchange',openOffer,{once:true});
+  else openOffer();
+})();
+</script></body></html>
