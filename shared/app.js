@@ -194,7 +194,8 @@
       var g = function (n) { return (f.elements[n] && f.elements[n].value || "").trim(); };
       return {
         termin: g("termin"), typ: g("typ"), goscie: g("goscie"), miejscowosc: g("miejscowosc"), wojewodztwo: g("wojewodztwo"),
-        imie: g("imie"), email: g("email"), telefon: g("telefon"), wiadomosc: g("wiadomosc")
+        imie: g("imie"), email: g("email"), telefon: g("telefon"), wiadomosc: g("wiadomosc"),
+        strona_zapytania: window.PykAttribution?.leadUrl() || location.origin + location.pathname
       };
     }
 

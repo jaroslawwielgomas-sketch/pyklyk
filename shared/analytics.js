@@ -42,7 +42,7 @@
       if (!loaded) {
         loaded = true;
         window.gtag('js', new Date());
-        window.gtag('config', id, {page_location: location.origin + location.pathname});
+        window.gtag('config', id, {page_location: location.origin + location.pathname, ...(window.PykAttribution?.analyticsCampaign() || {})});
         const script = document.createElement('script');
         script.async = true;
         script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;

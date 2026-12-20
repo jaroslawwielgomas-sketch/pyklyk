@@ -142,6 +142,7 @@ ${footer}
 <link rel="stylesheet" href="/shared/oferta.css?v=20261214-full-photos-2">${css}
 <script type="application/ld+json">${json(schema)}</script>
 <noscript><style>@media(max-width:760px){.of-nav{display:flex}.of-mobile-toggle{display:none}}</style></noscript>
+<script src="/shared/attribution.js"></script>
 </head><body class="loc-page">`;
   const dir = pathFor(l).slice(1);
   mkdirSync(resolve(root, dir), {recursive:true});

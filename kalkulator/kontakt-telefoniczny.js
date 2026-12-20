@@ -103,7 +103,7 @@
     const q = ctx.quote;
     const payload = {event,leadId:ctx.leadId,callbackToken:ctx.token,email:q.email,phone,
       date:q.date,location:q.location,guests:q.guests,distance:q.distance,bar:q.bar,total:q.total,
-      packages:q.selectedPackages.map(p=>p.shortName).join(", "),pageUrl:location.href};
+      packages:q.selectedPackages.map(p=>p.shortName).join(", "),pageUrl:window.PykAttribution?.leadUrl(true)||location.href};
     try {
       const response = await fetch(ctx.endpoint,{method:"POST",body:new URLSearchParams(payload),
         signal:AbortSignal.timeout(20000),keepalive:true});
@@ -166,4 +166,4 @@
 
 
 /* Shared statistics loader; analytics.js handles consent before contacting Google. */
-(function(){if(window.PykAnalytics||document.querySelector('script[data-pyk-analytics-loader]'))return;var s=document.createElement('script');s.src='/shared/analytics.js?v=20261216-events';s.setAttribute('data-pyk-analytics-loader','');document.head.append(s);})();
+(function(){if(window.PykAnalytics||document.querySelector('script[data-pyk-analytics-loader]'))return;var s=document.createElement('script');s.src='/shared/analytics.js?v=20261220-attribution';s.setAttribute('data-pyk-analytics-loader','');document.head.append(s);})();

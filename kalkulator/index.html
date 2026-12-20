@@ -1110,6 +1110,7 @@
     @keyframes pykTwinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
     @media(prefers-reduced-motion:reduce){.pyk-lights span{animation:none;opacity:.7;transform:none}}
   </style>
+<script src="/shared/attribution.min.js?v=75947a6a1314"></script>
 </head>
 <body>
 <div class="pyk-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -1364,7 +1365,7 @@
   </div>
 
   <script src="/czarna-lista-konkurencji.min.js?v=e512e4d2097b"></script>
-  <script src="/kalkulator/kontakt-telefoniczny.min.js?v=4d02ae618777"></script>
+  <script src="/kalkulator/kontakt-telefoniczny.min.js?v=2148e1676eb0"></script>
   <script src="/kalkulator/przebieg-wyceny.min.js?v=0da25ad1659f"></script>
   <script>
     (() => {
@@ -2253,7 +2254,7 @@
             note: [buildLeadNote(payload.quote, payload.event), offerRequestAt ? `Prośba o przesłanie wyceny i kontakt w sprawie oferty: ${offerRequestAt}` : ""].filter(Boolean).join("\n"),
             feedback: payload.feedback || "",
             source: "kalkulator-pyklyk",
-            pageUrl: window.location.href,
+            pageUrl: window.PykAttribution?.leadUrl(true) || window.location.href,
             consent: offerRequestAt ? "tak" : "nie",
             userAgent: navigator.userAgent
           };
