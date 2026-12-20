@@ -65,7 +65,6 @@ Polecam 10/10 😉”</blockquote><span class="fb-source">Opinie na Facebooku �
     const counter = nav.querySelector('span');
     if (counter.textContent !== label) counter.textContent = label;
     track.style.height = (Math.max(...cards.slice(start,end).map(c => c.offsetHeight)) + 26) + 'px';
-    track.scrollTop = 0;
   }
   prev.onclick = () => track.scrollTo({left: (index() ? index()-1 : last()) * step()});
   next.onclick = () => track.scrollTo({left: (index() >= last() ? 0 : index()+1) * step()});
