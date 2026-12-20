@@ -10,8 +10,10 @@
   function permission() {
     try {
       const c = JSON.parse(localStorage.getItem(key));
-      const age = Date.now() - c.at;
-      return c.allowed === true && c.quoteTiming === true && age >= 0 && age < 43200000 ? c.at : 0;
+      const at = c.timingAt ?? c.at;
+      const age = Date.now() - at;
+      const valid = typeof c.allowed === 'boolean' && (c.version === 2 || c.allowed);
+      return valid && Number.isSafeInteger(at) && c.quoteTiming === true && age >= 0 && age < 43200000 ? at : 0;
     } catch (_) { return 0; }
   }
   function tick() {

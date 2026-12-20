@@ -139,4 +139,4 @@
 (function(){if(window.PykConfirmation||document.querySelector('script[data-pyk-confirmation-loader]'))return;var s=document.createElement('script');s.src='/shared/confirmation.js?v=20261214';s.setAttribute('data-pyk-confirmation-loader','');document.head.append(s);})();
 
 /* Shared statistics loader; analytics.js handles consent before contacting Google. */
-(function(){if(window.PykAnalytics||document.querySelector('script[data-pyk-analytics-loader]'))return;var s=document.createElement('script');s.src='/shared/analytics.js?v=20261220-attribution';s.setAttribute('data-pyk-analytics-loader','');document.head.append(s);})();
+(function(){if(window.PykAnalytics||document.querySelector('script[data-pyk-analytics-loader]'))return;var s=document.createElement('script');s.src='/shared/analytics.js?v=20261220-options2';s.setAttribute('data-pyk-analytics-loader','');document.head.append(s);})();
