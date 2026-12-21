@@ -1256,7 +1256,7 @@
           </div>
 
           <button class="pyk-button pyk-button-primary" style="width:100%" type="submit" id="showQuoteBtn" aria-controls="quoteSummary">Pokaż cenę i wyślij podsumowanie</button>
-          <p class="pyk-request-note" id="quoteRequestNote">Klikając „Pokaż cenę i wyślij podsumowanie”, prosisz o przesłanie wyceny i kontakt w sprawie tej oferty. <a href="/polityka-prywatnosci.html" target="_blank" rel="noopener">Polityka prywatności</a>.</p>
+          <p class="pyk-request-note" id="quoteRequestNote">Przed pokazaniem ceny wyślemy Ci 4-cyfrowy kod na e-mail. Klikając „Pokaż cenę i wyślij podsumowanie”, prosisz o przesłanie wyceny i kontakt w sprawie tej oferty. <a href="/polityka-prywatnosci.html" target="_blank" rel="noopener">Polityka prywatności</a>.</p>
           <div class="pyk-alert" id="formAlert" role="alert"></div>
         </form>
       </section>
@@ -1864,16 +1864,11 @@
       function proofFor(email) {
         return emailProof && emailProof.email===email && emailProof.until>Date.now() ? emailProof.token : "";
       }
-      function riskyEmail(email) {
-        const [user,domain]=email.split("@");
-        return /^(?:test|demo|fake|example|asd|asdf|qwerty|abc|xyz|brak|noreply|no-reply|niepodam|niepodaje)(?:[0-9._+-].*)?$|^(.)\1{3,}$|^(1234567890?|12345678|1234567|123456|12345|1234|123|000)$/i.test(user)
-          || /(^|\.)(mailinator\.com|yopmail\.com|10minutemail\.com|guerrillamail\.com|temp-mail\.org|tempmail\.com|trashmail\.com|maildrop\.cc|dispostable\.com|mohmal\.com|sharklasers\.com|getnada\.com|test\.pl|test\.com|example\.pl)$/.test(domain);
-      }
       async function confirmMailbox(email) {
         const box=document.createElement("dialog");
         box.id="pyk-proof";
         box.setAttribute("aria-labelledby","proof-title");
-        box.innerHTML='<form><h2 id="proof-title">Potwierdź adres e-mail</h2><p style="overflow-wrap:anywhere"></p><label for="proof-code">Kod z wiadomości</label><input class="pyk-input" id="proof-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 cyfr" required pattern="[0-9]{6}" style="font-size:20px;text-align:center;letter-spacing:3px"><p role="status" aria-live="polite"></p><button class="pyk-button pyk-button-primary" style="width:100%">Pokaż wycenę</button><button type="button">Wyślij kod ponownie</button><button type="button">Zmień adres e-mail</button></form>';
+        box.innerHTML='<form><h2 id="proof-title">Potwierdź adres e-mail</h2><p style="overflow-wrap:anywhere"></p><label for="proof-code">Czterocyfrowy kod z wiadomości</label><input class="pyk-input" id="proof-code" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="4 cyfry" required pattern="[0-9]{4}" style="font-size:20px;text-align:center;letter-spacing:3px"><p role="status" aria-live="polite"></p><button class="pyk-button pyk-button-primary" style="width:100%">Pokaż wycenę</button><button type="button">Wyślij kod ponownie</button><button type="button">Zmień adres e-mail</button></form>';
         document.body.append(box);
         const [confirm,resend,edit]=box.querySelectorAll("button");
         const [address,status]=box.querySelectorAll("p");
@@ -1889,6 +1884,7 @@
         }
         async function send(check){
           if(busy||!box.open) return;
+          if(check && !/^[0-9]{4}$/.test(input.value)) {status.textContent='Wpisz cztery cyfry.'; return}
           busy=true; refresh();
           status.textContent=check?"Sprawdzamy kod…":"Wysyłamy kod…";
           abort=new AbortController();const timer=setTimeout(()=>abort.abort(),25000);
@@ -1902,12 +1898,12 @@
             }
             if(data.ok===true && !check){
               next=Date.now()+60000; input.value="";
-              status.textContent="Wpisz kod z ostatniej wiadomości.";
+              status.textContent="Wpisz 4 cyfry z ostatniej wiadomości.";
             } else {
               const errors={invalid:"Nieprawidłowy kod. Spróbuj ponownie.",expired:"Kod wygasł lub przekroczono limit prób. Poproś o nowy.",wait:"Sprawdź ostatnią wiadomość. Odczekaj minutę przed ponowną wysyłką.",limit:"Limit wysyłek. Spróbuj później lub napisz na kontakt@pyklyk.pl."};
               status.textContent=errors[data.error]||"Sprawdź adres i spróbuj ponownie lub napisz na kontakt@pyklyk.pl.";
             }
-            input.select();
+            input.focus();input.select();
           } catch {
             if(box.open) status.textContent="Problem z połączeniem. Zamknij okno i spróbuj ponownie lub napisz na kontakt@pyklyk.pl.";
           } finally {clearTimeout(timer);busy=false;refresh()}
@@ -1939,7 +1935,7 @@
             setAlert(typo?"Sprawdź adres e-mail. Czy chodzi o "+typo+"?":"Podaj poprawny adres e-mail, na który możemy wysłać ofertę.",true);
             form.email.focus();return;
           }
-          if(riskyEmail(email) && !proofFor(email)){
+          if(!proofFor(email)){
             updateQuote(false);
             showQuoteBtn.disabled=true;
             try {
