@@ -1861,6 +1861,8 @@
 
 
       let emailProof = null;
+      // Price preview only. Never grant a CRM verification token for the business address.
+      const isBusinessPreview = email => email === "kontakt@pyklyk.pl";
       function proofFor(email) {
         return emailProof && emailProof.email===email && emailProof.until>Date.now() ? emailProof.token : "";
       }
@@ -1935,7 +1937,7 @@
             setAlert(typo?"Sprawdź adres e-mail. Czy chodzi o "+typo+"?":"Podaj poprawny adres e-mail, na który możemy wysłać ofertę.",true);
             form.email.focus();return;
           }
-          if(!proofFor(email)){
+          if(!isBusinessPreview(email) && !proofFor(email)){
             updateQuote(false);
             showQuoteBtn.disabled=true;
             try {
@@ -1951,6 +1953,10 @@
           return;
         }
         quoteSummary.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (isBusinessPreview(quote.email)) {
+          setAlert("Podgląd firmowy. Wycena bez zapisu zgłoszenia i wysyłki e-maila.", true);
+          return;
+        }
         const quoteShownAt = Date.now();
         showQuoteBtn.disabled = true;
         showQuoteBtn.textContent = "Zapisywanie...";
