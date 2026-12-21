@@ -1715,7 +1715,14 @@
         });
       }
 
+      function syncPreviewButton() {
+        const preview = isBusinessPreview(form.email.value.trim().toLowerCase());
+        document.getElementById("quoteRequestNote").hidden = preview;
+        if (!showQuoteBtn.disabled) showQuoteBtn.textContent = preview ? "Pokaż podgląd bez wysyłki" : "Pokaż cenę i wyślij podsumowanie";
+      }
+
       function handleInput(event) {
+        if (event.target.name === "email") syncPreviewButton();
         offerRequestAt = "";
         if (event.target.name === "packages") {
           const inputs = form.querySelectorAll("input[name=\"packages\"]");
@@ -1969,7 +1976,7 @@
           }
         } finally {
           showQuoteBtn.disabled = false;
-          showQuoteBtn.textContent = "Pokaż cenę i wyślij podsumowanie";
+          syncPreviewButton();
         }
       }
 
