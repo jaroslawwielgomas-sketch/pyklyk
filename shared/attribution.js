@@ -48,6 +48,6 @@
     return result;
   }
   window.PykAttribution = {decorate,leadUrl,analyticsCampaign};
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',()=>decorate(),{once:true});
-  else decorate();
+  if (document.readyState !== 'complete') document.addEventListener('DOMContentLoaded',()=>decorate(),{once:true});
+  if (document.readyState !== 'loading') decorate();
 })();

@@ -68,3 +68,6 @@ body.of-nav-open .of-mobile-toggle span:nth-child(3){transform:translateY(-6px) 
   .of-header-cta{padding:10px 12px;font-size:14px}
   .of-logo img{width:72px;height:50px}
 }
+
+/* Keep long headings and controls within a single mobile column during font swap. */
+@media(max-width:760px){.of-hero,.of-two,.of-cards,.of-form-grid{grid-template-columns:minmax(0,1fr)}.of-hero,.of-two,.of-cards{overflow-wrap:anywhere}}

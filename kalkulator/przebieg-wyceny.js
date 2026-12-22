@@ -11,9 +11,11 @@
   const next = document.getElementById('quoteProgressNext');
   if (!form || !ready || !bar || steps.length !== 6) return;
 
-  let started = false;
+  // One funnel per page load, even after hiding and reopening the result.
+  let started = false, measuredQuote = false;
   const measuredSteps = new Set();
   function measureProgress() {
+    if (!window.PykAnalytics) return;
     if (!started) { started = true; window.PykAnalytics?.track("calculator_start", "calculator"); }
     const c = configuration();
     const done = [c.eventReady, c.locationReady, c.menuReady, c.emailReady];
@@ -82,7 +84,14 @@
   window.PykQuoteFlow = {
     update: render,
     hideQuote() { quoteShown = false; contacted = false; individualSent = false; render(); },
-    showQuote() { if (!quoteShown) window.PykAnalytics?.track("quote_view", "calculator"); quoteShown = true; contacted = false; individualSent = false; render(); },
+    showQuote(customerView) {
+      if (customerView && !measuredQuote && window.PykAnalytics) {
+        measureProgress();
+        measuredQuote = true;
+        window.PykAnalytics.track("quote_view", "calculator");
+      }
+      quoteShown = true; contacted = false; individualSent = false; render();
+    },
     contactConfirmed(individual = false) {
       if (!quoteShown && !individual) return;
       if (individual) individualSent = true;

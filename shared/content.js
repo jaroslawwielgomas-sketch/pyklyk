@@ -308,7 +308,7 @@ window.PYKLYK = {
     },
     {
       q: "Ile kosztuje drink bar na wesele?",
-      a: "Cena mobilnego drink baru na wesele dla 100 gości zaczyna się od 4100 zł. Ostateczny koszt zależy od terminu, lokalizacji i wybranego pakietu. Dokładną cenę swojego przyjęcia sprawdzisz w naszym <a href=\"/kalkulator/\">kalkulatorze</a>."
+      a: "Cena mobilnego drink baru na wesele dla 100 gości zaczyna się od 4100 zł. Ostateczny koszt zależy od terminu, lokalizacji i wybranego pakietu. <a href=\"/blog/ile-kosztuje-barman-na-wesele/\">Porównaj ceny dla 100, 150 i 200 gości</a>. Dokładną cenę swojego przyjęcia sprawdzisz w naszym <a href=\"/kalkulator/\">kalkulatorze</a>."
     },
     {
       q: "Gdzie dojeżdża Wasz mobilny drink bar?",

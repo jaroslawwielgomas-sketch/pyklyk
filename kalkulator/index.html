@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://pyklyk.pl/kalkulator/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"></noscript>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/logo/favicon.png">
   <style>
@@ -1086,7 +1086,7 @@
       }
       .pyk-brand-top .pyk-eyebrow::before { width: 16px; }
     }
-    .pyk-lead{max-width:68ch}
+    .pyk-lead{max-width:68ch}.pyk-lead a{color:inherit;text-decoration:underline;text-underline-offset:3px}
     .pyk-lead + .pyk-lead{margin-top:.65rem}
     .pyk-proof{margin-top:26px;border-top:1px solid rgba(216,201,176,.8);background:linear-gradient(180deg,rgba(238,227,210,.42),rgba(255,253,249,.88));box-shadow:none}
     .pyk-proof-kicker{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--pyk-gold-dark)}
@@ -1110,7 +1110,7 @@
     @keyframes pykTwinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
     @media(prefers-reduced-motion:reduce){.pyk-lights span{animation:none;opacity:.7;transform:none}}
   </style>
-<script src="/shared/attribution.min.js?v=75947a6a1314"></script>
+<script defer src="/shared/attribution.min.js?v=0b97c3952ad9"></script>
 <style>
 #pyk-proof{width:min(400px,92vw);box-sizing:border-box;border:0;border-radius:20px;background:#fffaf2;color:#29241f;padding:24px;font:16px/1.45 Nunito,sans-serif;margin:auto}
 #pyk-proof::backdrop{background:#191512a6}
@@ -1118,7 +1118,8 @@
 #pyk-proof [role=status]{min-height:2.9em;font-size:14px}
 #pyk-proof button[type=button]{border:0;background:transparent;color:#64421d;text-decoration:underline;width:100%;min-height:44px;font:inherit;cursor:pointer}
 #pyk-proof button:disabled{opacity:.6}
-</style></head>
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://pyklyk.pl/kalkulator/", "name": "Kalkulator ceny drink baru na wesele - wycena | Pyk Łyk", "inLanguage": "pl-PL", "isPartOf": {"@id": "https://pyklyk.pl/#website"}, "about": {"@type": "Service", "name": "Obsługa barmańska wesela", "url": "https://pyklyk.pl/barman-na-wesele/", "provider": {"@id": "https://pyklyk.pl/#business"}}}</script>
+</head>
 <body>
 <div class="pyk-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <main class="pyk-calculator" id="pykCalculator">
@@ -1132,8 +1133,8 @@
           <p class="pyk-eyebrow">Pyk Łyk Drink Bar</p>
         </div>
         <h1 class="pyk-heading" id="calculatorTitle">Wycena mobilnego baru na Twoje wesele</h1>
-         <p class="pyk-lead">Planujecie wesele w Warszawie lub okolicach? Zastanawiacie się, ile kosztuje drink bar na wesele? W kilka chwil sprawdzicie orientacyjną cenę mobilnego baru Pyk Łyk z profesjonalną obsługą barmańską.</p>
-         <p class="pyk-lead">Kalkulator został przygotowany z myślą o parach młodych planujących wesele. Eventy firmowe i inne imprezy wyceniane są indywidualnie - w celu przygotowania dopasowanej oferty prosimy o kontakt.</p>
+         <p class="pyk-lead">Planujecie <a href="/barman-na-wesele/">wesele w Warszawie lub okolicach</a>? Zastanawiacie się, ile kosztuje drink bar na wesele? W kilka chwil sprawdzicie orientacyjną cenę mobilnego baru Pyk Łyk z profesjonalną obsługą barmańską.</p>
+         <p class="pyk-lead">Kalkulator został przygotowany z myślą o parach młodych planujących wesele. <a href="/barman-na-impreze-firmowa/#kontakt">Imprezy firmowe</a> i <a href="/barman-na-impreze-okolicznosciowa/#kontakt">okolicznościowe</a> wyceniamy indywidualnie.</p>
 
         <form class="pyk-form" id="quoteForm" autocomplete="on" novalidate>
           <fieldset class="pyk-fieldset">
@@ -1374,7 +1375,7 @@
   <script src="/czarna-lista-konkurencji.min.js?v=e512e4d2097b"></script>
   <script src="/kalkulator/pomiar-wyceny.min.js?v=2bffc647088c"></script>
   <script src="/kalkulator/kontakt-telefoniczny.min.js?v=0eaf2141c3de"></script>
-  <script src="/kalkulator/przebieg-wyceny.min.js?v=0da25ad1659f"></script>
+  <script src="/kalkulator/przebieg-wyceny.min.js?v=6f79846c51d4"></script>
   <script>
     (() => {
       "use strict";
@@ -2150,7 +2151,7 @@
       }
 
       function showReady(quote) {
-        window.PykQuoteFlow?.showQuote();
+        window.PykQuoteFlow?.showQuote(!isBusinessPreview(quote.email));
         lockedState.hidden = true;
         readyState.hidden = false;
         quoteSummary.classList.remove("is-ready");
