@@ -111,6 +111,25 @@
 .story-text tbody tr:last-child{background:#e8f0e2}
 .story-text table td{white-space:nowrap}
 @media(max-width:520px){.story-text th,.story-text td{padding:11px 6px}.story-text th{overflow-wrap:anywhere}.story-text table{font-size:.9rem}.story-lead .blog-cover{aspect-ratio:6/5}}
+
+#blog-inquiry{padding:clamp(14px,3vw,30px);border:1px solid #dfcfb3;background:#fffaf2;border-radius:20px;margin:20px 0;font:400 16px/1.5 "Nunito Sans",sans-serif;color:#30271f}
+#blog-inquiry label{display:block;font-weight:700;min-width:0}
+#blog-inquiry .composer{position:relative;background:white;border-radius:12px;margin:6px 0 16px}
+#blog-inquiry :is(.underlay,textarea,input:not([type=hidden])){display:block;width:100%;padding:12px;box-sizing:border-box;font:400 17px/1.55 "Nunito Sans",sans-serif;letter-spacing:normal;color:inherit;border:1px solid #bcae99;border-radius:12px;white-space:pre-wrap;overflow-wrap:break-word;margin:0;text-align:left}
+#blog-inquiry .underlay{position:absolute;inset:0;pointer-events:none;color:transparent;overflow:hidden;border-color:transparent}
+#blog-inquiry mark{position:relative;z-index:2;pointer-events:auto;cursor:text;background:rgba(255,176,0,.26);color:transparent;border-radius:4px;padding:0}
+#blog-inquiry textarea{position:relative;background:transparent;resize:none;min-height:145px;vertical-align:top}
+#blog-inquiry .reply{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+#blog-inquiry .reply input{margin-top:5px;background:white}
+#blog-inquiry small{display:block;font-size:14px;line-height:1.55;margin:16px 0}
+#blog-inquiry button{background:#c61439;border:none;border-radius:30px;color:white;font:700 18px/1.3 "Nunito Sans",sans-serif;cursor:pointer;padding:15px 25px;width:100%}
+#blog-inquiry button:hover{background:#a21331}
+#blog-inquiry button:disabled{opacity:.65;cursor:default}
+#blog-inquiry :focus-visible{outline:2px solid #aa1739;outline-offset:2px}
+#blog-inquiry [role=status]:not(:empty){margin-top:14px;font-weight:700;scroll-margin:120px}
+#blog-inquiry [data-state=error]{color:#a21331}
+#blog-inquiry [data-state=success]{color:#22623b}
+#blog-inquiry :is(input,textarea){scroll-margin-top:120px}
 </style></head>
 <body>
 <a href="#tresc" class="of-skip">Przejdź do treści</a>
@@ -205,9 +224,22 @@
 <p><a href="/kalkulator/">Obliczcie cenę drink baru na Wasze wesele →</a></p>
 <p>Do kwoty brutto doliczcie tylko zakupy i dopłaty, których nie obejmuje wybrany pakiet.</p>
 </section>
-<section id="wiadomosc"><h2>Gotowa wiadomość do barmana</h2>
-<p class="bar-note">Dzień dobry! Organizujemy wesele [data] w [sala i miejscowość] dla około [liczba] osób. Planujemy bar w godzinach [od–do]. Czy macie wolny termin? Poprosimy o cenę brutto z dojazdem, przykładową kartę drinków, listę zakupów po naszej stronie oraz wzór umowy. Dziękujemy!</p>
-<p><a href="/barman-na-wesele/#kontakt">Zapytajcie Pyk Łyk o dostępność terminu →</a></p>
+<section id="wiadomosc"><h2>Zapytajcie o dostępność terminu</h2>
+<p>Dotknijcie wyróżnionych miejsc i wpiszcie swoje dane. Możecie też zmienić całą wiadomość przed wysłaniem jej do Pyk Łyk.</p>
+<form class="of-form" id="blog-inquiry" action="https://api.web3forms.com/submit" method="post"><input type="hidden" name="access_key" value="0f2104de-ddbc-4e9a-a7f7-107ee351d483"><input type="hidden" name="subject" value="Zapytanie o wesele – Blog – jak wybrać barmana"><input type="hidden" name="from_name" value="Pyk Łyk - formularz oferty"><input type="hidden" name="strona_zapytania" value="https://pyklyk.pl/blog/jak-wybrac-barmana-na-wesele/">
+<input type="hidden" name="typ" value="Wesele">
+<input type="hidden" name="termin"><input type="hidden" name="miejscowosc"><input type="hidden" name="goscie">
+<input type="hidden" name="source" value="Blog – jak wybrać barmana">
+<div hidden aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+<label for="blog-message">Wasza wiadomość *</label>
+<div class="composer"><div aria-hidden="true" class="underlay"></div><textarea name="wiadomosc" id="blog-message" required maxlength="3000" rows="2">Dzień dobry! Organizujemy wesele [data] w [sala i miejscowość] dla około [liczba] osób. Czy macie wolny termin? Poprosimy o szczegółową ofertę wraz z wyceną. Dziękujemy!</textarea></div>
+<div class="reply"><label>Adres e-mail *<input name="email" type="email" required autocomplete="email" maxlength="160" placeholder="np. anna@example.com"></label>
+<label>Telefon (opcjonalnie)<input name="telefon" type="tel" autocomplete="tel" maxlength="30"></label></div>
+<small>* Pola wymagane. Dane wykorzystamy do odpowiedzi na zapytanie. <a href="/polityka-prywatnosci.html">Polityka prywatności</a></small>
+<button type="submit" disabled>Wyślij zapytanie</button>
+<div role="status" aria-live="polite" tabindex="-1"></div>
+<noscript>Włączcie JavaScript lub napiszcie na <a href="mailto:kontakt@pyklyk.pl">kontakt@pyklyk.pl</a>.</noscript>
+</form>
 <p><a download href="/assets/pdf/porownanie-ofert-drink-baru.pdf">Pobierzcie kartę porównania ofert drink baru (PDF, 1 strona)</a></p>
 </section>
 <a class="back-link" href="/blog/"><span aria-hidden="true">←</span> Wróć do bloga</a>
@@ -263,5 +295,52 @@
 </footer>
 <script>document.querySelector('[data-year]').textContent = new Date().getFullYear()</script>
 <script src="/shared/oferta.min.js?v=e2286822d022" defer></script>
-</body>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const f=document.querySelector('#blog-inquiry'), t=f.elements.wiadomosc, layer=f.querySelector('.underlay');
+  const tokens=/\[(?:data|sala i miejscowość|liczba)\]/gi;
+  const matches=()=>Array.from(t.value.matchAll(tokens));
+  function fit(){
+    const top=window.scrollY;
+    t.style.height='auto';
+    t.style.height=(t.scrollHeight+3)+'px';
+    if(window.scrollY!==top) window.scrollTo(0,top);
+  }
+  function paint(){
+    layer.replaceChildren();
+    let start=0;
+    for(const m of matches()){
+      const mark=document.createElement('mark');
+      mark.textContent=m[0];
+      mark.addEventListener("click",()=>select(m));
+      layer.append(t.value.slice(start,m.index),mark);
+      start=m.index+m[0].length;
+    }
+    layer.append(t.value.slice(start));
+    fit();
+    t.setCustomValidity(!t.value.trim()?'Wpiszcie wiadomość.':matches().length?'Uzupełnijcie wyróżnione miejsca lub wpiszcie własną wiadomość.':'');
+  }
+  function select(m){t.focus();t.setSelectionRange(m.index,m.index+m[0].length);}
+  t.addEventListener('click',()=>{
+    if(t.selectionStart!==t.selectionEnd)return;
+    const m=matches().find(m=>m.index<=t.selectionStart && m.index+m[0].length>=t.selectionStart);
+    if(m)select(m);
+  });
+  t.addEventListener('invalid',()=>{const m=matches()[0];if(m)select(m)});
+  t.addEventListener('input',paint);
+  t.addEventListener('scroll',()=>layer.scrollTop=t.scrollTop);
+  window.addEventListener('resize',fit);
+  if(window.ResizeObserver){let width;new ResizeObserver(([e])=>{if(width!==e.contentRect.width){width=e.contentRect.width;fit()}}).observe(f);}
+  document.fonts?.ready.then(fit);
+  window.addEventListener('pageshow',paint);
+  f.addEventListener('submit',e=>{
+    paint();
+    if(!f.reportValidity()){e.preventDefault();e.stopImmediatePropagation();return}
+    const data=t.value.match(/Organizujemy wesele (.+?) w (.+?) dla około (\d{1,5}) osób/i);
+    ['termin','miejscowosc','goscie'].forEach((key,i)=>f.elements[key].value=data?data[i+1].trim():'');
+  },true);
+  paint();
+  f.querySelector('button').disabled=false;
+});
+</script></body>
 </html>
