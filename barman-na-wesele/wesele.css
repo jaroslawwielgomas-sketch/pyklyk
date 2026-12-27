@@ -437,3 +437,17 @@ dialog::backdrop{background:#201409aa;backdrop-filter:blur(4px)}
 
 .enquiry textarea{height:auto;min-height:104px;resize:vertical;font-family:inherit;line-height:1.45}
 .event-description textarea::placeholder{color:#74695e;opacity:1}
+
+.offer-file{margin-top:26px;text-align:center}
+.offer-file .btn{width:100%;min-height:60px;padding:14px 18px;font-size:1.125rem;gap:12px;box-shadow:0 6px 16px #a60b311a}
+.offer-file .icon{width:24px;height:24px;stroke-width:2}
+.offer-file .file-type{font-size:.77rem;letter-spacing:.045em;border:1px solid #ffffffbd;border-radius:5px;padding:3px 6px;flex:none}
+.offer-file p{margin:11px auto 0;font-size:.95rem;line-height:1.45;text-wrap:balance}
+@media(max-width:980px){
+ .offer-file .btn{font-size:1.04rem;gap:9px;padding-inline:12px;min-height:56px}
+ .offer-file .icon{width:22px;height:22px}
+}
+@media(max-width:359px){
+ .offer-file .btn{font-size:1rem;gap:6px;padding-inline:8px}
+ .offer-file .file-type{padding:3px 4px}
+}
