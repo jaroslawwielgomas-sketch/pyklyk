@@ -43,9 +43,11 @@ Treści 13 podstron `drink-bar-{miasto}/` znajdują się w `scripts/locations.mj
 Po zmianach uruchom `node scripts/build-locations.mjs` i dodaj wynikowe pliki HTML
 do commita. Skrypt tworzy pełny HTML, metadane, dane Service/BreadcrumbList/FAQPage,
 mapę witryny i statyczne linki w stopkach strony głównej oraz podstron ofertowych.
-Korzysta z nagłówka, stopki i formularza istniejącej oferty weselnej; jeśli ich
-struktura się zmieni, przed generowaniem sprawdź wynik. Style są w
-`shared/locations.css`.
+Korzysta z nagłówka, stopki i formularza oferty imprez firmowych.
+Po zmianie ich struktury sprawdź wynik generowania. Style są w
+`shared/locations.css`. Oferta weselna korzysta z osobnych plików
+`barman-na-wesele/wesele.css` i `barman-na-wesele/wesele.js` oraz ze wspólnej
+obsługi formularza. Generator aktualizuje w jej stopce wyłącznie linki do miast.
 
 Każdemu miastu można dodać tablicę `photos` z obiektami `file` (nazwa WebP bez
 rozszerzenia z `assets/img/`), `alt` i `caption`. Dla zdjęć z wersjami 480/800/1200

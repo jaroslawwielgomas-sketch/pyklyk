@@ -36,10 +36,11 @@ function addFooter(source, wrapper, current) {
   return source;
 }
 
-const wedding = read('barman-na-wesele/index.html');
-const header = wedding.match(/<a href="#tresc"[\s\S]*?<\/header>/)?.[0]?.replaceAll(' aria-current="page"', '');
-const footer = wedding.match(/<footer class="of-footer">[\s\S]*?<\/footer>/)?.[0];
-const form = wedding.match(/<form class="of-form"[\s\S]*?<\/form>/)?.[0];
+// The wedding landing page has its own layout. Cities use the shared offer layout.
+const offer = read('barman-na-impreze-firmowa/index.html');
+const header = offer.match(/<a href="#tresc"[\s\S]*?<\/header>/)?.[0]?.replaceAll(' aria-current="page"', '');
+const footer = offer.match(/<footer class="of-footer">[\s\S]*?<\/footer>/)?.[0];
+const form = offer.match(/<form class="of-form"[\s\S]*?<\/form>/)?.[0];
 if (!header || !footer || !form) throw new Error('Offer template boundaries changed; inspect before building.');
 
 function photo(file, alt, {hero = false, responsive = false, width = 1200, height = 900} = {}) {
@@ -64,12 +65,12 @@ for (const [locationIndex, l] of locations.entries()) {
   const description = `Mobilny drink bar i barman na wesele ${l.inCity}. Obsługa imprez firmowych, urodzin i jubileuszy. Zobacz menu, zdjęcia i sprawdź wycenę Pyk Łyk.`;
   const url = urlFor(l);
   const localForm = form
-    .replaceAll('https://pyklyk.pl/barman-na-wesele/', url)
+    .replaceAll('https://pyklyk.pl/barman-na-impreze-firmowa/', url)
     .replace('Liczba gości *', 'Orientacyjna liczba gości *')
     .replace('Lokalizacja *', 'Miejscowość lub okolica *')
     .replace('placeholder="Miejscowość lub nazwa sali"', `placeholder="np. ${esc(l.city)} lub miejscowość w okolicy"`)
-    .replace('<option value="Poprawiny">Poprawiny</option>', '<option value="Poprawiny">Poprawiny</option><option value="Impreza firmowa">Impreza firmowa</option><option value="Urodziny lub osiemnastka">Urodziny lub osiemnastka</option><option value="Jubileusz">Jubileusz</option><option value="Inna impreza">Inna impreza</option>')
-    .replace('Zapytaj o termin wesela', 'Zapytaj o ofertę i termin');
+    .replace(/(<select name="typ"[^>]*>)[\s\S]*?<\/select>/, '$1<option value="Wesele">Wesele</option><option value="Poprawiny">Poprawiny</option><option value="Impreza firmowa">Impreza firmowa</option><option value="Urodziny lub osiemnastka">Urodziny lub osiemnastka</option><option value="Jubileusz">Jubileusz</option><option value="Inna impreza">Inna impreza</option></select>')
+    .replace('Poproś o ofertę dla firmy', 'Zapytaj o ofertę i termin');
   const questions = [
     ...l.faqs,
     [`Jak sprawdzić cenę drink baru na wesele ${l.inCity}?`, 'W kalkulatorze wybierz termin, liczbę gości, miejsce wesela oraz bar i menu. Zobaczysz wycenę dla swojej konfiguracji. Imprezy firmowe, urodziny i pozostałe wydarzenia wyceniamy indywidualnie — napisz do nas przez formularz poniżej.'],
@@ -151,7 +152,15 @@ ${reviewStyle}</head><body class="loc-page">`;
 
 // Home and offer footers use static links, too. The calculator has no site footer.
 for (const p of ['index.html','barman-na-wesele/index.html','barman-na-impreze-firmowa/index.html','barman-na-impreze-okolicznosciowa/index.html','barman-na-impreze-tematyczna/index.html']) {
-  write(p, addFooter(read(p), p === 'index.html' ? 'pl-container' : 'of-wrap'));
+  if (p === 'barman-na-wesele/index.html') {
+    const source = read(p);
+    const cities = /(<nav aria-label="Miejscowości">)[\s\S]*?<\/nav>/;
+    if (!cities.test(source)) throw new Error('Missing wedding footer city links');
+    const links = locations.map(l => '<a href="' + pathFor(l) + '">' + esc(l.city) + '</a>').join(' ');
+    write(p, source.replace(cities, (_, start) => start + links + '</nav>'));
+  } else {
+    write(p, addFooter(read(p), p === 'index.html' ? 'pl-container' : 'of-wrap'));
+  }
 }
 
 let sitemap = read('sitemap.xml');
