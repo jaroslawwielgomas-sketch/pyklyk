@@ -7,7 +7,7 @@
   const lifetime = 180 * 86400000;
   let timingBox, mailBox, gaBox, options, actions;
   let allowed = false, loaded = false, panel, settings;
-  const events = new Set(['phone_prompt_view', 'generate_lead', 'callback_declined', 'callback_closed', 'phone_click', 'email_click', 'calculator_start', 'calculator_step', 'quote_view', 'phone_submit', 'phone_prompt_dismiss']);
+  const events = new Set(['phone_prompt_view', 'generate_lead', 'callback_declined', 'callback_closed', 'phone_click', 'email_click', 'calculator_start', 'calculator_step', 'quote_view', 'phone_submit', 'phone_prompt_dismiss', 'wedding_offer_pdf']);
   const sources = new Set(['conversation', 'calculator', 'website']);
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -88,6 +88,11 @@
       if (!allowed || !events.has(name) || !sources.has(source)) return;
       // Fixed event names and source only; never form values or contact details.
       const params = {form_source: source, page_location: location.origin + location.pathname};
+      if (name === 'wedding_offer_pdf') {
+        params.file_name = 'oferta-weselna-pyk-lyk.pdf';
+        params.file_extension = 'pdf';
+        params.link_placement = source === 'calculator' ? 'calculator' : details.placement === 'footer' ? 'footer' : 'offer';
+      }
       if (Number.isInteger(details.step) && details.step >= 1 && details.step <= 6) params.step = details.step;
       if (['decline', 'close_button', 'escape'].includes(details.dismiss_method)) params.dismiss_method = details.dismiss_method;
       window.gtag('event', name, params);
@@ -174,6 +179,12 @@
     refresh();
     window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
     document.addEventListener('click', event => {
+      const offer = event.composedPath().find(el => el?.matches?.('a[href]') &&
+        el.origin === location.origin && el.pathname === '/assets/pdf/oferta-weselna-pyk-lyk.pdf');
+      // The calculator already tracks its own download button.
+      if (offer && offer.id !== 'fullOfferPdf') {
+        window.PykAnalytics.track('wedding_offer_pdf', 'website', {placement: offer.closest('footer') ? 'footer' : 'offer'});
+      }
       const link = event.composedPath().find(el => el?.matches?.('a[href^="tel:"]'));
       if (event.composedPath().some(el => el?.matches?.('a[href^="mailto:"]'))) window.PykAnalytics.track('email_click', 'website');
       if (link) window.PykAnalytics.track('phone_click', location.pathname.startsWith('/kalkulator') ? 'calculator' : 'website');
