@@ -144,3 +144,37 @@ h1 em{font-size:.875em;margin-top:.05em;line-height:1.04}
 @media(max-width:540px){
  .enquiry label:has(.select-wrap),.enquiry label:has(input[type=tel]){grid-column:1/-1}
 }
+
+/* Zakres obsługi bez ukrywania listy na telefonie. */
+.included{border-top:1px solid var(--line);background:#fffdf9}
+.included-lead{max-width:680px;margin:18px auto 0}
+.included-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 4%;margin:48px 0;padding:0;list-style:none}
+.included-list li,.included-wedding{display:flex;align-items:flex-start;gap:17px}
+.included-list .icon{width:46px;height:46px;color:var(--sage);stroke-width:2}
+.included h3{font-size:clamp(1.45rem,2vw,1.8rem);line-height:1.15;letter-spacing:-.025em}
+.included h3+p{margin-top:8px;font-size:1rem;line-height:1.55}
+.included-wedding{align-items:center;gap:24px;padding:26px 3%;background:var(--paper);border:1px solid #d5b687;border-radius:20px}
+.included-wedding .icon{color:var(--wood);width:56px;height:56px}
+.included-wedding .textlink{flex:none;margin-left:auto;font-size:1rem}
+.included-wedding div{max-width:680px}
+.included-host{margin-top:22px;border-top:0}
+.included-host p{max-width:860px}
+@media(max-width:1100px){
+ .included-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:860px){
+ .included-wedding{display:grid;grid-template-columns:auto 1fr;gap:12px 18px}
+ .included-wedding .textlink{grid-column:2;margin:0;justify-self:start}
+}
+@media(max-width:720px){
+ .included .over{font-size:.77rem;letter-spacing:.13em;gap:8px}
+ .included .over:before,.included .over:after{width:20px;flex-shrink:1}
+ .included-list{grid-template-columns:1fr;gap:22px;margin:30px 0}
+ .included-list li{gap:13px}
+ .included-list .icon{width:36px;height:36px}
+ .included-wedding{display:flex;flex-direction:column;text-align:center;padding:20px 16px;gap:12px}
+ .included-wedding .icon{width:42px;height:42px}
+ .included-wedding .textlink{margin:0 auto}
+ .included-host{margin-top:6px}
+ .included h3+p{margin-top:5px}
+}

@@ -61,6 +61,11 @@ header:`<body>
 <symbol id="i-cheers" viewBox="0 0 56 56"><g id="flute" transform="rotate(20 16 32)"><path d="M10 10h13l.6 16c.2 5.1-2.5 8.3-7.1 8.3S9 31.1 9.4 26L10 10ZM16.5 34.5V48m-6.5 1h13M10 20c4-3 9 2 13-1M13 24l-.2 3.5"/></g><use href="#flute" transform="translate(56 0) scale(-1 1)"/><path d="M28 6V1.6M22 7l-3.5-3.5M34 7l3.5-3.5"/></symbol>
 <symbol id="i-love" viewBox="0 0 56 56"><path d="M27.5 8.5C14.3 8.5 4 16.4 4 27c0 5.9 3.4 11.1 9 14.6l-2 9.5 12-6c1.5.2 3.4.4 4.5.4C41.5 45.5 52 37.6 52 27S41.5 8.5 27.5 8.5Z"/><path d="M28 35C25 32.5 18.5 28 18.5 23.6A5.2 5.2 0 0 1 28 20.7a5.2 5.2 0 0 1 9.5 2.9C37.5 28 31 32.5 28 35Z"/></symbol>
 <symbol id="i-lime" viewBox="0 0 26 26"><path d="M3 9h20l-10 10L3 9Zm10 10v5m-4.5 0h9M6 12.2h14M4 3l8 9M15 9C13.5 2.6 21.3 0 23.4 5.4a4.5 4.5 0 0 1-.3 3.6"/></symbol>
+<symbol id="i-bottles" viewBox="0 0 56 56"><path d="M12 5h9v5h-9zM13 10v10c0 4-6 5-6 11v17q0 3 3 3h13q3 0 3-3V31c0-6-6-7-6-11V10M7 32h19M7 44h19M35 14h8v4h-8zM36 18v8l-5 6v16q0 3 3 3h12q3 0 3-3V32l-7-6v-8M31 34h18m-18 10h18"/><circle cx="16.5" cy="38" r="3"/></symbol>
+<symbol id="i-fruit" viewBox="0 0 56 56"><circle cx="22" cy="33" r="18"/><circle cx="22" cy="33" r="13"/><path d="M22 20v26M9 33h26M13 24l18 18m0-18L13 42M23 15Q31 3 49 6q-7 17-26 9Zm0 0 16-5M22 15Q18 6 9 5q2 8 13 10ZM42 28q14 11 0 20"/></symbol>
+<symbol id="i-ice" viewBox="0 0 56 56"><path d="M4 23l14-7 14 7v17l-14 8-14-8zM4 23l14 7 14-7M18 30v18m-9-18v7l4 2M23 14l13-7 15 7v17l-14 8m-5-21 5 3 14-7M37 21v18m9-17v6l-4 2"/></symbol>
+<symbol id="i-counter" viewBox="0 0 56 56"><path d="M4 21h48v5H4zM8 26v23h40V26M14 31v13m7-13v13m7-13v13m7-13v13m7-13v13M12 21V12l3-3V4h5v5l3 3v9M34 7h15l-7.5 8zM41.5 15v6M31 3l8 8"/></symbol>
+<symbol id="i-van" viewBox="0 0 56 56"><path d="M5 32V12h29v28H22M5 36v4h5m24-22h9l9 12v10h-4m-12 0h-2m4-22v12h14M1 22h12M2 27h8"/><circle cx="16" cy="40" r="6"/><circle cx="42" cy="40" r="6"/></symbol>
 </defs></svg>
 
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -284,7 +289,7 @@ function services(d,m){
     <div class="photo">${img(photo)}</div>
     <div class="scope">
       <p class="over">Mobilny bar z obsługą</p><h2>Na jaką <em>okazję?</em></h2>
-      <p>Przywozimy bar, szkło, lód, składniki i dekoracje do wybranej karty. Nasi barmani przygotowują koktajle na miejscu i doradzają gościom przy wyborze.</p>
+      <p>Wybierzcie rodzaj przyjęcia, żeby poznać szczegóły oferty.</p>
       <div class="accordions">${(business?[1,0,2]:[0,1,2]).map((idx,i)=>`
         <details ${i===0?'open':''}><summary>${labels[idx]}</summary>
           <p>${words(d.events[idx])}</p>
@@ -296,6 +301,38 @@ function services(d,m){
   </div>
  </section>`;
 }
+function coverage(){
+ const items=[
+  ['shake','Obsługa barmańska','Nasi barmani doradzają gościom przy wyborze smaków i przygotowują każdy koktajl na miejscu.'],
+  ['bottles','Alkohole i likiery','Na wesele przywozimy alkohole i likiery do wybranej karty. Was prosimy o 3–5 litrów czystej wódki do baru.'],
+  ['fruit','Świeże składniki','Przywozimy owoce, zioła, soki, syropy i napoje. Na miejscu przygotowujemy dekoracje do drinków.'],
+  ['ice','Szkło i lód','Dobieramy szkło do koktajli i zapewniamy dwa rodzaje lodu – w kostkach i kruszony.'],
+  ['counter','Mobilny bar','Wybieracie biały pikowany bar lub drewniany w stylu rustykalnym. Zabieramy też cały sprzęt barmański.'],
+  ['van','Transport i montaż','Ustalamy z salą godzinę montażu, przywozimy wyposażenie i przygotowujemy bar przed rozpoczęciem serwisu.']
+ ];
+ return `<section class="included" id="co-zapewniamy" aria-labelledby="included-title">
+  <div class="wrap part">
+   <div class="center">
+    <p class="over">Kompleksowa obsługa barmańska</p>
+    <h2 id="included-title">Co zapewnia <em>Pyk Łyk?</em></h2>
+    <p class="included-lead">Wy świętujecie, my zajmujemy się barem. Pomagamy ułożyć kartę drinków, robimy zakupy i&nbsp;obsługujemy gości od pierwszego do ostatniego koktajlu.</p>
+   </div>
+   <ul class="included-list">${items.map(([pic,title,copy])=>`<li>${icon(pic)}<div><h3>${words(title)}</h3><p>${words(copy)}</p></div></li>`).join('\n')}</ul>
+   <div class="included-wedding">
+    ${icon('cheers')}<div><h3>Na weselu <em>drinki bez limitu</em></h3>
+    <p>Przez cały ustalony czas obsługi goście mogą zamawiać wszystkie pozycje z&nbsp;wybranej karty. Nie dopłacacie za kolejne drinki.</p></div>
+    <a class="textlink" href="#karty">Porównaj karty drinków</a>
+   </div>
+   <div class="accordions included-host"><details>
+    <summary>Co pozostaje po Waszej stronie?</summary>
+    <p><strong>Na wesele</strong> odłóżcie około 3–5 litrów czystej wódki do koktajli. Wódkę na stoły zapewniacie osobno.</p>
+    <p><strong>Na imprezy firmowe, urodziny i inne przyjęcia</strong> ustalamy z Wami menu, czas obsługi i&nbsp;podział zakupów przed wyceną. Wspólnie decydujemy, kto zapewnia alkohol.</p>
+    <p><strong>Na miejscu</strong> zarezerwujcie około 2 × 3 m na bar, a&nbsp;w&nbsp;plenerze również zadaszenie. Z&nbsp;obsługą sali ustalimy sposób mycia szkła.</p>
+   </details></div>
+  </div>
+ </section>`;
+}
+
 function local(d,m){
  const related=d.related.map(k=>`<a class="textlink" href="${cities[k].path}">${cities[k].city}</a>`).join('<span aria-hidden="true">·</span>');
  return `<section id="dojazd" class="local-section">
@@ -423,6 +460,7 @@ ${parts.header}
 ${top(d,m)}
 ${parts.stats}
 <section id="pyk-conversation" data-city="${esc(d.city)}" aria-label="Zaplanujmy bar na Twoją imprezę"><noscript><p class="center part"><a href="#kontakt" class="textlink">Przejdź do kontaktu i zapytaj o ofertę</a></p></noscript></section>
+${coverage()}
 ${local(d,m)}
 ${services(d,m)}
 ${parts.cards}
