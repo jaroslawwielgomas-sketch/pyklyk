@@ -1,0 +1,73 @@
+/* Artykuł o koktajlach. Wspólny układ i nawigacja pochodzą z shared/blog.css. */
+.drinks-story { --wine:#92233d; }
+.drinks-story .story-lead { grid-template-columns: minmax(0,1.52fr) minmax(0,1fr); gap:1em clamp(28px,5vw,74px); }
+.drinks-story .story-lead .blog-cover { aspect-ratio:auto; object-fit:contain; max-width:430px; justify-self:center; grid-row:1 / 3; grid-column:2; }
+.drinks-story .story-lead > div:first-child { align-self:end; }
+.drinks-story .story-lead > div:last-child { align-self:start; }
+.drinks-story h1 em { white-space:normal; font-size:.72em; line-height:1.13; margin-top:.15em; color:var(--wine); text-wrap:balance; }
+.drinks-story .intro + .intro { margin-top:.85em; }
+.drink-jumps { display:flex; flex-wrap:wrap; gap:.3em 1.4em; margin-top:1.1em; }
+.drink-jumps a { font-size:1rem; text-decoration:underline; text-underline-offset:.24em; font-weight:700; color:var(--wine); padding:4px 0; }
+.drinks-story .topic { margin-bottom:9px; }
+.drinks-story .story-text h3 { font-size:clamp(1.42rem,2.1vw,1.8rem); margin:1.35em 0 .45em; line-height:1.25; text-wrap:balance; color:var(--ink); }
+.drinks-story section > h2 + h3 { margin-top:0; }
+.drinks-story .story-text .cocktail h3 { margin:0 0 .25em; }
+.drinks-story .story-text .cocktail h3 span { color:var(--wine); font-size:.82em; margin-right:6px; font-style:italic; }
+.drinks-story #gentlemens-club,.drinks-story #meisters-selection { color:var(--wine); }
+.cocktail { display:grid; grid-template-columns:clamp(105px,11vw,146px) 1fr; gap:clamp(12px,2vw,30px); align-items:center; padding:24px 0; border-top:1px solid var(--line); }
+.cocktail:last-child { padding-bottom:0; }
+.cocktail .ingredients { font-size:.96em; font-weight:700; color:#784729; line-height:1.45; margin-bottom:6px; }
+.cocktail img { display:block; width:100%; height:152px; object-fit:contain; mix-blend-mode:multiply; }
+.drink-tip { background:var(--surface); padding:17px 22px; border-left:3px solid var(--wine); line-height:1.65; }
+.cocktail + .drink-tip { margin-top:8px; }
+.drinks-story .story-text .cocktail + h3 { margin-top:.4em; }
+.drink-scene { display:grid; grid-template-columns:30% 1fr; gap:clamp(18px,3vw,34px); align-items:center; margin-bottom:24px; }
+.drink-scene img { width:100%; height:auto; border-radius:17px; }
+.drink-scene.fruit { grid-template-columns:1fr 30%; }
+.drink-scene.fruit img { order:1; }
+.drinks-story #wycena h2 a { font-weight:400; color:var(--surface); text-decoration:none; }
+.drinks-story #wycena h2 a:hover { text-decoration:underline; }
+.drinks-story #wycena h2 a::after { content:' →'; white-space:nowrap; }
+.drinks-story .story-text .compare-note { margin:12px 0 0; color:#594736; font-size:1rem; line-height:1.5; }
+.story-text .drink-compare { font-size:1rem; table-layout:fixed; }
+.story-text .drink-compare th,.story-text .drink-compare td { text-align:left; padding:15px clamp(12px,1.45vw,20px); vertical-align:middle; }
+.story-text .drink-compare thead { background:#7f1630; color:#fff; }
+.drink-compare thead th:first-child { width:26%; }
+.drink-compare thead th:nth-child(2) { width:34%; }
+.drink-compare th a { display:inline-block; text-underline-offset:3px; }
+.drink-compare th span { display:block; font-size:.94rem; color:#715532; margin-top:3px; }
+.story-text .drink-compare td { color:#40352d; font-weight:400; }
+.drink-compare tr:nth-child(even) { background:#fffdf9; }
+.story-text .drink-compare .extras th { letter-spacing:.09em; font-size:.84rem; font-weight:700; color:#674529; background:#ecdfca; padding-block:11px; text-transform:uppercase; }
+@media (max-width: 800px) {
+  .drinks-story .story-lead { display:flow-root; }
+  .drinks-story .story-lead .blog-cover { float:right; width:38%; max-width:225px; margin:4px 0 10px 16px; border-radius:14px; }
+  .drinks-story h1 em { font-size:.78em; }
+  .drinks-story .intro { line-height:1.6; }
+  .drink-jumps { column-gap:1.1em; clear:both; }
+  .drinks-story .story-lead > div:first-child { margin-bottom:1em; }
+  .drink-jumps a { font-size:.96rem; }
+}
+@media (max-width: 660px), (min-width:801px) and (max-width:980px) {
+  /* Bez przewijania w poziomie. Nagłówki tabeli pozostają dostępne. */
+  .story-text .drink-compare, .drink-compare tbody, .drink-compare tr, .drink-compare th, .drink-compare td { display:block; width:100%; }
+  .drink-compare thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .story-text .drink-compare tr:not(.extras) th { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:16px 16px 6px; }
+  .drink-compare th span { white-space:nowrap; margin:0; }
+  .story-text .drink-compare tbody tr:first-child th[scope="row"] { border-top:0; }
+  .story-text .drink-compare tbody tr td { padding:5px 16px; border-top:none; }
+  .story-text .drink-compare tr td:last-child { padding-bottom:16px; }
+  .drink-compare td::before { content:attr(data-label) " "; font-weight:700; color:var(--wood); }
+  .drink-compare td:nth-child(2)::before { content:attr(data-label) " · "; }
+  .drink-compare .extras th { padding-left:16px; }
+}
+@media (max-width: 540px) {
+  .cocktail { display:block; padding:22px 0; line-height:1.6; }
+  .cocktail::after { content:''; display:table; clear:both; }
+  .cocktail img { width:27%; max-width:106px; height:116px; float:right; margin:0 0 8px 12px; }
+  .cocktail .ingredients { margin:6px 0; font-size:.94em; }
+  .drink-tip { padding:14px 16px; }
+  .drink-scene, .drink-scene.fruit { display:flow-root; }
+  .drink-scene img { float:right; margin:4px 0 8px 16px; width:38%; border-radius:13px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
