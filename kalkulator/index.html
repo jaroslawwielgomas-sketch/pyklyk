@@ -1299,7 +1299,7 @@
 
           <div class="pyk-actions pyk-summary-actions">
             <button class="pyk-button pyk-button-primary" type="button" id="likeOfferBtn">TAK, sprawdź dostępność</button>
-            <a id="fullOfferPdf" style="grid-column:1/-1;text-align:center;padding:12px;color:var(--pyk-gold-dark);text-decoration:underline" href="/assets/pdf/oferta-weselna-pyk-lyk.pdf?v=20261227-pdf" download="Oferta-weselna-Pyk-Lyk.pdf">Pobierz pełną ofertę weselną (PDF)</a>
+            <a id="fullOfferPdf" style="grid-column:1/-1;text-align:center;padding:12px;color:var(--pyk-gold-dark);text-decoration:underline" href="/assets/pdf/oferta-weselna-pyk-lyk.pdf?v=20261227-pdf2" download="Oferta-weselna-Pyk-Lyk.pdf">Pobierz pełną ofertę weselną (PDF)</a>
             <div class="pyk-summary-contact-actions">
               <a class="pyk-button pyk-button-call" href="tel:+48513595540" aria-label="Zadzwoń pod numer 513 595 540">
                 <span class="pyk-call-label">Zadzwoń</span>
@@ -1868,6 +1868,14 @@
       }
 
 
+      const entryUrl = new URL(location.href);
+      const fromOfferPdf = entryUrl.searchParams.get("utm_source") === "oferta_pdf" ||
+        (!entryUrl.searchParams.has("utm_source") && entryUrl.hash === "#oferta-pdf");
+      function leadPageUrl() {
+        const url = new URL(window.PykAttribution?.leadUrl(true) || location.href);
+        if (fromOfferPdf) url.searchParams.set("utm_source", "oferta_pdf");
+        return url.href;
+      }
       let emailProof = null;
       // Price preview only. Never grant a CRM verification token for the business address.
       const isBusinessPreview = email => email === "kontakt@pyklyk.pl";
@@ -1879,7 +1887,7 @@
           draft19:"1", date:quote.date, guests:String(quote.guests), location:quote.location,
           distance:String(quote.distance), bar:quote.bar, total:String(quote.total),
           packages:quote.selectedPackages.map(item=>item.shortName).join(", "),
-          pageUrl:window.PykAttribution?.leadUrl(true) || location.origin+location.pathname
+          pageUrl:leadPageUrl()
         };
         const box=document.createElement("dialog");
         box.id="pyk-proof";
@@ -2374,8 +2382,8 @@
             lastContact: "",
             note: [buildLeadNote(payload.quote, payload.event), offerRequestAt ? `Prośba o przesłanie wyceny i kontakt w sprawie oferty: ${offerRequestAt}` : ""].filter(Boolean).join("\n"),
             feedback: payload.feedback || "",
-            source: "kalkulator-pyklyk",
-            pageUrl: window.PykAttribution?.leadUrl(true) || window.location.href,
+            source: fromOfferPdf ? "kalkulator-Oferta PDF" : "kalkulator-pyklyk",
+            pageUrl: leadPageUrl(),
             consent: offerRequestAt ? "tak" : "nie",
             userAgent: navigator.userAgent
           };
