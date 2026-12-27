@@ -6,6 +6,7 @@
   const burger = one('.burger');
   const nav = one('#menu-glowne');
   const offer = one('.offer-nav');
+  if (burger && nav && offer) {
   function setNav(open) {
     nav.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
@@ -32,7 +33,8 @@
   });
   matchMedia('(max-width:1050px)').addEventListener('change', () => setNav(false));
 
-  const menu = one('#menu-dialog');
+  }
+const menu = one('#menu-dialog');
   function showCard(card, extras = false) {
     many('.choice').forEach(button => button.setAttribute('aria-pressed', String(button.getAttribute('aria-controls') === card)));
     many('.full-card').forEach(section => { section.hidden = section.id !== card; });
