@@ -71,3 +71,6 @@ body.of-nav-open .of-mobile-toggle span:nth-child(3){transform:translateY(-6px) 
 
 /* Keep long headings and controls within a single mobile column during font swap. */
 @media(max-width:760px){.of-hero,.of-two,.of-cards,.of-form-grid{grid-template-columns:minmax(0,1fr)}.of-hero,.of-two,.of-cards{overflow-wrap:anywhere}}
+
+.of-form .event-description textarea{min-height:104px;resize:vertical;line-height:1.45;font-weight:400}.event-description .optional{color:#685d4c;font-weight:400}
+.event-description textarea::placeholder{color:#74695e;opacity:1}
