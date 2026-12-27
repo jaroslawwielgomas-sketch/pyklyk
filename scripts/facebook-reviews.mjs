@@ -1,5 +1,5 @@
 // Editorial rotation only. No event location is inferred from a testimonial.
-const selection = {
+export const selection = {
   "warszawa": [
     [
       "Alicja",

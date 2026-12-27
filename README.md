@@ -39,15 +39,10 @@ Daty `lastmod` w `sitemap.xml` aktualizuj zgodnie z rzeczywistą datą istotnej 
 
 ## Podstrony lokalne i sekcja „Gdzie działamy”
 
-Treści 13 podstron `drink-bar-{miasto}/` znajdują się w `scripts/locations.mjs`.
-Po zmianach uruchom `node scripts/build-locations.mjs` i dodaj wynikowe pliki HTML
-do commita. Skrypt tworzy pełny HTML, metadane, dane Service/BreadcrumbList/FAQPage,
-mapę witryny i statyczne linki w stopkach strony głównej oraz podstron ofertowych.
-Korzysta z nagłówka, stopki i formularza oferty imprez firmowych.
-Po zmianie ich struktury sprawdź wynik generowania. Style są w
-`shared/locations.css`. Oferta weselna korzysta z osobnych plików
-`barman-na-wesele/wesele.css` i `barman-na-wesele/wesele.js` oraz ze wspólnej
-obsługi formularza. Generator aktualizuje w jej stopce wyłącznie linki do miast.
+Treść lokalna i metadane pochodzą z scripts/miasta.mjs, scripts/locations.mjs i scripts/location-details.mjs. Opinie pobierane są z scripts/facebook-reviews.mjs.
+Po zmianach uruchom node scripts/build-locations.mjs, następnie npm run build:assets.
+Generator korzysta z formularza oferty weselnej i aktualizuje linki w stopkach.
+Strony miast współdzielą style i skrypty oferty weselnej. Ich własne style, wybór miasta i klasyfikator znajdują się w lokalnie/. Przy zmianie obsługi wysyłki w shared/conversation.js sprawdź też lokalnie/rozmowa.js.
 
 Każdemu miastu można dodać tablicę `photos` z obiektami `file` (nazwa WebP bez
 rozszerzenia z `assets/img/`), `alt` i `caption`. Dla zdjęć z wersjami 480/800/1200
