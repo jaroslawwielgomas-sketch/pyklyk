@@ -1876,6 +1876,16 @@
         if (fromOfferPdf) url.searchParams.set("utm_source", "oferta_pdf");
         return url.href;
       }
+      function leadSource() {
+        const url = new URL(leadPageUrl());
+        const source = (url.searchParams.get("utm_source") || "").toLowerCase();
+        const content = (url.searchParams.get("utm_content") || "").toLowerCase();
+        if (source === "weselezklasa") {
+          return content === "pdf" ? "kalkulator-Oferta PDF Wesele z Klasą" : "kalkulator-Wesele z Klasą";
+        }
+        if (fromOfferPdf || source === "oferta_pdf") return "kalkulator-Oferta PDF";
+        return "kalkulator-pyklyk";
+      }
       let emailProof = null;
       // Price preview only. Never grant a CRM verification token for the business address.
       const isBusinessPreview = email => email === "kontakt@pyklyk.pl";
@@ -1887,7 +1897,7 @@
           draft19:"1", date:quote.date, guests:String(quote.guests), location:quote.location,
           distance:String(quote.distance), bar:quote.bar, total:String(quote.total),
           packages:quote.selectedPackages.map(item=>item.shortName).join(", "),
-          pageUrl:leadPageUrl()
+          source:leadSource(), pageUrl:leadPageUrl()
         };
         const box=document.createElement("dialog");
         box.id="pyk-proof";
@@ -2382,7 +2392,7 @@
             lastContact: "",
             note: [buildLeadNote(payload.quote, payload.event), offerRequestAt ? `Prośba o przesłanie wyceny i kontakt w sprawie oferty: ${offerRequestAt}` : ""].filter(Boolean).join("\n"),
             feedback: payload.feedback || "",
-            source: fromOfferPdf ? "kalkulator-Oferta PDF" : "kalkulator-pyklyk",
+            source: leadSource(),
             pageUrl: leadPageUrl(),
             consent: offerRequestAt ? "tak" : "nie",
             userAgent: navigator.userAgent
