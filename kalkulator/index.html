@@ -1396,7 +1396,7 @@
         warsaw: { lat: 52.2297, lon: 21.0122 }
       };
 
-      const PRICE_TIERS = [
+      const LEGACY_TIERS = [
         { min: 1, max: 50, standard: 2994, allBest: 3646, dolce: 273, gentlemen: 267, meister: 233, fruit: 351 },
         { min: 51, max: 70, standard: 3841, allBest: 4484, dolce: 337, gentlemen: 267, meister: 295, fruit: 395 },
         { min: 71, max: 99, standard: 3855, allBest: 4808, dolce: 337, gentlemen: 267, meister: 307, fruit: 454 },
@@ -1405,6 +1405,29 @@
         { min: 156, max: 175, standard: 4467, allBest: 5750, dolce: 680, gentlemen: 428, meister: 535, fruit: 792 },
         { min: 176, max: 205, standard: 4787, allBest: 6400, dolce: 794, gentlemen: 498, meister: 605, fruit: 966 },
         { min: 206, max: 230, standard: 4950, allBest: 6850, dolce: 869, gentlemen: 597, meister: 725, fruit: 1113 }
+      ];
+
+      // PLN, 2027. Minimum service charge through 50, then 10-guest bands.
+      const PRICE_TIERS = [
+        { min: 1, max: 50, standard: 3150, allBest: 3830, dolce: 290, gentlemen: 290, meister: 250, fruit: 370 },
+        { min: 51, max: 60, standard: 4040, allBest: 4710, dolce: 360, gentlemen: 290, meister: 310, fruit: 420 },
+        { min: 61, max: 70, standard: 4050, allBest: 4890, dolce: 360, gentlemen: 290, meister: 320, fruit: 450 },
+        { min: 71, max: 80, standard: 4060, allBest: 5050, dolce: 360, gentlemen: 290, meister: 330, fruit: 480 },
+        { min: 81, max: 90, standard: 4090, allBest: 5070, dolce: 380, gentlemen: 290, meister: 350, fruit: 480 },
+        { min: 91, max: 100, standard: 4120, allBest: 5100, dolce: 410, gentlemen: 290, meister: 380, fruit: 480 },
+        { min: 101, max: 110, standard: 4230, allBest: 5250, dolce: 450, gentlemen: 330, meister: 400, fruit: 550 },
+        { min: 111, max: 120, standard: 4340, allBest: 5410, dolce: 490, gentlemen: 370, meister: 420, fruit: 620 },
+        { min: 121, max: 130, standard: 4450, allBest: 5570, dolce: 530, gentlemen: 410, meister: 450, fruit: 690 },
+        { min: 131, max: 140, standard: 4550, allBest: 5760, dolce: 610, gentlemen: 430, meister: 500, fruit: 750 },
+        { min: 141, max: 150, standard: 4650, allBest: 5950, dolce: 680, gentlemen: 440, meister: 550, fruit: 810 },
+        { min: 151, max: 160, standard: 4760, allBest: 6180, dolce: 750, gentlemen: 470, meister: 590, fruit: 880 },
+        { min: 161, max: 170, standard: 4890, allBest: 6450, dolce: 790, gentlemen: 500, meister: 610, fruit: 950 },
+        { min: 171, max: 180, standard: 5030, allBest: 6720, dolce: 840, gentlemen: 530, meister: 640, fruit: 1020 },
+        { min: 181, max: 190, standard: 5090, allBest: 6880, dolce: 870, gentlemen: 560, meister: 680, fruit: 1070 },
+        { min: 191, max: 200, standard: 5150, allBest: 7040, dolce: 890, gentlemen: 600, meister: 720, fruit: 1120 },
+        { min: 201, max: 210, standard: 5210, allBest: 7200, dolce: 920, gentlemen: 630, meister: 770, fruit: 1170 },
+        { min: 211, max: 220, standard: 5270, allBest: 7360, dolce: 950, gentlemen: 660, meister: 810, fruit: 1220 },
+        { min: 221, max: 230, standard: 5330, allBest: 7520, dolce: 980, gentlemen: 690, meister: 850, fruit: 1270 }
       ];
 
       const PACKAGES = [
@@ -2102,7 +2125,8 @@
       }
 
       function calculateQuote(data) {
-        const tier = PRICE_TIERS.find((item) => data.guests >= item.min && data.guests <= item.max);
+        const year = Number(data.date.slice(0, 4));
+        const tier = (year < 2027 ? LEGACY_TIERS : PRICE_TIERS).find((item) => data.guests >= item.min && data.guests <= item.max);
         if (!tier) return { ok: false, message: "Wycena indywidualna - skontaktuj się z nami.", contactCta: true, missingFields: getMissingContactFields(data) };
 
         const isAllBest = data.packages.includes("allbest");
@@ -2111,14 +2135,8 @@
         const discountPercent = isAllBest ? 0 : getDiscountPercent(selectedPackages.filter((item) => item.id !== "allbest").length);
         const travelKm = Math.max(0, Math.ceil(data.distance) - 50);
         const travelCost = travelKm * 1.5;
-        const year = Number(data.date.slice(0, 4));
-        // Preserve the 2027 service price, then apply the rate for the event year.
-        // Travel stays at 1.50 PLN/km and is identical for both cards.
-        const servicePrice = amount => {
-          if (year < 2027) return amount;
-          const base2027 = Math.round(amount * 105 / 100);
-          return Math.round(base2027 * (100 + 5 * (year - 2027)) / 100);
-        };
+        const servicePrice = amount => year < 2027 ? amount :
+          Math.round(amount * (100 + 5 * (year - 2027)) / 100);
         const card = isAllBest ? tier.allBest : tier.standard;
         const basePrice = servicePrice(card);
         const gross = servicePrice(card + addonsGross);
@@ -2404,7 +2422,9 @@
             nextContact: getNextContactDate(payload.event),
             lastContact: "",
             note: [buildLeadNote(payload.quote, payload.event), offerRequestAt ? `Prośba o przesłanie wyceny i kontakt w sprawie oferty: ${offerRequestAt}` : ""].filter(Boolean).join("\n"),
-            feedback: payload.feedback || "",
+            feedback: payload.event === "quote_unlocked" && payload.quote.isAllBest
+              ? `Dla porównania, Pakiet Standard z tym samym dojazdem kosztuje ${money.format(payload.quote.standardTotal)}.`
+              : payload.feedback || "",
             source: leadSource(),
             pageUrl: leadPageUrl(),
             consent: offerRequestAt ? "tak" : "nie",
