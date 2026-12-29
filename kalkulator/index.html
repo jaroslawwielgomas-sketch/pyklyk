@@ -428,6 +428,8 @@
 
     .pyk-breakdown-row strong { color: var(--pyk-ink); white-space: nowrap; }
 
+    .pyk-breakdown-row.is-saving, .pyk-breakdown-row.is-saving strong { color: #17613e; }
+
     .pyk-breakdown-row--term {
       margin: 0 -8px;
       padding: 8px;
@@ -2139,6 +2141,13 @@
           Math.round(amount * (100 + 5 * (year - 2027)) / 100);
         const card = isAllBest ? tier.allBest : tier.standard;
         const basePrice = servicePrice(card);
+        // Use successive subtotals so whole-zloty rounding matches the existing quote.
+        let subtotal = card;
+        const addonRows = isAllBest ? [] : selectedPackages.map(item => {
+          const before = servicePrice(subtotal);
+          subtotal += tier[item.id];
+          return [item.shortName, servicePrice(subtotal) - before];
+        });
         const gross = servicePrice(card + addonsGross);
         const net = servicePrice(card + addonsGross - Math.round(addonsGross * discountPercent));
         const discountValue = gross - net;
@@ -2153,6 +2162,13 @@
           selectedPackages,
           isAllBest,
           basePrice,
+          addonRows,
+          priceRows: [
+            [isAllBest ? "All The Best" : "Pakiet Standard", basePrice],
+            ...addonRows,
+            ...(discountValue ? [[`Rabat na dodatki ${Math.round(discountPercent * 100)}%`, -discountValue]] : []),
+            [`Transport (${Number(data.distance)} km)`, travelCost]
+          ],
           addonsGross: gross - basePrice,
           discountPercent,
           discountValue,
@@ -2163,6 +2179,10 @@
           standardTotal,
           total
         };
+      }
+
+      function priceLabel(value) {
+        return value === 0 ? "W cenie" : money.format(value);
       }
 
       function getDiscountPercent(count) {
@@ -2218,16 +2238,10 @@
           ? `All The Best kosztuje o ${money.format((quote.total - quote.standardTotal) / quote.guests)} więcej na osobę.` : "";
         discountNote.hidden = !quote.isAllBest && !quote.discountPercent;
         discountNote.textContent = quote.isAllBest ? "Twój wybór · All The Best" : `Rabat na pakiety dodatkowe: ${Math.round(quote.discountPercent * 100)}%`;
-        const breakdownRows = [
-          [quote.isAllBest ? "All The Best" : "Pakiet Standard", quote.basePrice],
-          ["Pakiety dodatkowe przed rabatem", quote.addonsGross],
-          [`Rabat ${Math.round(quote.discountPercent * 100)}%`, -quote.discountValue],
-          [`Dojazd (${quote.travelKm} km płatne)`, quote.travelCost]
-        ];
-        priceBreakdown.innerHTML = breakdownRows.filter(([, value]) => value !== 0).map(([label, value, rowClass = ""]) => `
-          <div class="pyk-breakdown-row ${rowClass}">
+        priceBreakdown.innerHTML = quote.priceRows.map(([label, value]) => `
+          <div class="pyk-breakdown-row${value <= 0 ? " is-saving" : ""}">
             <span>${label}</span>
-            <strong>${money.format(value)}</strong>
+            <strong>${priceLabel(value)}</strong>
           </div>
         `).join("");
       }
@@ -2422,8 +2436,9 @@
             nextContact: getNextContactDate(payload.event),
             lastContact: "",
             note: [buildLeadNote(payload.quote, payload.event), offerRequestAt ? `Prośba o przesłanie wyceny i kontakt w sprawie oferty: ${offerRequestAt}` : ""].filter(Boolean).join("\n"),
-            feedback: payload.event === "quote_unlocked" && payload.quote.isAllBest
-              ? `Dla porównania, Pakiet Standard z tym samym dojazdem kosztuje ${money.format(payload.quote.standardTotal)}.`
+            feedback: payload.event === "quote_unlocked"
+              ? payload.quote.priceRows.map(([name, value]) => `${name}: ${priceLabel(value)}`).join(" · ") +
+                (payload.quote.isAllBest ? `. Dla porównania, Pakiet Standard z tym samym dojazdem kosztuje ${money.format(payload.quote.standardTotal)}.` : "")
               : payload.feedback || "",
             source: leadSource(),
             pageUrl: leadPageUrl(),
@@ -2750,10 +2765,7 @@
               </div>
               <h2>Rozliczenie</h2>
               <ul>
-                <li>${quote.isAllBest ? "All The Best" : "Pakiet Standard"}: ${money.format(quote.basePrice)}</li>
-                <li>Pakiety dodatkowe przed rabatem: ${money.format(quote.addonsGross)}</li>
-                <li>Rabat: ${Math.round(quote.discountPercent * 100)}%, czyli ${money.format(quote.discountValue)}</li>
-                <li>Dojazd: ${money.format(quote.travelCost)}</li>
+                ${quote.priceRows.map(([name, value]) => `<li${value <= 0 ? ' style="color:#17613e"' : ""}>${escapeHtml(name)}: ${priceLabel(value)}</li>`).join("")}
   
               </ul>
               <h2>Co zapewniamy</h2>
