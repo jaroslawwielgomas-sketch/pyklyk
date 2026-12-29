@@ -44,7 +44,7 @@
     const email = form.elements.namedItem('email');
     const emailReady = email.value.trim() !== '' && email.validity.valid &&
       /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
-    const individual = guests > 230 || (date !== '' && Number(date.slice(0, 4)) >= 2031);
+    const individual = (guests > 0 && guests < 50) || guests > 230 || (date !== '' && Number(date.slice(0, 4)) >= 2031);
     return { eventReady, locationReady, menuReady, emailReady, individual };
   }
   function text(element, value) { if (element.textContent !== value) element.textContent = value; }

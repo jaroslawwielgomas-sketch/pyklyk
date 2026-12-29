@@ -1148,7 +1148,7 @@
                 <div class="pyk-guest-value"><input class="pyk-input" id="guestCount" name="guests" type="number" inputmode="numeric" min="1" max="300" step="1" value="120" aria-describedby="guestCountHelp" required><span aria-hidden="true">gości</span></div>
                 <input class="pyk-guest-slider" id="guestCountSlider" type="range" min="10" max="300" step="10" value="120" aria-label="Liczba gości — suwak co 10" aria-describedby="guestCountHelp">
                 <div class="pyk-guest-scale" aria-hidden="true"><span>10</span><span>300</span></div>
-                <small id="guestCountHelp">Powyżej 230 gości przygotujemy wycenę indywidualną.</small>
+                <small id="guestCountHelp">Do 49 gości i powyżej 230 osób przygotujemy wycenę indywidualną.</small>
               </div>
 
               <div class="pyk-field">
@@ -1230,7 +1230,7 @@
           <section class="pyk-band">
             <h3>Zapewniamy</h3>
             <ul>
-              <li>Dwuosobową obsługę barmańską od przygotowania baru do godziny 2:00 w nocy.</li>
+              <li id="staffingInfo">Dwuosobową obsługę barmańską od przygotowania baru do godziny 2:00 w nocy.</li>
               <li>Możliwość przedłużenia obsługi po ustalonym czasie: od 400 zł za każdą kolejną godzinę.</li>
               <li>Mobilny bar w wybranym wariancie: elegancki biały z ekoskóry albo stylowy drewniany.</li>
               <li>Profesjonalny sprzęt barmański oraz szkło dopasowane do rodzaju drinków.</li>
@@ -1255,7 +1255,7 @@
           <div class="pyk-field">
             <label for="clientEmail">Adres e-mail</label>
             <input class="pyk-input" id="clientEmail" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" inputmode="email" placeholder="np. anna@email.pl" required>
-            <small>Poznaj cenę i odbierz szczegółową ofertę na e-mail.</small>
+            <small id="emailHint">Poznaj cenę i odbierz szczegółową ofertę na e-mail.</small>
           </div>
 
           <button class="pyk-button pyk-button-primary" style="width:100%" type="submit" id="showQuoteBtn" aria-controls="quoteSummary">Poznaj cenę drink baru</button>
@@ -1381,7 +1381,7 @@
   <script src="/czarna-lista-konkurencji.min.js?v=e512e4d2097b"></script>
   <script src="/kalkulator/pomiar-wyceny.min.js?v=2bffc647088c"></script>
   <script src="/kalkulator/kontakt-telefoniczny.min.js?v=0eaf2141c3de"></script>
-  <script src="/kalkulator/przebieg-wyceny.min.js?v=d4b1e3b478a5"></script>
+  <script src="/kalkulator/przebieg-wyceny.min.js?v=cf5b6c00f602"></script>
   <script>
     (() => {
       "use strict";
@@ -1409,10 +1409,9 @@
         { min: 206, max: 230, standard: 4950, allBest: 6850, dolce: 869, gentlemen: 597, meister: 725, fruit: 1113 }
       ];
 
-      // PLN, 2027. Minimum service charge through 50, then 10-guest bands.
+      // PLN, 2027. Automatic pricing starts at 50 guests.
       const PRICE_TIERS = [
-        { min: 1, max: 50, standard: 3150, allBest: 3830, dolce: 290, gentlemen: 290, meister: 250, fruit: 370 },
-        { min: 51, max: 60, standard: 4040, allBest: 4710, dolce: 360, gentlemen: 290, meister: 310, fruit: 420 },
+        { min: 50, max: 60, standard: 4040, allBest: 4710, dolce: 360, gentlemen: 290, meister: 310, fruit: 420 },
         { min: 61, max: 70, standard: 4050, allBest: 4890, dolce: 360, gentlemen: 290, meister: 320, fruit: 450 },
         { min: 71, max: 80, standard: 4060, allBest: 5050, dolce: 360, gentlemen: 290, meister: 330, fruit: 480 },
         { min: 81, max: 90, standard: 4090, allBest: 5070, dolce: 380, gentlemen: 290, meister: 350, fruit: 480 },
@@ -1745,14 +1744,29 @@
         });
       }
 
+      function smallWedding(guests) {
+        return Number.isInteger(guests) && guests > 0 && guests < 50;
+      }
+
+      let smallSending = false;
       function syncPreviewButton() {
+        const small = smallWedding(Number(form.guests.value));
+        document.getElementById("staffingInfo").textContent = (small
+          ? "Obsługę jednego profesjonalnego barmana"
+          : "Dwuosobową obsługę barmańską") + " od przygotowania baru do godziny 2:00 w nocy.";
+        document.getElementById("emailHint").textContent = small
+          ? "Przygotujemy ofertę dopasowaną do terminu i miejsca Waszego wesela."
+          : "Poznaj cenę i odbierz szczegółową ofertę na e-mail.";
         const preview = isBusinessPreview(form.email.value.trim().toLowerCase());
         document.getElementById("quoteRequestNote").hidden = preview;
-        if (!showQuoteBtn.disabled) showQuoteBtn.textContent = preview ? "Pokaż podgląd bez wysyłki" : "Poznaj cenę drink baru";
+        if (!showQuoteBtn.disabled) showQuoteBtn.textContent = preview ? "Pokaż podgląd bez wysyłki" : small ? "Odbierz indywidualną wycenę" : "Poznaj cenę drink baru";
       }
 
       function handleInput(event) {
-        if (event.target.name === "email") syncPreviewButton();
+        if (!smallSending && showQuoteBtn.dataset.sent) {
+          delete showQuoteBtn.dataset.sent;
+          showQuoteBtn.disabled = false;
+        }
         offerRequestAt = "";
         if (event.target.name === "packages") {
           const inputs = form.querySelectorAll("input[name=\"packages\"]");
@@ -1993,7 +2007,12 @@
         if (showQuoteBtn.disabled) return;
         registerOfferRequest();
         const pending=getFormData();
-        if(validate(pending).ok){
+        const small = smallWedding(pending.guests);
+        if (small && isBlockedEmail(pending.email)) {
+          setAlert("Wycena dla tego adresu wymaga bezpośredniego kontaktu z nami.", true);
+          return;
+        }
+        if(small || validate(pending).ok){
           const email=pending.email;
           const domain=email.split("@")[1];
           const typo=new Map(Object.entries({"gmial.com":"gmail.com","gamil.com":"gmail.com","gmail.con":"gmail.com","gmail.co":"gmail.com","gmail.c":"gmail.com","gmai.com":"gmail.com","wp.p":"wp.pl","onet.p":"onet.pl"})).get(domain);
@@ -2001,6 +2020,26 @@
             updateQuote(false);
             setAlert(typo?"Sprawdź adres e-mail. Czy chodzi o "+typo+"?":"Podaj poprawny adres e-mail, na który możemy wysłać ofertę.",true);
             form.email.focus();return;
+          }
+          if (small) {
+            const error = validateContactRequest(pending);
+            if (error) return setAlert(error, true);
+            if (isBusinessPreview(email)) return setAlert("Podgląd firmowy. Wesele do 49 gości wymaga indywidualnej wyceny. Bez zapisu i wysyłki.", true);
+            smallSending = true;
+            let saved = false;
+            try {
+              saved = await handleLockedContactRequest(showQuoteBtn);
+            } finally {
+              smallSending = false;
+              if (JSON.stringify(getFormData()) !== JSON.stringify(pending)) {
+                showQuoteBtn.disabled = false;
+                updateQuote();
+              } else if (saved) {
+                showQuoteBtn.dataset.sent = "1";
+                lockedState.innerHTML = "<strong>Dziękujemy za zapytanie!</strong><span>Przygotujemy ofertę i odpowiemy na podany adres e-mail.</span>";
+              }
+            }
+            return;
           }
           if(!isBusinessPreview(email) && !proofFor(email)){
             updateQuote(false);
@@ -2045,8 +2084,15 @@
         standardCardToggle.checked = !data.packages.includes("allbest");
         const allBestCardToggle = document.querySelector("#allBestCardToggle");
         if (allBestCardToggle) allBestCardToggle.checked = data.packages.includes("allbest");
-        const validation = validate(data);
+        syncPreviewButton();
         renderDrinkMenu(data.packages);
+        if (smallWedding(data.guests)) {
+          lastQuote = null;
+          showLocked("Przy weselach do 49 osób przygotowujemy indywidualną ofertę. Uzupełnij dane i wyślij zapytanie.");
+          lockedState.querySelector("strong").textContent = "Kameralne wesele? Przygotujemy ofertę specjalnie dla Was!";
+          return;
+        }
+        const validation = validate(data);
 
         if (!validation.ok) {
           lastQuote = null;
@@ -2128,6 +2174,7 @@
 
       function calculateQuote(data) {
         const year = Number(data.date.slice(0, 4));
+        if (smallWedding(data.guests)) return { ok: false, contactCta: true, message: getLockedContactReason(data) };
         const tier = (year < 2027 ? LEGACY_TIERS : PRICE_TIERS).find((item) => data.guests >= item.min && data.guests <= item.max);
         if (!tier) return { ok: false, message: "Wycena indywidualna - skontaktuj się z nami.", contactCta: true, missingFields: getMissingContactFields(data) };
 
@@ -2627,6 +2674,7 @@
           button.textContent = originalLabel;
           setAlert(leadUnconfirmedMessage, true);
         }
+        return saved;
       }
 
       function validateContactRequest(data) {
@@ -2653,6 +2701,7 @@
 
       function getLockedContactReason(data) {
         const year = data.date ? Number(data.date.slice(0, 4)) : 0;
+        if (smallWedding(data.guests)) return "Wycena indywidualna • wesele do 49 gości • 1 barman";
         if (data.guests > 230) return "Wycena indywidualna dla wydarzenia powyżej 230 gości.";
         if (year >= 2031) return "Wycena indywidualna dla terminu od 2031 roku.";
         return "Wycena indywidualna wymagająca kontaktu.";
@@ -2661,7 +2710,10 @@
       function buildContactRequestQuote(data, reason) {
         return {
           ...data,
-          selectedPackages: PACKAGES.filter((item) => data.packages.includes(item.id)),
+          selectedPackages: [
+            ...(smallWedding(data.guests) && !data.packages.includes("allbest") ? [{shortName: "Pakiet Standard"}] : []),
+            ...PACKAGES.filter((item) => data.packages.includes(item.id))
+          ],
           total: "Wycena indywidualna",
           customReason: reason
         };
