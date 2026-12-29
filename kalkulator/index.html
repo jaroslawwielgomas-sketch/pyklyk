@@ -1880,6 +1880,10 @@
         const url = new URL(leadPageUrl());
         const source = (url.searchParams.get("utm_source") || "").toLowerCase();
         const content = (url.searchParams.get("utm_content") || "").toLowerCase();
+        const campaign = (url.searchParams.get("utm_campaign") || "").toLowerCase();
+        if (source === "google" && (campaign === "wizytowka" || campaign === "gbp_miasta")) {
+          return "Kalkulator – Google Maps";
+        }
         if (source === "weselezklasa") {
           return content === "pdf" ? "kalkulator-Oferta PDF Wesele z Klasą" : "kalkulator-Wesele z Klasą";
         }
