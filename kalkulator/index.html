@@ -1253,11 +1253,11 @@
           <div class="pyk-field">
             <label for="clientEmail">Adres e-mail</label>
             <input class="pyk-input" id="clientEmail" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" inputmode="email" placeholder="np. anna@email.pl" required>
-            <small>Na ten adres wyślemy podsumowanie oferty.</small>
+            <small>Poznaj cenę i odbierz szczegółową ofertę na e-mail.</small>
           </div>
 
-          <button class="pyk-button pyk-button-primary" style="width:100%" type="submit" id="showQuoteBtn" aria-controls="quoteSummary">Pokaż cenę i wyślij podsumowanie</button>
-          <p class="pyk-request-note" id="quoteRequestNote">Klikając przycisk, prosisz o wycenę i kontakt w jej sprawie. Wyślemy Ci 4-cyfrowy kod. Zapiszemy adres i szczegóły wyceny także wtedy, gdy nie wpiszesz kodu. W takim przypadku możemy przesłać Ci wycenę ręcznie. <a href="/polityka-prywatnosci.html" target="_blank" rel="noopener">Polityka prywatności</a>.</p>
+          <button class="pyk-button pyk-button-primary" style="width:100%" type="submit" id="showQuoteBtn" aria-controls="quoteSummary">Poznaj cenę drink baru</button>
+          <p class="pyk-request-note" id="quoteRequestNote"><strong style="display:block;text-align:center;margin-bottom:8px">Bezpłatnie i bez zobowiązań.</strong>Podając e-mail, prosisz o wycenę i kontakt w jej sprawie. <a href="/polityka-prywatnosci.html" target="_blank" rel="noopener">Polityka prywatności</a>.</p>
           <div class="pyk-alert" id="formAlert" role="alert"></div>
         </form>
       </section>
@@ -1289,6 +1289,10 @@
             <span class="pyk-muted" id="discountNote">Rabat: 0%</span>
           </div>
 
+          <div id="standardComparison" hidden style="margin-bottom:16px;padding:14px;border:1px solid var(--pyk-line);border-radius:14px">
+            <div class="pyk-breakdown-row"><span>Pakiet Standard</span><strong id="standardTotal"></strong></div>
+            <small class="pyk-muted" id="priceDifference"></small>
+          </div>
           <div class="pyk-breakdown" id="priceBreakdown"></div>
 
           <div class="pyk-contact-next"><h3>Sprawdź dostępność terminu</h3><p>Wyślij niezobowiązujące zapytanie. Odpowiemy na podany adres e-mail.</p></div>
@@ -1375,7 +1379,7 @@
   <script src="/czarna-lista-konkurencji.min.js?v=e512e4d2097b"></script>
   <script src="/kalkulator/pomiar-wyceny.min.js?v=2bffc647088c"></script>
   <script src="/kalkulator/kontakt-telefoniczny.min.js?v=0eaf2141c3de"></script>
-  <script src="/kalkulator/przebieg-wyceny.min.js?v=6f79846c51d4"></script>
+  <script src="/kalkulator/przebieg-wyceny.min.js?v=d4b1e3b478a5"></script>
   <script>
     (() => {
       "use strict";
@@ -1719,7 +1723,7 @@
       function syncPreviewButton() {
         const preview = isBusinessPreview(form.email.value.trim().toLowerCase());
         document.getElementById("quoteRequestNote").hidden = preview;
-        if (!showQuoteBtn.disabled) showQuoteBtn.textContent = preview ? "Pokaż podgląd bez wysyłki" : "Pokaż cenę i wyślij podsumowanie";
+        if (!showQuoteBtn.disabled) showQuoteBtn.textContent = preview ? "Pokaż podgląd bez wysyłki" : "Poznaj cenę drink baru";
       }
 
       function handleInput(event) {
@@ -2034,7 +2038,7 @@
 
         if (!reveal) {
           lastQuote = null;
-          showLocked('Kliknij „Pokaż cenę i wyślij podsumowanie” pod sekcją „Zapewniamy”, aby zobaczyć cenę.');
+          showLocked('Kliknij „Poznaj cenę drink baru” pod sekcją „Zapewniamy”, aby zobaczyć cenę.');
           return;
         }
         lastQuote = quote;
@@ -2060,7 +2064,7 @@
           return { ok: false, message: "Ta data już minęła. Wybierz przyszły termin." };
         }
         const year = Number(data.date.slice(0, 4));
-        if (year >= 2029) {
+        if (year >= 2031) {
           return { ok: false, message: "Wycena niedostępna na ten rok - skontaktuj się z nami.", critical: true, contactCta: true, missingFields: getMissingContactFields(data) };
         }
         if (!data.location) return { ok: false, message: "Wpisz lokalizację wydarzenia." };
@@ -2105,16 +2109,24 @@
         const selectedPackages = PACKAGES.filter((item) => data.packages.includes(item.id));
         const addonsGross = isAllBest ? 0 : selectedPackages.filter((item) => item.id !== "allbest").reduce((sum, item) => sum + tier[item.id], 0);
         const discountPercent = isAllBest ? 0 : getDiscountPercent(selectedPackages.filter((item) => item.id !== "allbest").length);
-        const discountValue = Math.round(addonsGross * discountPercent);
-        const addonsNet = addonsGross - discountValue;
         const travelKm = Math.max(0, Math.ceil(data.distance) - 50);
         const travelCost = travelKm * 1.5;
         const year = Number(data.date.slice(0, 4));
-        const yearMultiplier = year === 2027 ? 1.05 : year === 2028 ? 1.10 : 1;
-        const basePrice = isAllBest ? tier.allBest : tier.standard;
-        const beforeYearMargin = basePrice + addonsNet + travelCost;
-        const yearMargin = Math.round(beforeYearMargin * (yearMultiplier - 1));
-        const total = Math.round(beforeYearMargin * yearMultiplier);
+        // Preserve the 2027 service price, then apply the rate for the event year.
+        // Travel stays at 1.50 PLN/km and is identical for both cards.
+        const servicePrice = amount => {
+          if (year < 2027) return amount;
+          const base2027 = Math.round(amount * 105 / 100);
+          return Math.round(base2027 * (100 + 5 * (year - 2027)) / 100);
+        };
+        const card = isAllBest ? tier.allBest : tier.standard;
+        const basePrice = servicePrice(card);
+        const gross = servicePrice(card + addonsGross);
+        const net = servicePrice(card + addonsGross - Math.round(addonsGross * discountPercent));
+        const discountValue = gross - net;
+        const addonsNet = net - basePrice;
+        const total = net + travelCost;
+        const standardTotal = servicePrice(tier.standard) + travelCost;
 
         return {
           ok: true,
@@ -2123,15 +2135,14 @@
           selectedPackages,
           isAllBest,
           basePrice,
-          addonsGross,
+          addonsGross: gross - basePrice,
           discountPercent,
           discountValue,
           addonsNet,
           travelKm,
           travelCost,
           year,
-          yearMargin,
-          yearMultiplier,
+          standardTotal,
           total
         };
       }
@@ -2183,21 +2194,19 @@
         resetOfferSuccess();
 
         totalPrice.textContent = money.format(quote.total);
-        discountNote.textContent = quote.isAllBest ? "Finalny cennik All The Best" : `Rabat na pakiety dodatkowe: ${Math.round(quote.discountPercent * 100)}%`;
+        document.getElementById("standardComparison").hidden = !quote.isAllBest;
+        document.getElementById("standardTotal").textContent = money.format(quote.standardTotal);
+        document.getElementById("priceDifference").textContent = quote.isAllBest
+          ? `All The Best kosztuje o ${money.format((quote.total - quote.standardTotal) / quote.guests)} więcej na osobę.` : "";
+        discountNote.hidden = !quote.isAllBest && !quote.discountPercent;
+        discountNote.textContent = quote.isAllBest ? "Twój wybór · All The Best" : `Rabat na pakiety dodatkowe: ${Math.round(quote.discountPercent * 100)}%`;
         const breakdownRows = [
           [quote.isAllBest ? "All The Best" : "Pakiet Standard", quote.basePrice],
           ["Pakiety dodatkowe przed rabatem", quote.addonsGross],
           [`Rabat ${Math.round(quote.discountPercent * 100)}%`, -quote.discountValue],
           [`Dojazd (${quote.travelKm} km płatne)`, quote.travelCost]
         ];
-        if (quote.yearMargin > 0) {
-          breakdownRows.push([
-            `Termin w ${quote.year} r. (+${Math.round((quote.yearMultiplier - 1) * 100)}%)`,
-            quote.yearMargin,
-            "pyk-breakdown-row--term"
-          ]);
-        }
-        priceBreakdown.innerHTML = breakdownRows.map(([label, value, rowClass = ""]) => `
+        priceBreakdown.innerHTML = breakdownRows.filter(([, value]) => value !== 0).map(([label, value, rowClass = ""]) => `
           <div class="pyk-breakdown-row ${rowClass}">
             <span>${label}</span>
             <strong>${money.format(value)}</strong>
@@ -2610,7 +2619,7 @@
       function getLockedContactReason(data) {
         const year = data.date ? Number(data.date.slice(0, 4)) : 0;
         if (data.guests > 230) return "Wycena indywidualna dla wydarzenia powyżej 230 gości.";
-        if (year >= 2029) return "Wycena indywidualna dla terminu od 2029 roku.";
+        if (year >= 2031) return "Wycena indywidualna dla terminu od 2031 roku.";
         return "Wycena indywidualna wymagająca kontaktu.";
       }
 
@@ -2655,9 +2664,7 @@
           bar: escapeHtml(quote.bar),
           distance: escapeHtml(quote.distance)
         };
-        const yearAdjustment = quote.yearMargin > 0
-          ? `<li>Termin w ${quote.year} r. (+${Math.round((quote.yearMultiplier - 1) * 100)}%): ${money.format(quote.yearMargin)}</li>`
-          : "";
+
 
         return `<!doctype html>
           <html lang="pl">
@@ -2711,6 +2718,7 @@
               <div class="price-box">
                 <div class="eyebrow">Szacowana cena brutto</div>
                 <strong class="price">${money.format(quote.total)}</strong>
+                ${quote.isAllBest ? `<p>Twój wybór · All The Best<br>Pakiet Standard z tym samym dojazdem: ${money.format(quote.standardTotal)}</p>` : ""}
               </div>
               <div class="grid">
                 <div class="box"><strong>Data</strong><br>${printable.date}</div>
@@ -2726,7 +2734,7 @@
                 <li>Pakiety dodatkowe przed rabatem: ${money.format(quote.addonsGross)}</li>
                 <li>Rabat: ${Math.round(quote.discountPercent * 100)}%, czyli ${money.format(quote.discountValue)}</li>
                 <li>Dojazd: ${money.format(quote.travelCost)}</li>
-                ${yearAdjustment}
+  
               </ul>
               <h2>Co zapewniamy</h2>
               <ul>

@@ -44,7 +44,7 @@
     const email = form.elements.namedItem('email');
     const emailReady = email.value.trim() !== '' && email.validity.valid &&
       /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
-    const individual = guests > 230 || (date !== '' && Number(date.slice(0, 4)) >= 2029);
+    const individual = guests > 230 || (date !== '' && Number(date.slice(0, 4)) >= 2031);
     return { eventReady, locationReady, menuReady, emailReady, individual };
   }
   function text(element, value) { if (element.textContent !== value) element.textContent = value; }
@@ -74,7 +74,7 @@
       'Podaj lokalizację i dystans od Warszawy.',
       'Wybierz bar i kartę drinków. Pakiety dodatkowe są opcjonalne.',
       'Podaj e-mail, na który otrzymasz podsumowanie.',
-      config.individual ? 'Wyślij zapytanie — przygotujemy indywidualną wycenę.' : 'Kliknij „Pokaż cenę i wyślij podsumowanie”.',
+      config.individual ? 'Wyślij zapytanie — przygotujemy indywidualną wycenę.' : 'Kliknij „Poznaj cenę drink baru”.',
       'Znasz już cenę. Zapytaj o dostępność terminu lub zadzwoń.'
     ];
     text(next, count === completed.length

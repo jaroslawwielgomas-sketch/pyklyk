@@ -15,7 +15,7 @@ Repozytorium strony Pyk Łyk i kalkulatora wyceny mobilnego baru na wesele.
 
 ## Zgłoszenia z kalkulatora
 
-Kalkulator pozwala wysłać zapytanie o dostępność terminu lub poprosić o wycenę indywidualną. Wydarzenia od 2029 roku są wyceniane indywidualnie. Kalkulator pokazuje potwierdzenie zapisu po odpowiedzi Google Apps Script.
+Kalkulator pozwala wysłać zapytanie o dostępność terminu lub poprosić o wycenę indywidualną. Ceny usług na 2027 zawierają dotychczasowe 5%, na 2028–2030 rosną o 5, 10 i 15% względem 2027. Dojazd jest liczony osobno. Wydarzenia od 2031 roku są wyceniane indywidualnie. Kalkulator pokazuje potwierdzenie zapisu po odpowiedzi Google Apps Script.
 
 Wdrożony projekt Apps Script obsługuje arkusz leadów i powiadomienia na `kontakt@pyklyk.pl`. Plik `google-apps-script-leady-crm.gs` w repozytorium zawiera starszą kopię kodu. Aktywną wersję sprawdzisz w projekcie Apps Script w menu **Wdróż → Zarządzaj wdrożeniami**.
 
