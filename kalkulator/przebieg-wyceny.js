@@ -53,8 +53,8 @@
     const configured = config.eventReady && config.locationReady && config.menuReady;
     ready.hidden = !configured;
     text(ready, config.individual
-      ? 'Twoja konfiguracja jest gotowa. Podaj e-mail, a przygotujemy dla Ciebie indywidualną wycenę.'
-      : 'Twoja konfiguracja jest gotowa. Podaj e-mail, a natychmiast zobaczysz cenę i otrzymasz wycenę na skrzynkę.');
+      ? 'Podaj e-mail, a przygotujemy indywidualną wycenę.'
+      : 'Podaj e-mail i potwierdź adres, aby zobaczyć wycenę.');
     text(resultLabel, config.individual ? 'Poproś o wycenę' : 'Twoja wycena');
     const completed = [config.eventReady, config.locationReady, config.menuReady,
       config.emailReady, quoteShown || individualSent, contacted];

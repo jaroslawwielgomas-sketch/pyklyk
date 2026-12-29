@@ -981,7 +981,7 @@
       .pyk-actions { grid-template-columns: 1fr 1fr; }
       .pyk-actions > .pyk-button-quiet { grid-column: 1 / -1; }
       .pyk-summary-actions .pyk-button-primary { grid-column: 1 / -1; }
-      .pyk-offer-bands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pyk-offer-bands { grid-template-columns: 1fr; }
       .pyk-drink-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
@@ -1120,7 +1120,31 @@
 #pyk-proof [role=status]{min-height:2.9em;font-size:14px}
 #pyk-proof button[type=button]{border:0;background:transparent;color:#64421d;text-decoration:underline;width:100%;min-height:44px;font:inherit;cursor:pointer}
 #pyk-proof button:disabled{opacity:.6}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://pyklyk.pl/kalkulator/", "name": "Kalkulator ceny drink baru na wesele - wycena | Pyk Łyk", "inLanguage": "pl-PL", "isPartOf": {"@id": "https://pyklyk.pl/#website"}, "about": {"@type": "Service", "name": "Obsługa barmańska wesela", "url": "https://pyklyk.pl/barman-na-wesele/", "provider": {"@id": "https://pyklyk.pl/#business"}}}</script>
+
+    .pyk-perks, #discountStatus, #perGuest { color:#326046; font-weight:700; font-size:.94rem }
+    .pyk-perks { display:flex; flex-wrap:wrap; gap:4px 18px; margin:10px 0 24px }
+    .pyk-savings { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin:12px 0 4px }
+    .pyk-savings span { text-align:center; font-size:.84rem; padding:10px 2px; border-radius:14px; border:1px solid var(--pyk-line); background:var(--pyk-surface) }
+    .pyk-savings b { display:block; font-size:1.16rem; color:var(--pyk-gold-dark) }
+    .pyk-savings .active { background:#e9f2e7; color:#204930; border-color:#427154; box-shadow:inset 0 0 0 1px #427154 }
+    .pyk-savings .active b { color:inherit }
+    .pyk-more summary { cursor:pointer; padding:12px 0; color:var(--pyk-gold-dark); font-weight:700; line-height:1.4 }
+    .pyk-more summary:focus-visible { outline:2px solid currentColor }
+    .pyk-band .pyk-included li::before { content:"✓"; background:none; color:#326046; margin:0; font-weight:bold }
+    .pyk-band .pyk-client { margin:4px 0 0; padding-top:14px; border-top:1px solid var(--pyk-line); font-size:.92rem }
+    .pyk-band .pyk-more[open] ul { margin-bottom:14px }
+    .pyk-other { grid-column:1/-1; margin:0; font-size:.9rem; color:var(--pyk-muted); text-align:center }
+    .pyk-other a { color:var(--pyk-gold-dark); text-decoration:underline }
+    .pyk-summary .pyk-contact-next { margin-bottom:0; font-size:.9rem }
+    .pyk-summary-actions #callbackOpen { grid-column:1/-1; margin:0 }
+    .pyk-summary-actions .pyk-summary-contact-actions { grid-template-columns:1fr }
+    .pyk-summary-actions #pdfOfferBtn, .pyk-summary-actions #individualQuoteBtn, .pyk-summary-actions .pyk-button-call { background:transparent; color:var(--pyk-gold-dark); font-size:.92rem; box-shadow:none; min-height:44px; padding:8px; border:none; text-decoration:underline }
+    .pyk-summary-actions .pyk-button-call { flex-direction:row; flex-wrap:wrap; gap:6px; order:2 }
+    .pyk-summary-actions .pyk-button-call span { color:inherit; font-size:inherit }
+    #bestMenu { scroll-margin-top:20px }
+    #perGuest { font-size:1.12rem }
+    @media(max-width:420px) { .pyk-savings span {font-size:.77rem} }
+  </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://pyklyk.pl/kalkulator/", "name": "Kalkulator ceny drink baru na wesele - wycena | Pyk Łyk", "inLanguage": "pl-PL", "isPartOf": {"@id": "https://pyklyk.pl/#website"}, "about": {"@type": "Service", "name": "Obsługa barmańska wesela", "url": "https://pyklyk.pl/barman-na-wesele/", "provider": {"@id": "https://pyklyk.pl/#business"}}}</script>
 </head>
 <body>
 <div class="pyk-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -1134,17 +1158,17 @@
           </a>
           <p class="pyk-eyebrow">Pyk Łyk Drink Bar</p>
         </div>
-        <h1 class="pyk-heading" id="calculatorTitle">Wycena mobilnego baru na Twoje wesele</h1>
-         <p class="pyk-lead">Planujecie <a href="/barman-na-wesele/">wesele w Warszawie lub okolicach</a>? Zastanawiacie się, ile kosztuje drink bar na wesele? W kilka chwil sprawdzicie orientacyjną cenę mobilnego baru Pyk Łyk z profesjonalną obsługą barmańską.</p>
-         <p class="pyk-lead">Kalkulator został przygotowany z myślą o parach młodych planujących wesele. <a href="/barman-na-impreze-firmowa/#kontakt">Imprezy firmowe</a> i <a href="/barman-na-impreze-okolicznosciowa/#kontakt">okolicznościowe</a> wyceniamy indywidualnie.</p>
+        <h1 class="pyk-heading" id="calculatorTitle">Ile kosztuje drink bar na Wasze wesele?</h1>
+        <p class="pyk-lead">Wybierzcie bar, skomponujcie menu i poznajcie cenę dopasowaną do Waszego przyjęcia.</p>
+        <p class="pyk-perks"><span>✓ Bezpłatna wycena</span><span>✓ Bez zobowiązań</span></p>
 
         <form class="pyk-form" id="quoteForm" autocomplete="on" novalidate>
           <fieldset class="pyk-fieldset">
-            <legend class="pyk-legend">Dane wydarzenia</legend>
+            <legend class="pyk-legend">Dane wesela</legend>
             <div class="pyk-grid pyk-event-grid">
 
               <div class="pyk-field">
-                <label for="guestCount">Ilość gości</label>
+                <label for="guestCount">Liczba gości</label>
                 <div class="pyk-guest-value"><input class="pyk-input" id="guestCount" name="guests" type="number" inputmode="numeric" min="1" max="300" step="1" value="120" aria-describedby="guestCountHelp" required><span aria-hidden="true">gości</span></div>
                 <input class="pyk-guest-slider" id="guestCountSlider" type="range" min="10" max="300" step="10" value="120" aria-label="Liczba gości — suwak co 10" aria-describedby="guestCountHelp">
                 <div class="pyk-guest-scale" aria-hidden="true"><span>10</span><span>300</span></div>
@@ -1152,14 +1176,14 @@
               </div>
 
               <div class="pyk-field">
-                <label for="eventDate">Data wydarzenia</label>
+                <label for="eventDate">Data wesela</label>
                 <input class="pyk-input" id="eventDate" name="date" type="date" required>
               </div>
 
             </div>
 
             <div class="pyk-field">
-              <label for="eventLocation">Lokalizacja</label>
+              <label for="eventLocation">Miejscowość lub adres sali weselnej</label>
               <input class="pyk-input" id="eventLocation" name="location" type="text" autocomplete="off" placeholder="Dokładny adres sali lub miejscowość" required>
               <div class="pyk-location-tools">
                 <button class="pyk-button pyk-button-quiet pyk-distance-button" type="button" id="calculateDistanceBtn">Oblicz dystans od Warszawy</button>
@@ -1217,7 +1241,13 @@
 
           <fieldset class="pyk-fieldset">
             <legend class="pyk-legend">Pakiety dodatkowe</legend>
-            <p class="pyk-package-hint">Rozszerz kartę Standard o dodatkowe pakiety i odkryj jeszcze więcej wyjątkowych drinków.</p>
+            <p class="pyk-package-hint">Wybierz więcej i oszczędzaj. Rabat obejmuje dodatki do karty Standard.</p>
+            <div class="pyk-savings" aria-label="Rabaty na dodatki">
+              <span data-count="2">2 pakiety<b>−10%</b></span>
+              <span data-count="3">3 pakiety<b>−20%</b></span>
+              <span data-count="4">4 pakiety<b>−30%</b></span>
+            </div>
+            <small id="discountStatus" role="status" hidden></small>
             <a class="pyk-selected-menu-link" href="#selectedDrinkMenu">Zobacz wybrane menu ↑</a>
             <div class="pyk-package-grid" id="packageChoices"></div>
           </fieldset>
@@ -1228,9 +1258,15 @@
 
         <div class="pyk-offer-bands" aria-label="Zakres oferty">
           <section class="pyk-band">
-            <h3>Zapewniamy</h3>
-            <ul>
+            <h3>W cenie otrzymujecie</h3>
+            <ul class="pyk-included">
+              <li>Open bar bez limitów</li>
               <li id="staffingInfo">Dwuosobową obsługę barmańską od przygotowania baru do godziny 2:00 w nocy.</li>
+              <li>Mobilny bar i szkło</li>
+              <li>Alkohole do drinków, składniki i lód</li>
+            </ul>
+            <details class="pyk-more"><summary>Zobacz pełny zakres oferty</summary>
+            <ul>
               <li>Możliwość przedłużenia obsługi po ustalonym czasie: od 400 zł za każdą kolejną godzinę.</li>
               <li>Mobilny bar w wybranym wariancie: elegancki biały z ekoskóry albo stylowy drewniany.</li>
               <li>Profesjonalny sprzęt barmański oraz szkło dopasowane do rodzaju drinków.</li>
@@ -1239,27 +1275,25 @@
               <li>Napoje, soki, napoje gazowane oraz alkohole i likiery do realizacji menu.</li>
               <li>Menu drinków alkoholowych, bezalkoholowych oraz shotów.</li>
               <li>Transport w cenie do 50 km od Warszawy, a dalszy dojazd liczony zgodnie z kalkulatorem.</li>
-            </ul>
-          </section>
-          <section class="pyk-band">
-            <h3>Po stronie klienta</h3>
+            </ul></details>
+            <p class="pyk-client">Po Waszej stronie pozostaje około <strong>3–5 litrów czystej wódki weselnej</strong> do baru.</p>
+            <details class="pyk-more"><summary>Co jeszcze pozostaje po Waszej stronie?</summary>
             <ul>
-              <li><span>Przygotowanie około <strong>3-5 litrów czystej wódki weselnej.</strong></span></li>
               <li><span>Przekazanie informacji o planowanym przyjeździe gości na salę.</span></li>
               <li><span>Zgłoszenie przed weselem ewentualnych indywidualnych życzeń dotyczących menu.</span></li>
               <li><span>Uśmiech, dobry humor i gotowość do zabawy - resztą zajmiemy się my.</span></li>
-            </ul>
+            </ul></details>
           </section>
         </div>
           <div class="pyk-config-ready" id="configurationReady" role="status" aria-live="polite" hidden></div>
           <div class="pyk-field">
             <label for="clientEmail">Adres e-mail</label>
             <input class="pyk-input" id="clientEmail" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" inputmode="email" placeholder="np. anna@email.pl" required>
-            <small id="emailHint">Poznaj cenę i odbierz szczegółową ofertę na e-mail.</small>
+            <small id="emailHint">Na ten adres wyślemy podsumowanie.</small>
           </div>
 
           <button class="pyk-button pyk-button-primary" style="width:100%" type="submit" id="showQuoteBtn" aria-controls="quoteSummary">Poznaj cenę drink baru</button>
-          <p class="pyk-request-note" id="quoteRequestNote"><strong style="display:block;text-align:center;margin-bottom:8px">Bezpłatnie i bez zobowiązań.</strong>Podając e-mail, prosisz o wycenę i kontakt w jej sprawie. <a href="/polityka-prywatnosci.html" target="_blank" rel="noopener">Polityka prywatności</a>.</p>
+          <p class="pyk-request-note" id="quoteRequestNote">Podając e-mail, prosisz o wycenę i kontakt w jej sprawie. <a href="/polityka-prywatnosci.html" target="_blank" rel="noopener">Polityka prywatności</a>.</p>
           <div class="pyk-alert" id="formAlert" role="alert"></div>
         </form>
       </section>
@@ -1288,30 +1322,34 @@
           <div class="pyk-price">
             <span class="pyk-muted">Szacowana cena brutto</span>
             <strong id="totalPrice">0 zł</strong>
+            <span id="perGuest"></span>
             <span class="pyk-muted" id="discountNote">Rabat: 0%</span>
           </div>
 
           <div id="standardComparison" hidden style="margin-bottom:16px;padding:14px;border:1px solid var(--pyk-line);border-radius:14px">
             <div class="pyk-breakdown-row"><span>Pakiet Standard</span><strong id="standardTotal"></strong></div>
+            <div class="pyk-muted" id="standardPerGuest"></div>
             <small class="pyk-muted" id="priceDifference"></small>
           </div>
           <div class="pyk-breakdown" id="priceBreakdown"></div>
 
-          <div class="pyk-contact-next"><h3>Sprawdź dostępność terminu</h3><p>Wyślij niezobowiązujące zapytanie. Odpowiemy na podany adres e-mail.</p></div>
+          <p class="pyk-contact-next">Odpowiemy e-mailem. Zapytanie jest niezobowiązujące.</p>
+          <details class="pyk-more pyk-message"><summary>Dodaj wiadomość</summary>
           <div class="pyk-field pyk-lead-description">
-            <label for="leadEventDescription">Opisz krótko swoje wydarzenie <span class="pyk-muted">(opcjonalnie)</span></label>
+            <label for="leadEventDescription">Wiadomość do Pyk Łyk <span class="pyk-muted">(opcjonalnie)</span></label>
             <textarea class="pyk-input" id="leadEventDescription" rows="4" placeholder="Np. wesele w plenerze, przyjazd gości około 18:00, zależy nam na bezalkoholowych drinkach dla dzieci..."></textarea>
           </div>
 
+          </details>
           <div class="pyk-actions pyk-summary-actions">
-            <button class="pyk-button pyk-button-primary" type="button" id="likeOfferBtn">TAK, sprawdź dostępność</button>
+            <button class="pyk-button pyk-button-primary" type="button" id="likeOfferBtn">Sprawdź dostępność terminu</button>
             <a id="fullOfferPdf" style="grid-column:1/-1;text-align:center;padding:12px;color:var(--pyk-gold-dark);text-decoration:underline" href="/assets/pdf/oferta-weselna-pyk-lyk.pdf?v=20261227-pdf2" download="Oferta-weselna-Pyk-Lyk.pdf">Pobierz pełną ofertę weselną (PDF)</a>
             <div class="pyk-summary-contact-actions">
               <a class="pyk-button pyk-button-call" href="tel:+48513595540" aria-label="Zadzwoń pod numer 513 595 540">
                 <span class="pyk-call-label">Zadzwoń</span>
                 <span class="pyk-call-number">513 595 540</span>
               </a>
-              <button class="pyk-button pyk-button-quiet" type="button" id="pdfOfferBtn">Zapisz wycenę PDF</button>
+              <button class="pyk-button pyk-button-quiet" type="button" id="pdfOfferBtn">Zapisz swoją wycenę (PDF)</button>
             </div>
             <button class="pyk-button pyk-button-secondary pyk-individual-button" type="button" id="individualQuoteBtn">Potrzebujesz innego zakresu? Poproś o wycenę indywidualną</button>
           </div>
@@ -1342,6 +1380,7 @@
           </div>
         </div>
       </aside>
+      <p class="pyk-other">Zobaczcie też <a href="/barman-na-wesele/">ofertę weselną</a>. <a href="/barman-na-impreze-firmowa/#kontakt">Imprezy firmowe</a> i <a href="/barman-na-impreze-okolicznosciowa/#kontakt">okolicznościowe</a> wyceniamy indywidualnie.</p>
 
     </div>
   </main>
@@ -1381,7 +1420,7 @@
   <script src="/czarna-lista-konkurencji.min.js?v=e512e4d2097b"></script>
   <script src="/kalkulator/pomiar-wyceny.min.js?v=2bffc647088c"></script>
   <script src="/kalkulator/kontakt-telefoniczny.min.js?v=0eaf2141c3de"></script>
-  <script src="/kalkulator/przebieg-wyceny.min.js?v=cf5b6c00f602"></script>
+  <script src="/kalkulator/przebieg-wyceny.min.js?v=9123769f9fa7"></script>
   <script>
     (() => {
       "use strict";
@@ -1613,7 +1652,7 @@
           </div>
         `).join("");
         allBestChoice.innerHTML = `
-          <details class="pyk-menu pyk-all-best-menu">
+          <details class="pyk-menu pyk-all-best-menu" id="bestMenu">
             <summary class="pyk-menu-summary">
               <label class="pyk-premium-summary-toggle" title="Wybierz All The Best">
                 <input id="allBestCardToggle" type="checkbox" name="packages" value="allbest">
@@ -1681,6 +1720,8 @@
         form.addEventListener("submit", handleShowQuote);
         form.addEventListener("input", handleInput);
         form.addEventListener("change", handleInput);
+        const callbackOpen = document.getElementById("callbackOpen");
+        if (callbackOpen) likeOfferBtn.after(callbackOpen);
         likeOfferBtn.addEventListener("click", handleLikeOffer);
         document.querySelector("#fullOfferPdf").addEventListener("click", () => {
           window.PykAnalytics?.track("wedding_offer_pdf", "calculator");
@@ -1694,7 +1735,7 @@
           availability.id = "callbackAvailability";
           availability.className = "pyk-button pyk-button-primary";
           availability.style.cssText = "width:100%;margin-bottom:14px";
-          availability.textContent = "TAK, sprawdź dostępność";
+          availability.textContent = "Sprawdź dostępność terminu";
           callbackForm.prepend(availability);
           const refreshPrompt = () => {
             const requested = !offerSuccessMessage.hidden || callbackForm.hidden;
@@ -1724,8 +1765,8 @@
         });
         document.addEventListener("keydown", handleIndividualModalKeydown);
         document.querySelector("#pdfOfferBtn").addEventListener("click", handlePdfOffer);
-        document.querySelector(".pyk-selected-menu-link").addEventListener("click", () => {
-          selectedDrinkMenu.open = true;
+        document.querySelector(".pyk-selected-menu-link").addEventListener("click", event => {
+          document.querySelector(event.currentTarget.hash).open = true;
         });
         standardCardToggle.addEventListener("click", (event) => event.stopPropagation());
         const premiumCardToggle = document.querySelector("#allBestCardToggle");
@@ -1756,13 +1797,31 @@
           : "Dwuosobową obsługę barmańską") + " od przygotowania baru do godziny 2:00 w nocy.";
         document.getElementById("emailHint").textContent = small
           ? "Przygotujemy ofertę dopasowaną do terminu i miejsca Waszego wesela."
-          : "Poznaj cenę i odbierz szczegółową ofertę na e-mail.";
+          : "Na ten adres wyślemy podsumowanie.";
         const preview = isBusinessPreview(form.email.value.trim().toLowerCase());
+        const prior = quoteCaptures.get(JSON.stringify([form.email.value.trim().toLowerCase(), form.date.value, "quote_unlocked"]));
+        if (!small && prior?.saved) document.getElementById("emailHint").textContent = "Możesz przeliczyć ofertę bez kolejnego e-maila.";
         document.getElementById("quoteRequestNote").hidden = preview;
         if (!showQuoteBtn.disabled) showQuoteBtn.textContent = preview ? "Pokaż podgląd bez wysyłki" : small ? "Odbierz indywidualną wycenę" : "Poznaj cenę drink baru";
       }
 
+      let routeRevision = 0;
+      let currentAddress = form.location.value.trim();
       function handleInput(event) {
+        if (event.target === form.location && currentAddress !== form.location.value.trim()) {
+          currentAddress = form.location.value.trim();
+          routeRevision++;
+          form.distance.value = "";
+          calculateDistanceBtn.disabled = false;
+          calculateDistanceBtn.textContent = "Oblicz dystans od Warszawy";
+          setDistanceStatus("Oblicz trasę dla nowego adresu lub wpisz dystans ręcznie.", "");
+        }
+        if (event.target === form.distance && event.isTrusted) {
+          routeRevision++;
+          calculateDistanceBtn.disabled = false;
+          calculateDistanceBtn.textContent = "Oblicz dystans od Warszawy";
+          setDistanceStatus(form.distance.value ? "Dystans wpisany ręcznie." : "Oblicz trasę lub wpisz dystans ręcznie.", "");
+        }
         if (!smallSending && showQuoteBtn.dataset.sent) {
           delete showQuoteBtn.dataset.sent;
           showQuoteBtn.disabled = false;
@@ -1792,6 +1851,7 @@
           return;
         }
 
+        const revision = ++routeRevision;
         calculateDistanceBtn.disabled = true;
         calculateDistanceBtn.textContent = "Liczenie dystansu...";
         setDistanceStatus("Szukam adresu i liczę trasę od Warszawy.", "");
@@ -1799,15 +1859,19 @@
         try {
           const point = await geocodeAddress(address);
           const distanceKm = await calculateDrivingDistanceKm(point);
+          if (revision !== routeRevision || form.location.value.trim() !== address) return;
           form.distance.value = String(distanceKm);
           form.distance.dispatchEvent(new Event("input", { bubbles: true }));
           setDistanceStatus(`Wpisano dystans: ${distanceKm} km od Warszawy.`, "success");
         } catch (error) {
+          if (revision !== routeRevision) return;
           console.warn("Distance calculation error", error);
           setDistanceStatus("Nie udało się obliczyć dystansu. Doprecyzuj adres albo wpisz kilometry ręcznie.", "error");
         } finally {
-          calculateDistanceBtn.disabled = false;
-          calculateDistanceBtn.textContent = "Oblicz dystans od Warszawy";
+          if (revision === routeRevision) {
+            calculateDistanceBtn.disabled = false;
+            calculateDistanceBtn.textContent = "Oblicz dystans od Warszawy";
+          }
         }
       }
 
@@ -2109,7 +2173,7 @@
 
         if (!reveal) {
           lastQuote = null;
-          showLocked('Kliknij „Poznaj cenę drink baru” pod sekcją „Zapewniamy”, aby zobaczyć cenę.');
+          showLocked('Kliknij „Poznaj cenę drink baru”, aby przejść do wyceny.');
           return;
         }
         lastQuote = quote;
@@ -2154,7 +2218,7 @@
           missing.push("Adres e-mail");
         }
         if (!Number.isInteger(data.guests) || data.guests <= 0) {
-          missing.push("Ilość gości");
+          missing.push("Liczba gości");
         }
         if (!data.date || new Date(data.date + "T00:00:00") < startOfToday()) {
           missing.push("Przyszła data wydarzenia");
@@ -2279,6 +2343,9 @@
         resetOfferSuccess();
 
         totalPrice.textContent = money.format(quote.total);
+        const perPerson = amount => money.format(amount / quote.guests) + " / osobę";
+        document.getElementById("perGuest").textContent = perPerson(quote.total);
+        document.getElementById("standardPerGuest").textContent = perPerson(quote.standardTotal);
         document.getElementById("standardComparison").hidden = !quote.isAllBest;
         document.getElementById("standardTotal").textContent = money.format(quote.standardTotal);
         document.getElementById("priceDifference").textContent = quote.isAllBest
@@ -2297,7 +2364,7 @@
         offerSuccessMessage.hidden = true;
         offerSuccessMessage.classList.remove("is-visible");
         likeOfferBtn.disabled = false;
-        likeOfferBtn.textContent = "TAK, sprawdź dostępność";
+        likeOfferBtn.textContent = "Sprawdź dostępność terminu";
       }
 
       function showOfferSuccess() {
@@ -2317,6 +2384,17 @@
 
       function renderDrinkMenu(packageIds = []) {
         const isAllBest = packageIds.includes("allbest");
+        const menuLink = document.querySelector(".pyk-selected-menu-link");
+        menuLink.href = isAllBest ? "#bestMenu" : "#selectedDrinkMenu";
+        menuLink.textContent = isAllBest ? "Zobacz wybrane menu ↓" : "Zobacz wybrane menu ↑";
+        const count = isAllBest ? 0 : PACKAGES.filter(item => packageIds.includes(item.id)).length;
+        document.querySelectorAll(".pyk-savings span").forEach(tile => {
+          tile.classList.toggle("active", Number(tile.dataset.count) === count);
+        });
+        const status = document.getElementById("discountStatus");
+        status.hidden = !isAllBest && count < 2;
+        status.textContent = isAllBest ? "All The Best to osobna karta. Wybór dodatku przywróci Standard." :
+          count >= 2 ? "Rabat na wybrane dodatki wynosi " + Math.round(getDiscountPercent(count) * 100) + "%." : "";
         const packageOrder = ["Pakiet Standard"];
         if (!isAllBest) PACKAGES.forEach((item) => {
           if (packageIds.includes(item.id)) packageOrder.push(item.name);
@@ -2335,6 +2413,7 @@
             return groups;
           }, {});
 
+        if (isAllBest) drinkMenuCount.textContent = "21 pozycji · alternatywa dla All The Best";
         drinkMenu.innerHTML = packageOrder.map((packageName) => {
           const drinks = drinksByPackage[packageName] || [];
           const byType = drinks.reduce((groups, drink) => {
@@ -2445,15 +2524,20 @@
             window.PykQuoteTiming?.shown(capture, CONFIG.leadEndpointUrl, quote);
           } catch (_) {}
         }
-        if (capture.saved) return true;
+        const version = JSON.stringify([quote.guests, quote.location, quote.distance, quote.bar, quote.selectedPackages.map(item => item.id), quote.total]);
+        if (capture.saved && capture.version === version) return true;
         if (capture.pending) return capture.pending;
-        capture.pending = postLead({ event: eventName, quote, measure:capture.measure, leadId: capture.leadId, callbackToken: capture.callbackToken });
+        const revision = capture.saved;
+        capture.pending = postLead({ event: eventName, quote, measure: capture.measure, leadId: capture.leadId, callbackToken: capture.callbackToken, capture, revision });
         try {
-          capture.saved = await capture.pending;
+          const saved = await capture.pending;
+          if (!saved) { capture.version = null; return false; }
+          capture.saved = true;
+          capture.version = version;
           if (capture.saved && eventName === "quote_unlocked") {
             try { window.PykQuoteTiming?.saved(capture); } catch (_) {}
           }
-          if (capture.saved && ["quote_unlocked", "custom_quote_requested"].includes(eventName)) window.PykAnalytics?.track("generate_lead", "calculator");
+          if (!revision && !capture.reused && capture.saved && ["quote_unlocked", "custom_quote_requested"].includes(eventName)) window.PykAnalytics?.track("generate_lead", "calculator");
           return capture.saved;
         } finally {
           capture.pending = null;
@@ -2465,6 +2549,7 @@
         try {
           const lead = {
             ...payload.measure,
+            revision: payload.revision ? "1" : "0",
             createdAt: new Date().toISOString(),
             leadId: payload.leadId || buildLeadId(payload.quote, payload.event),
             callbackToken: payload.callbackToken || "",
@@ -2499,6 +2584,10 @@
           });
           if (!response.ok) return false;
           const result = await response.json();
+          if (result?.ok && result.revised && payload.capture && /^PYK-/.test(result.leadId)) {
+            payload.capture.leadId = result.leadId;
+            payload.capture.reused = true;
+          }
           return result?.ok === true;
         } catch (error) {
           console.warn("Lead endpoint error", error);
@@ -2689,7 +2778,7 @@
       function focusMissingContactField(fieldName) {
         const focusMap = {
           "Adres e-mail": form.email,
-          "Ilość gości": form.guests,
+          "Liczba gości": form.guests,
           "Przyszła data wydarzenia": form.date,
           "Lokalizacja wydarzenia": form.location,
           "Dystans od Warszawy": form.distance,
@@ -2804,7 +2893,7 @@
               </header>
               <div class="price-box">
                 <div class="eyebrow">Szacowana cena brutto</div>
-                <strong class="price">${money.format(quote.total)}</strong>
+                <strong class="price">${money.format(quote.total)}</strong><p>${money.format(quote.total / quote.guests)} / osobę</p>
                 ${quote.isAllBest ? `<p>Twój wybór · All The Best<br>Pakiet Standard z tym samym dojazdem: ${money.format(quote.standardTotal)}</p>` : ""}
               </div>
               <div class="grid">
