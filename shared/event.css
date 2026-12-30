@@ -1,0 +1,55 @@
+.event{background:var(--paper);--body:Nunito,Arial,sans-serif}
+.event h1{font-size:clamp(2rem,4.95vw,4.8rem);line-height:1.04;white-space:normal}
+.event h1 em{display:block;font-size:1.19em}
+.event2 h1 em{font-size:1.04em}
+.event .glints{right:-4%;top:51%}
+.event2 .glints{display:none}
+.event2 .arch img{object-position:center 45%}
+.event3 .arch img{object-position:center 16%}
+.event .of-wrap{width:min(1184px,88%)}
+.event .of-script{font:700 .8rem/1.5 var(--body);letter-spacing:.13em;text-transform:uppercase;color:var(--sage);margin-bottom:15px}
+.of-section-head,.of-prose:only-child,#okazje .of-section-head,.service,.of-area{text-align:center;margin-inline:auto}
+.event .of-section-head{max-width:920px;margin:0 auto 34px}
+.event .of-section:has(.of-prose):not(:has(.of-two)) .of-prose{margin:auto;text-align:center}
+.event .of-prose p+p,.event .of-contact h2+p,.event .of-panel ul,.event .of-area h2+p{margin-top:18px}
+.event .of-prose,.event .of-card p{color:var(--text)}
+.event .of-tint,.event .of-area{background:var(--cream)}
+.event .of-card{display:block;padding:0 0 25px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fffdf9}
+.event .of-card img{aspect-ratio:1.42;height:auto;width:100%;margin:0;border-radius:0}
+.event .of-card h3{margin:24px 6% 12px;font-size:clamp(1.48rem,2vw,2rem)}
+.event .of-card p{margin:0 6%;font-size:1rem}
+.service{padding-bottom:64px}
+.service ul{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;padding:32px 0;margin:32px auto 0;border-block:1px solid var(--line)}
+.service li{display:grid;justify-items:center;gap:12px;font-weight:700}
+.service .icon{width:42px;height:42px;color:var(--wood)}
+.event #kontakt{background:#392c20;color:var(--paper)}
+.event #kontakt .of-script{color:#e6c691}
+.event .of-form{box-shadow:0 14px 40px #18090022;min-width:0}
+.event .of-form-grid>*{min-width:0}
+.event .of-form button.of-btn{color:white;background:var(--red)}
+.event .of-form button.of-btn:hover{background:var(--red2)}
+.event .of-contact-links a{overflow-wrap:anywhere}
+.event .of-contact .of-two>*{min-width:0}
+.event .of-form select,.event .of-form input{max-width:100%}
+.event .of-area h2{font-size:clamp(2rem,3vw,3rem)}
+.event .of-related h3{margin-bottom:16px}
+@media(min-width:781px) and (max-width:1050px){.event .hero-info .btn{padding-inline:13px;font-size:.9rem}.event .detail{left:-6%}.event .of-contact .of-two{gap:25px}}
+@media(max-width:780px){.event h1{font-size:clamp(1.8rem,8.5vw,3.8rem)}.event .hero-art{width:min(66%,330px)}.event .hero-info .buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.event .hero-info .btn{padding-inline:5px;font-size:clamp(.8rem,3.7vw,1rem);min-width:0}.service ul{grid-template-columns:1fr 1fr;font-size:.92rem}.event .of-cards,.event .of-two{grid-template-columns:100%}.event .of-section{padding:48px 0}.event .of-contact .of-form{padding:20px}.event .of-card img{aspect-ratio:1.65}.event .of-section-head{margin-bottom:24px}.event .of-script{font-size:.72rem}.event .of-contact-links{font-size:18px}}
+@media(max-width:380px){.event .hero-info .btn svg{display:none}}
+.event .of-area p{margin-inline:auto}
+.event footer.of-footer{background:var(--cream);color:var(--ink)}
+.event .of-footer img{width:100px}
+.event .of-footer p{margin:12px 0}
+.event .of-card img{object-fit:cover}
+.event .of-card h3{line-height:1.15}
+.event .glints{right:1%;top:53%}
+.event3 .glints{display:none}
+.event .of-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px),(min-width:781px) and (max-width:980px){.event .of-form-grid{grid-template-columns:100%}}
+.event .arch img{height:100%!important;object-fit:cover!important;border-radius:inherit}
+.event .of-card img{aspect-ratio:1.42!important;object-fit:cover!important;border-radius:0}
+.event .of-photo img{height:auto!important;aspect-ratio:1.28!important;object-fit:cover!important}
+.event .of-section:has(.of-two) .of-two{align-items:center}
+.event .of-section:has(.of-prose):not(:has(.of-two)){background:var(--cream)}
+.event .of-contact h2{margin-bottom:20px}
+.event .of-area{padding:48px 0}
