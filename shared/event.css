@@ -53,3 +53,7 @@
 .event .of-section:has(.of-prose):not(:has(.of-two)){background:var(--cream)}
 .event .of-contact h2{margin-bottom:20px}
 .event .of-area{padding:48px 0}
+/* Jasny tekst tylko na ciemnym tle, poza kartą formularza. */
+.event #kontakt .of-two > div {--text:#fcf9f2}
+.event #kontakt .of-two > div a[data-google-maps]{color:#ffe0ac;display:inline-block!important;margin-top:8px}
+.event #kontakt .of-two > div a:focus-visible{outline-color:#ffe0ac}
