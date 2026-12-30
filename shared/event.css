@@ -57,3 +57,55 @@
 .event #kontakt .of-two > div {--text:#fcf9f2}
 .event #kontakt .of-two > div a[data-google-maps]{color:#ffe0ac;display:inline-block!important;margin-top:8px}
 .event #kontakt .of-two > div a:focus-visible{outline-color:#ffe0ac}
+.event .opening{overflow:hidden}
+.event .opening .arch:before{display:none}
+.event .opening .hero-art{margin:0;width:100%}
+.event .opening .arch{border-radius:24px}
+.event .opening .arch img{border-radius:inherit}
+.event .intro .hero-caption .over{letter-spacing:.13em}
+.event .opening .hero-info .btn{padding-inline:18px}
+.event .quotes .testimonial[hidden]{display:none!important}
+.event .testimonial blockquote{white-space:pre-line;font-size:clamp(1.15rem,1.65vw,1.55rem);line-height:1.45}
+.event .review-pager button{width:40px;height:44px}
+.event .review-pager{margin:0 0 6px}
+.event1 .opening{background:#192b2d;--text:#f6eee3;color:#fffbf3;--wood:#ffc784;--sage:#ffdcab}
+.event1 .opening .region,.event1 .opening h1 em{color:#ffdaab}
+.event1 .opening .outline{border-color:#d2be9e;color:#fffaf0}
+.event1 .opening .outline:hover{background:#33474a}
+.event1 .opening .intro{padding-block:0;grid-template-columns:48% 48%;min-height:0}
+.event1 .opening .hero-art{height:100%;aspect-ratio:auto;min-height:clamp(540px,44vw,720px)}
+.event1 .opening .arch{border-radius:0;width:calc(100% + max(6vw,(100vw - 1184px)/2))}
+.event1 .opening .hero-caption{padding-top:46px}
+.event1 .opening .hero-info{padding-bottom:46px}
+.event1 .pair-photo img{border-radius:16px}
+.event2 .opening{background:linear-gradient(112deg,#fff9ed,#fae6da);--wood:#a53951}
+.event2 .opening .hero-art{width:84%;margin-left:9%;transform:rotate(3deg)}
+.event2 .opening .arch,.event2 .opening .detail{border:8px solid white;box-shadow:0 14px 36px #60382929;border-radius:10px}
+.event2 .opening .detail{transform:rotate(-12deg);left:-14%;bottom:-1%;width:43%}
+.event2 .pair-photo img{border-radius:50%}
+.event3 .opening{background:#e5efeb;--wood:#00695e;--sage:#315a53}
+.event3 .opening .hero-art{grid-column:1;aspect-ratio:1.06}
+.event3 .opening .intro{grid-template-columns:48% 46%}
+.event3 .opening .hero-caption,.event3 .opening .hero-info{grid-column:2}
+.event3 .opening .arch{width:74%;height:96%;border-radius:48% 48% 12px 12px}
+.event3 .opening .detail{border:6px solid #e5efeb;left:auto;right:0;bottom:0;width:41%;aspect-ratio:.63;border-radius:100px}
+.event3 .pair-photo img{border-radius:100px 12px}
+.event3 #okazje .of-card{display:flex;flex-direction:column}
+.event3 #okazje .of-card:nth-child(2){background:#e5efeb}
+.event1 #okazje .of-card{border-radius:6px}
+@media(max-width:780px){
+.event .opening .hero-info .btn{padding-inline:4px}
+.event .opening .hero-caption{padding:0}
+.event1 .opening .intro{padding:0 0 32px}
+.event1 .opening .hero-art{order:-1;min-height:0;width:100vw;height:clamp(165px,53vw,320px);margin:0 0 24px}
+.event1 .opening .arch{width:100%}
+.event1 .opening .arch img{object-position:center 55%}
+.event1 .opening .hero-info{padding-bottom:0}
+.event2 .opening .hero-art{width:min(62%,320px);margin:24px 0 26px 8%}
+.event2 .opening .arch,.event2 .opening .detail{border-width:5px}
+.event3 .opening .hero-art{width:min(78%,360px);margin:22px 0 18px}
+.event .intro .hero-caption .over{font-size:.68rem;letter-spacing:.1em;gap:6px}
+.event .intro .hero-caption .over:before,.event .intro .hero-caption .over:after{width:15px}
+}
+@media(max-width:780px){.event1 .hero-info{margin-top:16px}}
+.event .review-copy .quotes{overflow-wrap:anywhere}

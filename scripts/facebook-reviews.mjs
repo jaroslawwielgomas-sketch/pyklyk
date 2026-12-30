@@ -2,19 +2,9 @@
 export const selection = {
   "warszawa": [
     [
-      "Alicja",
-      "22.08.2021",
-      "Barmani i Barmanki zawsze doradzają z uśmiechem na twarzy, sprawnie obsługują żeby nie było kolejek, a dekoracje zawsze na bogato. Przepyszne drinki z wyczuciem. Cena za usługę również odpowiednia! Mogę śmiało polecić każdemu!!!"
-    ],
-    [
       "Paulina",
       "26.06.2024",
       "Serdecznie polecamy. Profesjonalna obsługa barmańska weselu, szerokie menu i przepyszne drinki. Wszyscy goście byli zadowoleni 😊"
-    ],
-    [
-      "Aleksandra",
-      "06.05.2019",
-      "Polecam nigdy nie piłam lepszych drinków i tak świetnie ozdobionych w dodatku! 🤩 Wszystko jak najbardziej na + A barman Jarek to zdecydowanie mój ulubieniec 😁"
     ],
     [
       "Natalia",
@@ -29,29 +19,19 @@ export const selection = {
   ],
   "pruszkow": [
     [
-      "Marta",
-      "21.09.2021",
-      "Profesjonalna i szybka obsługa barmańska. Nasi goście weselni byli zachwyceni. Drinki przepyszne i pięknie wyglądające ☺️ polecamy z całego serca i dziękujemy za super obsługę!"
-    ],
-    [
-      "Kasia",
-      "05.05.2019",
-      "Pełen profesjonalizm, pyszne i ślicznie przybrane drinki. To byl absolutny hit na weselu, polecam z całego serca!"
-    ],
-    [
-      "Iwona",
-      "12.07.2018",
-      "Gorąco polecam usługi barmańskie, tak jak się spodziewałam prawie każdy korzystał z usług Panów barmanów. Trochę się obawialam jak będzie funkcjonowac przenośny bar w plenerze, poza tym wszystko zalatwilam zdalnie i nie wiedzialam jak będzie to funkcjonować, ale było super👏"
-    ],
-    [
-      "Weronika",
-      "14.09.2023",
-      "Polecamy z całego serca, pyszne drinki i bardzo miła obsługa 🙂"
-    ],
-    [
       "Paulina",
       "22.10.2020",
       "Przepyszne drinki a za barem profesjonaliści! 🍸🍹🍾\nGorąco polecamy 🥂"
+    ],
+    [
+      "Nina",
+      "19.08.2018",
+      "Genialne drinki i wspaniała obsługa!! Gorąco polecam!!! 👌👌"
+    ],
+    [
+      "Patryk",
+      "28 cze",
+      "Ania i Kamil coś pięknego super obsługa tak jak się należy wszystko musi się zgadzać 100% polecam 😀❤️❤️❤️ ogień !"
     ]
   ],
   "grodzisk-mazowiecki": [
@@ -69,11 +49,6 @@ export const selection = {
       "Emilia",
       "28.08.2024",
       "Wesele było kilka lat temu ale nadal polecamy każdemu. Drineczki i inne cudowności super 👌🔥"
-    ],
-    [
-      "Ewelina",
-      "23.06.2019",
-      "Przepięknie udekorowane drinki, przemiła obsługa na bardzo wysokim poziomie. Wszyscy goście zachwyceni, zarówno młodzież, starsi jak i najmłodsi. Bardzo polecam!"
     ]
   ],
   "piaseczno": [
@@ -91,16 +66,6 @@ export const selection = {
       "Łukasz",
       "08.07.2021",
       "Polecamy z żoną z całego serca! Goście zachwyceni, drinki smacze i piękne udekorowane. Obsługa bardzo miła i profesjonalna 🙂 😍👏"
-    ],
-    [
-      "Patryk",
-      "28 cze",
-      "Ania i Kamil coś pięknego super obsługa tak jak się należy wszystko musi się zgadzać 100% polecam 😀❤️❤️❤️ ogień !"
-    ],
-    [
-      "Nina",
-      "19.08.2018",
-      "Genialne drinki i wspaniała obsługa!! Gorąco polecam!!! 👌👌"
     ]
   ],
   "legionowo": [
@@ -108,11 +73,6 @@ export const selection = {
       "Kasia",
       "10.06.2024",
       "Bardzo polecam na wesele! Drinki świetne, pyszne a panie z obsługi bardzo miłe i uśmiechnięte 😉\n\nDrinkbar zdecydowanie zrobił furorę i był cały czas oblegany.\n\nPolecam 10/10 😉"
-    ],
-    [
-      "Tom",
-      "19.10.2020",
-      "Gorąco polecamy. Drinki były przepyszne, a ich bogate dekoracje zachwycały gości 🙂 świetny stosunek jakości do ceny."
     ],
     [
       "Łukasz",
@@ -137,14 +97,9 @@ export const selection = {
       "Pyszne i piękne drinki, goście weselni byli bardzo zadowoleni. Z całego serca polecamy! 🙂"
     ],
     [
-      "Vanessa",
-      "07.02.2024",
-      "Bardzo polecam na 18stkę!\nPan Barman Jarek robił niesamowite drinki, goście bardzo chwalili ich smak i garnish! Dodatkowo sama obecność takiego barmana była mega atrakcją imprezy 🎊🍾\nMimo, że impreza była w domu to była profesjonalna obsługa barmańska co dało kompletnie inny i lepszy klimat✨\nPan Jarek był punktualny, uśmiechnięty, szybki i zorganizowany. Polecam i napewno jeszcze nie raz skorzystam!"
-    ],
-    [
-      "Agnieszka",
-      "22.05.2019",
-      "Drink bar zrobił furorę na naszym przyjęciu:) Obsługa na najwyższym poziomie, w pełni zaangażowana w pracę, którą wykonuje. Gorąco polecamy!:)"
+      "Daria",
+      "03.08.2023",
+      "Drinki przepyszne ,piekne, kolorowe panowie bardzo mili, usmiechnieci kontaktowi 😊"
     ]
   ],
   "minsk-mazowiecki": [
@@ -162,11 +117,6 @@ export const selection = {
       "Martyna",
       "25.12.2019",
       "Barmani z Pyk Łyk to przemili panowie, którzy zadbali o to, aby drinki były pyszne. Nasi goście na weselu byli zachwyceni, kolejki się ustawiały! A drink dla młodych był nietypowy, a bardzo smaczny. Gorąco polecam tych Panów na imprezy okolicznościowe."
-    ],
-    [
-      "Daria",
-      "03.08.2023",
-      "Drinki przepyszne ,piekne, kolorowe panowie bardzo mili, usmiechnieci kontaktowi 😊"
     ]
   ],
   "garwolin": [
@@ -203,11 +153,6 @@ export const selection = {
       "Gorąco polecam ! Wybierając drink bar na wesele, czy też inną uroczystość, warto zwrócić uwagę na Pyk Łyk. Goście na naszym weselu byli zachwyceni. My zresztą też 😊"
     ],
     [
-      "Jędrzej",
-      "19.03.2019",
-      "Z całego serca polecam usługi firmy Pyk Łyk. Obsługa, drinki, bar na najwyzszym poziomie. Profesjonalizm i zaangazowanie zasługują na 5 gwiazdek. Polecam ! 🙂"
-    ],
-    [
       "Sandra",
       "28 cze",
       "Ania i Kamil, polecamy w 100% 🩷"
@@ -225,11 +170,6 @@ export const selection = {
       "Bardzo fajna i miła obsługa. Goście weselni zachwyceni. Drinki pierwsza klasa 🥰🍹🍸"
     ],
     [
-      "Pamela",
-      "23.09.2024",
-      "Gorąco polecamy usługi firmy Pyk Łyk. Bardzo dobry kontakt z obsługą,drinki przepyszne a nasi goście zadowoleni. 💚"
-    ],
-    [
       "Sylwia",
       "14.09.2018",
       "Pełen profesjonalizm i zaangażowania w pracę! Super drinki i obsługa. Polecam! 🙂"
@@ -245,11 +185,6 @@ export const selection = {
       "Adrianna",
       "20.08.2022",
       "Serdecznie polecam Pyk Łyk na wesele 🥰 drinki pyszne, kolorowe, ozdobione owocami. Jako Para Młoda dostaliśmy na wstępie duży drink w owocu. 🙂 barmani uśmiechnięci i bardzo mili 🙂 zarówno my jak i goście byliśmy bardzo zadowoleni. 🙂 od początku podpisywania umowy kontakt bezproblemowy. Polecam ❤️"
-    ],
-    [
-      "Darek",
-      "25.08.2024",
-      "Polecamy w 100%, pełen profesjonalizm obsługa na najwyższym poziomie 👍"
     ],
     [
       "Tomasz",
@@ -294,11 +229,6 @@ export const selection = {
       "Marta",
       "09.08.2024",
       "Serdecznie polecam „Pyk Łyk” 🍸\nGoście Weselni zachwyceni, każdy znalazł coś dla siebie 😜\nDrinki przepyszne 🤩"
-    ],
-    [
-      "Ola",
-      "03.06.2025",
-      "Bardzo serdecznie polecam z całego serca 😀 drinki pyszne, kolorowe, po prostu świetne🤩Obsługa bardzo profesjonalna i przemiła. Jesteśmy bardzo zadowoleni 😊 Bardzo dziękujemy!!!🤍"
     ],
     [
       "Joanna",

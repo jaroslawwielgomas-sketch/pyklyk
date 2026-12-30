@@ -12,6 +12,17 @@
   pager.append(button);
  });
  select(0);
+ const box=document.querySelector('.quotes');
+ let start;
+ box.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+ box.addEventListener('touchend',e=>{
+  if(!start)return;
+  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+  start=null;
+  if(Math.abs(dx)>50 && Math.abs(dx)>2*Math.abs(dy)){
+   select((reviews.findIndex(r=>!r.hidden)+(dx<0?1:-1)+reviews.length)%reviews.length);
+  }
+ },{passive:true});
  const dialog=document.querySelector('#zoom'), photos=[...document.querySelectorAll('.gallery-shot img')];
  const target=dialog.querySelector('img');
  let current=0;
