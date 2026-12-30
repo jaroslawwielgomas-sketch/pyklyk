@@ -21,6 +21,13 @@
       }
     } catch (_) {}
   }
+  // Meta click IDs alone cannot distinguish Instagram from Facebook.
+  // Keep the existing Facebook bucket only as a fallback and mark inferred clicks.
+  if (!tags.has('utm_source') && incoming.hash !== '#oferta-pdf' && incoming.searchParams.get('fbclid')?.trim()) {
+    tags.set('utm_source','facebook');
+    if (!tags.has('utm_medium')) tags.set('utm_medium','referral');
+    if (!tags.has('utm_content')) tags.set('utm_content','fbclid');
+  }
   function decorate(root = document) {
     if (!tags.has('utm_source')) return;
     root.querySelectorAll('a[href]').forEach(a => {

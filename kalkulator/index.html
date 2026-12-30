@@ -1112,7 +1112,7 @@
     @keyframes pykTwinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
     @media(prefers-reduced-motion:reduce){.pyk-lights span{animation:none;opacity:.7;transform:none}}
   </style>
-<script defer src="/shared/attribution.min.js?v=0b97c3952ad9"></script>
+<script defer src="/shared/attribution.min.js?v=32c29fea67be"></script>
 <style>
 #pyk-proof{width:min(400px,92vw);box-sizing:border-box;border:0;border-radius:20px;background:#fffaf2;color:#29241f;padding:24px;font:16px/1.45 Nunito,sans-serif;margin:auto}
 #pyk-proof::backdrop{background:#191512a6}
@@ -1991,6 +1991,7 @@
         if (source === "google" && (campaign === "wizytowka" || campaign === "gbp_miasta")) {
           return "Kalkulator – Google Maps";
         }
+        if (!fromOfferPdf && source === "facebook") return "kalkulator-Facebook";
         if (source === "weselezklasa") {
           return content === "pdf" ? "kalkulator-Oferta PDF Wesele z Klasą" : "kalkulator-Wesele z Klasą";
         }
