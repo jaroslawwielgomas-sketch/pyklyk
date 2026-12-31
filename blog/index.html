@@ -157,7 +157,6 @@
       padding: clamp(18px, 2vw, 26px);
       align-items: center;
     }
-    .blog-feed .wide-photo { grid-template-columns: minmax(0, 31%) minmax(0, 1fr); }
     .blog-feed .blog-cover {
       display: block;
       width: auto;
@@ -187,9 +186,6 @@
       .blog-feed .entry-text p:not(.topic) { grid-area: summary; margin: 0; }
       .blog-feed .entry-text time { grid-area: date; justify-self: end; font-size: .83rem; }
       .blog-feed .read-link { grid-area: read; justify-self: start; white-space: nowrap; gap: 6px; font-size: .93rem; }
-      .blog-feed .wide-photo {
-        grid-template-areas: "topic topic" "photo photo" "title title" "summary summary" "read date";
-      }
     }
     @media (max-width: 370px) {
       .blog-feed .read-link span { display: none; }
@@ -259,12 +255,10 @@
         <span class="read-link" aria-hidden="true">Czytaj artykuł <span>→</span></span>
       </div>
     </article>
-    <article class="blog-entry wide-photo">
-      <img class="blog-cover" width="1200" height="800" loading="lazy"
-        src="/assets/img/para-mloda-przy-drewnianym-drink-barze-1200.webp"
-        srcset="/assets/img/para-mloda-przy-drewnianym-drink-barze-480.webp 480w, /assets/img/para-mloda-przy-drewnianym-drink-barze-800.webp 800w, /assets/img/para-mloda-przy-drewnianym-drink-barze-1200.webp 1200w"
-        sizes="(max-width: 800px) min(90vw, 324px), 356px"
-        alt="Para młoda przy drewnianym drink barze Pyk Łyk na weselu">
+    <article class="blog-entry">
+      <img class="blog-cover" width="1024" height="1536" loading="lazy"
+        src="/assets/img/para-mloda-z-koktajlami-na-weselu.webp"
+        alt="Para młoda z koktajlami w dłoniach podczas przyjęcia weselnego">
       <div class="entry-text">
         <p class="topic">Poradnik weselny</p>
         <time datetime="2026-12-18">18 grudnia 2026</time>
