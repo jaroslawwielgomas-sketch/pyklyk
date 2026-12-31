@@ -7,7 +7,11 @@
   const lifetime = 180 * 86400000;
   let timingBox, mailBox, gaBox, options, actions;
   let allowed = false, loaded = false, panel, settings;
-  const events = new Set(['phone_prompt_view', 'generate_lead', 'callback_declined', 'callback_closed', 'phone_click', 'email_click', 'calculator_start', 'calculator_step', 'quote_view', 'phone_submit', 'phone_prompt_dismiss', 'wedding_offer_pdf', 'google_maps_click']);
+  const conversationSteps = ['conversation_type', 'conversation_guests', 'conversation_details'];
+  const milestones = new Set(['conversation_view', ...conversationSteps, 'phone_prompt_view']);
+  const reached = new Set();
+  let checkVisibility = () => {};
+  const events = new Set([...milestones, 'conversation_calculator_click', 'generate_lead', 'callback_declined', 'callback_closed', 'phone_click', 'email_click', 'calculator_start', 'calculator_step', 'quote_view', 'phone_submit', 'phone_prompt_dismiss', 'wedding_offer_pdf', 'google_maps_click']);
   const sources = new Set(['conversation', 'calculator', 'website']);
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -60,6 +64,7 @@
         script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
         document.head.append(script);
       }
+      checkVisibility();
     } else {
       if (loaded) window.gtag('consent', 'update', {analytics_storage: 'denied'});
       clearCookies();
@@ -86,6 +91,10 @@
   window.PykAnalytics = {
     track(name, source, details = {}) {
       if (!allowed || !events.has(name) || !sources.has(source)) return;
+      if (source === 'conversation' && milestones.has(name)) {
+        if (reached.has(name)) return;
+        reached.add(name);
+      }
       // Fixed event names and source only; never form values or contact details.
       const params = {form_source: source, page_location: location.origin + location.pathname};
       if (name === 'google_maps_click') params.link_placement = details.placement === 'footer' ? 'footer' : 'contact';
@@ -99,6 +108,47 @@
       window.gtag('event', name, params);
     }
   };
+  // Both conversation widgets use the same accessible selection and reply states.
+  // Read only the step index, never the text or values supplied by the visitor.
+  function watchConversation() {
+    const root = document.getElementById('pyk-conversation')?.shadowRoot;
+    const chat = root?.getElementById('chat');
+    if (!chat) return;
+    const record = name => window.PykAnalytics.track(name, 'conversation');
+    let visible = false;
+    checkVisibility = () => {
+      if (visible && !document.hidden) record('conversation_view');
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        visible = entries[entries.length - 1].intersectionRatio >= 0.2;
+        checkVisibility();
+      }, {threshold: 0.2}).observe(chat);
+      document.addEventListener('visibilitychange', checkVisibility);
+    }
+    // Count accepted choices, including the unknown-date choice, only once per run.
+    new MutationObserver(records => {
+      for (const change of records) {
+        const turn = change.target.closest('.turn');
+        if (!turn) continue;
+        const step = Number(turn.dataset.step);
+        const accepted = step === 2
+          ? Array.from(change.addedNodes).some(el => el.classList?.contains('reply'))
+          : (step === 0 || step === 1) && change.target.matches('.option[aria-pressed="true"]');
+        if (accepted) record(conversationSteps[step]);
+      }
+    }).observe(chat, {subtree:true, childList:true, attributes:true, attributeFilter:['aria-pressed']});
+    root.addEventListener('click', event => {
+      if (event.target.closest('.success button')) {
+        reached.clear();
+        checkVisibility();
+      }
+      const link = event.target.closest('a[href]');
+      if (link?.pathname === '/kalkulator/' && link.origin === location.origin) {
+        record('conversation_calculator_click');
+      }
+    }, true);
+  }
   function mount() {
     const host = document.createElement('div');
     const shadow = host.attachShadow({mode: 'open'});
@@ -176,6 +226,11 @@
       view(false);
       panel.hidden = saved !== null;
       apply(!!saved?.ga);
+    }
+    // The local widget may still be waiting for its deferred script.
+    if (document.getElementById('pyk-conversation')?.shadowRoot) watchConversation();
+    else if (document.getElementById('pyk-conversation')) {
+      document.addEventListener('DOMContentLoaded', watchConversation, {once:true});
     }
     refresh();
     window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
