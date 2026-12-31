@@ -152,32 +152,49 @@
       gap: clamp(24px, 3vw, 32px);
     }
     .blog-feed .blog-entry {
-      grid-template-columns: minmax(0, 31%) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 22%) minmax(0, 1fr);
+      gap: clamp(20px, 2.8vw, 40px);
+      padding: clamp(18px, 2vw, 26px);
+      align-items: center;
     }
+    .blog-feed .wide-photo { grid-template-columns: minmax(0, 31%) minmax(0, 1fr); }
     .blog-feed .blog-cover {
-      width: 100%;
-      height: 100%;
-      min-height: 0;
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 284px;
       min-width: 0;
       aspect-ratio: auto;
-      contain: size;
-      object-fit: cover;
+      object-fit: contain;
+      justify-self: center;
+      border-radius: 14px;
     }
-    .blog-feed .entry-text {
-      padding: clamp(24px, 2.6vw, 36px);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      align-self: stretch;
-      flex: 1;
-    }
+    .blog-feed .entry-text { padding: 0; min-width: 0; }
     .blog-feed .entry-text h2 { font-size: clamp(1.7rem, 2.5vw, 2.15rem); margin: 10px 0 12px; }
-    .blog-feed .read-link { margin-top: auto; }
+    .blog-feed .entry-text p:not(.topic) { margin: 0 0 16px; }
     @media (max-width: 800px) {
-      .blog-feed .blog-entry { display: flex; flex-direction: column; align-items: stretch; }
-      .blog-feed .blog-cover { height: auto; aspect-ratio: 16 / 9; max-height: 260px; flex: none; contain: none; }
-      .blog-feed .entry-text { padding: 20px; }
-      .blog-feed .entry-text h2 { font-size: clamp(1.5rem, 6.4vw, 1.8rem); }
+      .blog-feed .blog-entry {
+        grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+        grid-template-areas: "topic topic" "photo title" "summary summary" "read date";
+        gap: 14px;
+        padding: clamp(14px, 4vw, 22px);
+      }
+      .blog-feed .entry-text { display: contents; }
+      .blog-feed .blog-cover { grid-area: photo; max-height: 216px; border-radius: 10px; }
+      .blog-feed .topic { grid-area: topic; margin: 0; }
+      .blog-feed .entry-text h2 { grid-area: title; font-size: clamp(1.22rem, 5.3vw, 1.8rem); margin: 0; overflow-wrap: anywhere; }
+      .blog-feed .entry-text p:not(.topic) { grid-area: summary; margin: 0; }
+      .blog-feed .entry-text time { grid-area: date; justify-self: end; font-size: .83rem; }
+      .blog-feed .read-link { grid-area: read; justify-self: start; white-space: nowrap; gap: 6px; font-size: .93rem; }
+      .blog-feed .wide-photo {
+        grid-template-areas: "topic topic" "photo photo" "title title" "summary summary" "read date";
+      }
+    }
+    @media (max-width: 370px) {
+      .blog-feed .read-link span { display: none; }
+      .blog-feed .read-link { font-size: .82rem; }
+      .blog-feed .entry-text time { font-size: .76rem; }
     }
   </style>
 <link rel="stylesheet" href="/shared/site-navigation.css?v=20261227">
@@ -212,14 +229,14 @@
   <nav class="of-crumb" aria-label="Ścieżka nawigacji"><a href="/">Strona główna</a> <span aria-hidden="true">/</span> <span aria-current="page">Blog</span></nav>
   <h1 class="page-title">Blog <em>Pyk Łyk</em></h1>
   <div class="blog-feed">
-<article class="blog-entry"><img class="blog-cover" width="1470" height="1800" style="object-position:50% 40%" fetchpriority="high" src="/assets/img/barman-podajacy-koktajle.webp" alt="Barman Pyk Łyk podaje gościom koktajl z truskawką">
+<article class="blog-entry"><img class="blog-cover" width="1470" height="1800" fetchpriority="high" src="/assets/img/barman-podajacy-koktajle.webp" alt="Barman Pyk Łyk podaje gościom koktajl z truskawką">
 <div class="entry-text"><p class="topic">Poradnik weselny</p><time datetime="2026-12-31">31 grudnia 2026</time>
 <h2><a href="/blog/czy-warto-wynajac-barmana-na-wesele/">Czy warto wynająć barmana na wesele? Zalety i wady drink baru</a></h2><p>Czy goście skorzystają z baru, jeśli na stołach będzie wódka? Sprawdźcie, co zyskujecie z barmanem, kiedy tworzą się kolejki i kiedy lepiej odpuścić.</p><span class="read-link" aria-hidden="true">Czytaj artykuł <span>→</span></span></div></article>
-<article class="blog-entry"><img class="blog-cover" width="1024" height="1536" style="object-position:50% 40%" loading="lazy" src="/assets/img/koktajle-mojito-i-sour.webp" alt="Mojito ze świeżą miętą i koktajle z pianką na barze Pyk Łyk">
+<article class="blog-entry"><img class="blog-cover" width="1024" height="1536" loading="lazy" src="/assets/img/koktajle-mojito-i-sour.webp" alt="Mojito ze świeżą miętą i koktajle z pianką na barze Pyk Łyk">
 <div class="entry-text"><p class="topic">Poradnik weselny</p><time datetime="2026-12-31">31 grudnia 2026</time>
 <h2><a href="/blog/ile-drinkow-na-wesele-na-100-osob/">Ile drinków na wesele na 100 osób? Liczby zza baru Pyk Łyk</a></h2><p>Na weselu dla 100 gości przygotowujemy zwykle 150–300 drinków. Ile z nich jest bez alkoholu, kiedy mamy najwięcej pracy i ile kosztuje jeden koktajl?</p><span class="read-link" aria-hidden="true">Czytaj artykuł <span>→</span></span></div></article>
     <article class="blog-entry">
-      <img class="blog-cover" width="1024" height="1536" style="object-position: 50% 29%" loading="lazy" src="/assets/img/barman-shakery-koktajle.webp" alt="Barman Pyk Łyk z shakerami i koktajlami na weselnym barze.">
+      <img class="blog-cover" width="1024" height="1536" loading="lazy" src="/assets/img/barman-shakery-koktajle.webp" alt="Barman Pyk Łyk z shakerami i koktajlami na weselnym barze.">
       <div class="entry-text">
         <p class="topic">Poradnik weselny</p>
         <time datetime="2026-12-27">27 grudnia 2026</time>
@@ -229,10 +246,10 @@
       </div>
     </article>
     <article class="blog-entry">
-      <img class="blog-cover" width="1350" height="1800" style="object-position: 50% 17%" loading="lazy"
+      <img class="blog-cover" width="1350" height="1800" loading="lazy"
         src="/assets/img/para-mloda-z-barmanem-na-weselu.webp"
         srcset="/assets/img/para-mloda-z-barmanem-na-weselu-480.webp 480w, /assets/img/para-mloda-z-barmanem-na-weselu-800.webp 800w, /assets/img/para-mloda-z-barmanem-na-weselu.webp 1350w"
-        sizes="(max-width: 710px) calc(100vw - 36px), (max-width: 800px) 670px, (max-width: 1248px) 40vw, 480px"
+        sizes="(max-width: 800px) 29vw, 215px"
         alt="Para młoda z barmanem Pyk Łyk na weselu">
       <div class="entry-text">
         <p class="topic">Poradnik weselny</p>
@@ -242,11 +259,11 @@
         <span class="read-link" aria-hidden="true">Czytaj artykuł <span>→</span></span>
       </div>
     </article>
-    <article class="blog-entry">
-      <img class="blog-cover" width="1200" height="800" style="object-position: 39% 50%" loading="lazy"
+    <article class="blog-entry wide-photo">
+      <img class="blog-cover" width="1200" height="800" loading="lazy"
         src="/assets/img/para-mloda-przy-drewnianym-drink-barze-1200.webp"
         srcset="/assets/img/para-mloda-przy-drewnianym-drink-barze-480.webp 480w, /assets/img/para-mloda-przy-drewnianym-drink-barze-800.webp 800w, /assets/img/para-mloda-przy-drewnianym-drink-barze-1200.webp 1200w"
-        sizes="(max-width: 706px) calc(150vw - 54px), (max-width: 800px) 1005px, 780px"
+        sizes="(max-width: 800px) min(90vw, 324px), 356px"
         alt="Para młoda przy drewnianym drink barze Pyk Łyk na weselu">
       <div class="entry-text">
         <p class="topic">Poradnik weselny</p>
